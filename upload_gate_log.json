@@ -9348,6 +9348,136 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-11-28T18:29:59+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "cf3c4466101a250ca1feed315d9bf1d07d9bd362e1611c3542d81dddc9e38c74",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.667,
+   "report": {
+    "seconds": 35.17,
+    "lufs": -15.0,
+    "speech_match": 0.93,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 5,
+    "tokens": 3860,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7129,
+     "predicted_tokens": 5050,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-11-28T18:50:59+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "844aaafc38787faa9d93b5930512b553f456d80a098eeef1133ac4083df476de",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.762,
+   "report": {
+    "seconds": 37.07,
+    "lufs": -14.9,
+    "speech_match": 0.88,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 6,
+    "tokens": 3805,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7119,
+     "predicted_tokens": 5040,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-11-28T19:13:30+00:00",
+   "platform": "tiktok",
+   "file": "Vanished_at_Alamada_Photojournalists_Fin_20261128_191256.mp4",
+   "sha256": "8816166dc217985b2fe5f830458d57261c1be021816d47dca0acd6fc72dbce5a",
+   "head": "The Zane Plemmons case, explained.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.742,
+   "report": {
+    "seconds": 35.37,
+    "lufs": -15.1,
+    "speech_match": 0.9,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3596,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7124,
+     "predicted_tokens": 5044,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }

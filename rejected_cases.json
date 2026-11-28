@@ -1,148 +1,4 @@
 {
- "Disappearance of Alfredo Jiménez Mota": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-11",
-  "strikes": 1
- },
- "Death of Robert Stevens": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-11",
-  "strikes": 1
- },
- "Shiregreen child murders": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-11",
-  "strikes": 1
- },
- "Disappearance of Edward and Stephania Andrews": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-11",
-  "strikes": 2
- },
- "Murder of Stephen Oake": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-11",
-  "strikes": 1
- },
- "Murder of Leigh Matthews": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-11",
-  "strikes": 1
- },
- "Kidnapping of Carlina White": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-11",
-  "strikes": 2
- },
- "Murder of Laetitia Toureaux": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-11-11",
-  "strikes": 1
- },
- "Murder of Linda Smith": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-11",
-  "strikes": 1
- },
- "Kidnapping of Dr. Rajkumar": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-11",
-  "strikes": 2
- },
- "Death of Keith Lyon": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-11",
-  "strikes": 1
- },
- "Murder of Garry Newlove": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-11",
-  "strikes": 1
- },
- "Murder of Sagar Sarowar and Meherun Runi": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-11-12",
-  "strikes": 2
- },
- "Murder of Julie Pacey": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-12",
-  "strikes": 1
- },
- "Scottish Criminal Cases Review Commission": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-12",
-  "strikes": 1
- },
- "Killing of Pelumi Onifade": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-12",
-  "strikes": 1
- },
- "Death of Gareth Williams": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-11-12",
-  "strikes": 1
- },
- "Disappearance of Father Francis": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-12",
-  "strikes": 2
- },
- "Murder of Joey Fischer": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-12",
-  "strikes": 1
- },
- "Murder of Faiza Ashraf": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-12",
-  "strikes": 2
- },
- "Death of Ayakannu Marithamuthu": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-13",
-  "strikes": 1
- },
- "Arnon Street killings": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-13",
-  "strikes": 1
- },
- "Murder of Rukhsana Naz": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-13",
-  "strikes": 1
- },
- "Disappearance of Zane Plemmons": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-11-13",
-  "strikes": 1
- },
  "Murder of Alistair Wilson": {
   "stage": "legal",
   "code": "unconvicted_suspect",
@@ -1592,12 +1448,6 @@
  "Murder of Zoe Parker": {
   "stage": "prefilter",
   "code": "gore",
-  "date": "2026-11-20",
-  "strikes": 1
- },
- "Death of Lee Bradley Brown": {
-  "stage": "empty_script",
-  "code": "script_unusable",
   "date": "2026-11-20",
   "strikes": 1
  },
@@ -4403,12 +4253,6 @@
   "date": "2026-11-25",
   "strikes": 1
  },
- "Porn Murders": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-25",
-  "strikes": 2
- },
  "Disappearance of Luke Durbin": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4546,12 +4390,6 @@
   "code": "unconvicted_suspect",
   "date": "2026-11-27",
   "strikes": 2
- },
- "Murder of Sally Ann McGrath": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-27",
-  "strikes": 1
  },
  "Abduction of Yusuf and Zahra Shikder": {
   "stage": "compliance",
@@ -4757,12 +4595,6 @@
   "date": "2026-11-27",
   "strikes": 2
  },
- "Babes in the Wood murders (Brighton)": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-27",
-  "strikes": 28
- },
  "Kenneth Noye": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4797,6 +4629,174 @@
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-11-27",
+  "strikes": 1
+ },
+ "Murder of Nurin Jazlin": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Killing of Azelle Rodney": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Urban Höglin and Heidi Paakkonen": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Anni Dewani": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Death of Lee Bradley Brown": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 2
+ },
+ "Killing of Peggy Knobloch": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Hauwa Liman": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Disappearance of Lina Khil": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Sally Ann McGrath": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-11-28",
+  "strikes": 2
+ },
+ "Kidnapping of Carlina White": {
+  "stage": "empty_script",
+  "code": "script_unusable",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Babes in the Wood murders (Brighton)": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 29
+ },
+ "Death of Robert Stevens": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Disappearance of Edward and Stephania Andrews": {
+  "stage": "quality",
+  "code": "low_accuracy",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Nikki Allan": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Laetitia Toureaux": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Shiregreen child murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Jonathan Henry": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Disappearance of Vadivel Nimalarajah": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Scottish Criminal Cases Review Commission": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Carol Lannen": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Linda Smith": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Julie Pacey": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Porn Murders": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 3
+ },
+ "Disappearance of Father Francis": {
+  "stage": "empty_script",
+  "code": "script_unusable",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Death of Keith Lyon": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Garry Newlove": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Disappearance of Alfredo Jiménez Mota": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Sagar Sarowar and Meherun Runi": {
+  "stage": "prescreen",
+  "code": "active_proceedings",
+  "date": "2026-11-28",
   "strikes": 1
  }
 }
