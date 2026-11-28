@@ -1,112 +1,4 @@
 {
- "Murder of Alistair Wilson": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-13",
-  "strikes": 1
- },
- "Murder of Una Crown": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-13",
-  "strikes": 1
- },
- "Murder of Ravindra Mhatre": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-11-13",
-  "strikes": 2
- },
- "Death of Corrie McKeague": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-11-14",
-  "strikes": 1
- },
- "Murder of Eliyahu Asheri": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-14",
-  "strikes": 1
- },
- "Death of Esther Dingley": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-14",
-  "strikes": 2
- },
- "Kidnapping of Anabel Segura": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-14",
-  "strikes": 2
- },
- "Murder of James Young": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-14",
-  "strikes": 1
- },
- "Kidnapping of David Rohde": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-14",
-  "strikes": 2
- },
- "Murder of Breck Bednar": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-14",
-  "strikes": 1
- },
- "Killing of Türkan Feyzullah": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-14",
-  "strikes": 1
- },
- "Mpumalanga killings": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-14",
-  "strikes": 1
- },
- "Murder of Lakhvinder Cheema": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-14",
-  "strikes": 1
- },
- "Kidnapping of Mary Agnes Moroney": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-14",
-  "strikes": 2
- },
- "Murder of Caroline Mary Luard": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-14",
-  "strikes": 1
- },
- "Murder of Gordon Semple": {
-  "stage": "prescreen",
-  "code": "gore",
-  "date": "2026-11-14",
-  "strikes": 1
- },
- "Kızıldere Incident": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-14",
-  "strikes": 1
- },
- "Killing of Jermaine Baker": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-14",
-  "strikes": 1
- },
  "Murders of Terrence and Christine Hodson": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4361,12 +4253,6 @@
   "date": "2026-11-26",
   "strikes": 1
  },
- "Robert Brown case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-27",
-  "strikes": 6
- },
  "Ann Arbor Hospital murders": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4529,12 +4415,6 @@
   "date": "2026-11-27",
   "strikes": 2
  },
- "Akiyoshi Umekawa": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-27",
-  "strikes": 1
- },
  "Disappearance of Dulce Maria Alavez": {
   "stage": "prescreen",
   "code": "minor_victim",
@@ -4594,12 +4474,6 @@
   "code": "other",
   "date": "2026-11-27",
   "strikes": 2
- },
- "Kenneth Noye": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-27",
-  "strikes": 14
  },
  "Shafqat Emmanuel and Shagufta Kausar blasphemy case": {
   "stage": "prefilter",
@@ -4798,5 +4672,131 @@
   "code": "active_proceedings",
   "date": "2026-11-28",
   "strikes": 1
+ },
+ "Murder of Leigh Matthews": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Killing of James Patrick Ward": {
+  "stage": "prescreen",
+  "code": "gore",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Death of Kevin Hjalmarsson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Rukhsana Naz": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Zahid Mubarek": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murders of Bibaa Henry and Nicole Smallman": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Una Crown": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Killing of David Morley": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Robert Brown case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 7
+ },
+ "Killing of Fausto and Iaio": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "McMahon killings": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Death of Esther Dingley": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Kenneth Noye": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 16
+ },
+ "Murder of Sharon Beshenivsky": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Disappearance of Robert Levinson": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Arnon Street killings": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Kidnapping of Mary Agnes Moroney": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Killing of Pelumi Onifade": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Murder of Eliyahu Asheri": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Kızıldere Incident": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-11-28",
+  "strikes": 1
+ },
+ "Akiyoshi Umekawa": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-11-28",
+  "strikes": 2
  }
 }
