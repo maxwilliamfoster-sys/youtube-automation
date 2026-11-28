@@ -790,6 +790,33 @@ def _save_recent_case(name: str, keep: int = 60) -> None:
         pass
 
 
+def _posted_cases(path: str = None) -> list:
+    """Every case name ever posted (analytics/posts_log.csv), in order, once each.
+    recent_cases.json keeps only 60 names and blocked cases fill it too, so a posted case
+    used to fall off it in about 10 days and get picked again (William Plommer, 15 -> 27 Nov).
+    A missing or unreadable log means no extra exclusions, never a crash."""
+    import csv
+    try:
+        with open(path or POSTS_LOG, encoding="utf-8", newline="") as fh:
+            names = [(r.get("case") or "").strip() for r in csv.DictReader(fh)]
+    except (OSError, csv.Error, UnicodeError):
+        return []
+    seen, out = set(), []
+    for n in names:
+        if n and n not in seen:
+            seen.add(n)
+            out.append(n)
+    return out
+
+
+def _seed_used_cases() -> list:
+    """Fill _USED_CASES with the recent cases and every case ever posted, so neither repeats."""
+    for _name in _load_recent_cases() + _posted_cases():
+        if _name not in _USED_CASES:
+            _USED_CASES.append(_name)
+    return _USED_CASES
+
+
 # ─── Case de-duplication ──────────────────────────────────────────────────────
 # The model is asked to avoid recent cases, but a 70B model ignores that hint and
 # keeps returning its handful of favourites. Exclusion is therefore enforced HERE,
@@ -2323,10 +2350,9 @@ def generate_true_crime_story(max_attempts: int = 5) -> dict:
     """
     client = Groq(api_key=GROQ_API_KEY)
 
-    # Seed exclusions from prior runs (persisted file) so cases never repeat day-to-day.
-    for _name in _load_recent_cases():
-        if _name not in _USED_CASES:
-            _USED_CASES.append(_name)
+    # Seed exclusions from prior runs (recent_cases.json) and every case ever posted
+    # (posts_log.csv), so a posted case never comes back once it leaves the recent list.
+    _seed_used_cases()
 
     last_result = None
     best_safe = None          # best candidate that PASSED the guidelines gate
