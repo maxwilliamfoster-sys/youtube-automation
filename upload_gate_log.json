@@ -9652,6 +9652,92 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-11-28T21:14:39+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "a30dc6c8c17a07d3b63d097d2d45170c0c045b2f4fc15ce1d074ac2a465b9179",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.702,
+   "report": {
+    "seconds": 32.4,
+    "lufs": -15.0,
+    "speech_match": 0.87,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 5,
+    "quality": 8,
+    "tokens": 3641,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7102,
+     "predicted_tokens": 5034,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-11-28T21:24:32+00:00",
+   "platform": "tiktok",
+   "file": "Living_with_a_dark_secret_for_years_20261128_212413.mp4",
+   "sha256": "1b1960e575f8f54405db4992ce4c2b5751d6e15dc1f3bb9799543c38afd64f76",
+   "head": "UK crime: the John and Lois McCullough case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.592,
+   "report": {
+    "seconds": 36.87,
+    "lufs": -14.8,
+    "speech_match": 0.98,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3590,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7118,
+     "predicted_tokens": 5036,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
