@@ -157,6 +157,26 @@ def _is_key_word(word, previous):
 # Set per video by main_documentary (like documentary_composer.DOC_MUSIC_VOLUME). "" = no tag.
 CASE_TAG = ""
 
+# A one-word caption may be at most this wide (1080 px frame, 60 px clear each side for
+# the outline and the phone's edge). 29 Nov 2026: "TWENTY-THREE-YEAR-OLD" was 1,203 px at
+# 84 px and ran off both edges of the Matt Ratana cartoon; fix_bounds only clamps x, so a
+# word wider than the frame is still cut.
+CAPTION_MAX_WIDTH = 960
+CAPTION_MIN_FONT_SIZE = 44
+
+
+def caption_font_size(text: str) -> int:
+    """CAPTION_FONT_SIZE, or smaller when this word would not fit CAPTION_MAX_WIDTH."""
+    try:
+        from PIL import ImageFont
+        font = ImageFont.truetype(os.path.join(ASSETS_DIR, "MontserratBold.ttf"), CAPTION_FONT_SIZE)
+        width = font.getlength(text)
+    except (ImportError, OSError):
+        width = len(text) * CAPTION_FONT_SIZE * 0.68   # Montserrat Bold caps average
+    if width <= CAPTION_MAX_WIDTH:
+        return CAPTION_FONT_SIZE
+    return max(CAPTION_MIN_FONT_SIZE, int(CAPTION_FONT_SIZE * CAPTION_MAX_WIDTH / width))
+
 
 def build_filter_script(
     caption_segments: List[Dict],
@@ -212,13 +232,14 @@ def build_filter_script(
         if end <= start:
             continue
         color = CAPTION_ACCENT_COLOR if _is_key_word(seg["text"], caption_segments[idx - 1]["text"] if idx else ".") else CAPTION_FONT_COLOR
+        size = caption_font_size(seg["text"].upper())
 
         # Single-quoted text (apostrophes already stripped, safe on Windows subprocess)
         # x centres the text; fix_bounds=1 clamps to frame if any word still runs wide
         drawtext = (
             f"drawtext={font_option}"
             f"text='{text}':"
-            f"fontsize={CAPTION_FONT_SIZE}:"
+            f"fontsize={size}:"
             f"fontcolor={color}:"
             f"borderw={CAPTION_STROKE_WIDTH}:"
             f"bordercolor={CAPTION_STROKE_COLOR}:"
