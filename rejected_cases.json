@@ -1,16 +1,4 @@
 {
- "Kidnapping of Jack Teich": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-16",
-  "strikes": 1
- },
- "Murder of Michele Brown": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-11-17",
-  "strikes": 2
- },
  "1984 Libyan hostage incident": {
   "stage": "legal",
   "code": "unconvicted_suspect",
@@ -4613,12 +4601,6 @@
   "date": "2026-11-29",
   "strikes": 5
  },
- "The Noid": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 24
- },
  "Murder of Faiza Ashraf": {
   "stage": "quality",
   "code": "low_accuracy",
@@ -4630,12 +4612,6 @@
   "code": "age_restricted",
   "date": "2026-11-29",
   "strikes": 1
- },
- "Murder of Jessie Earl": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 130
  },
  "Gay gang murders": {
   "stage": "compliance",
@@ -4727,29 +4703,11 @@
   "date": "2026-11-29",
   "strikes": 1
  },
- "Michael Stone (criminal)": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-11-29",
-  "strikes": 10
- },
- "Bradford murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 2
- },
  "Kidnapping of Silvia Melis": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-11-29",
   "strikes": 1
- },
- "Levi Bellfield": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 19
  },
  "Murder of the Kumari-Baker sisters": {
   "stage": "prescreen",
@@ -4763,40 +4721,82 @@
   "date": "2026-11-29",
   "strikes": 4
  },
- "Babes in the Wood murders (Brighton)": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 33
- },
  "Murder of Menachem Stark": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-11-29",
   "strikes": 1
  },
- "Akiyoshi Umekawa": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-29",
-  "strikes": 7
- },
- "Kenneth Noye": {
+ "Babes in the Wood murders (Brighton)": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-11-29",
-  "strikes": 32
+  "strikes": 34
+ },
+ "Kidnapping of Colleen Stan": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-11-29",
+  "strikes": 1
  },
  "Operation Synytsia": {
   "stage": "prescreen",
   "code": "other",
   "date": "2026-11-29",
-  "strikes": 19
+  "strikes": 22
+ },
+ "Kidnapping of Jack Teich": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "The Noid": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 28
+ },
+ "Murder of Jessie Earl": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 133
  },
  "Robert Brown case": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-11-29",
-  "strikes": 11
+  "strikes": 13
+ },
+ "Michael Stone (criminal)": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-11-29",
+  "strikes": 14
+ },
+ "Levi Bellfield": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 23
+ },
+ "Bradford murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 4
+ },
+ "Akiyoshi Umekawa": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-11-29",
+  "strikes": 9
+ },
+ "Kenneth Noye": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 36
  }
 }
