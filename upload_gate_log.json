@@ -9826,6 +9826,92 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-11-29T19:36:56+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "6a293cfc99f1c6b4b7c742a3cd816812e88d28937c6249366b8476df91f8a0cc",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.597,
+   "report": {
+    "seconds": 29.27,
+    "lufs": -15.2,
+    "speech_match": 0.95,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 8,
+    "quality": 8,
+    "tokens": 3629,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7095,
+     "predicted_tokens": 5042,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-11-29T19:54:54+00:00",
+   "platform": "tiktok",
+   "file": "Car_Still_Running_Victims_Vanished_20261129_195432.mp4",
+   "sha256": "aad805861c80ece95fcb67597ac12a7360e332c5598f80442c64212ca70ab7ed",
+   "head": "Inside the Jeanette Bishop and Gabriella Guerin case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.524,
+   "report": {
+    "seconds": 35.97,
+    "lufs": -14.8,
+    "speech_match": 0.95,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3598,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7121,
+     "predicted_tokens": 5042,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }

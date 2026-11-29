@@ -1,136 +1,4 @@
 {
- "Kidnapping of Howard Woolverton": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Murder of April Jones": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Murder of Brooke Wilberger": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Bradford murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 9
- },
- "Johnny Lee Wilson case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Halsman murder case": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-11-15",
-  "strikes": 2
- },
- "Murder of Nathan Blenner": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Kidnapping of Edward Bremer": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Murder of Krista Harrison": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Gary Allen case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Murder of Nicholas Churton": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Perch Garage murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Gay gang murders": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-11-15",
-  "strikes": 2
- },
- "Deaths of Kris Kremers and Lisanne Froon": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Nagakute hostage incident": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Assassination of Sokratis Giolias": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Killing of Cenida Ramos": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-15",
-  "strikes": 2
- },
- "Death of Jack Avery": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Kidnapping of Silvia Melis": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-15",
-  "strikes": 1
- },
- "Killing of Emily Salvini": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-16",
-  "strikes": 1
- },
- "Death of Jeanette Bishop and Gabriella Guerin": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-16",
-  "strikes": 2
- },
- "Disappearance of Stefanie Damron": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-16",
-  "strikes": 2
- },
  "Death of Mark Saunders": {
   "stage": "quality",
   "code": "low_accuracy",
@@ -3965,12 +3833,6 @@
   "date": "2026-11-25",
   "strikes": 1
  },
- "Levi Bellfield": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-25",
-  "strikes": 10
- },
  "Peterborough ditch murders": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4577,12 +4439,6 @@
   "date": "2026-11-28",
   "strikes": 1
  },
- "Murder of Jessie Earl": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 129
- },
  "Murder of Gordon Semple": {
   "stage": "prescreen",
   "code": "gore",
@@ -4600,12 +4456,6 @@
   "code": "minor_victim",
   "date": "2026-11-29",
   "strikes": 1
- },
- "Akiyoshi Umekawa": {
-  "stage": "prescreen",
-  "code": "gore",
-  "date": "2026-11-29",
-  "strikes": 5
  },
  "Murder of Stephen Oake": {
   "stage": "prefilter",
@@ -4649,12 +4499,6 @@
   "date": "2026-11-29",
   "strikes": 1
  },
- "Murder of Faiza Ashraf": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-29",
-  "strikes": 1
- },
  "Abduction of Jakub Fiszman": {
   "stage": "compliance",
   "code": "fyf_ineligible",
@@ -4672,12 +4516,6 @@
   "code": "minor_victim",
   "date": "2026-11-29",
   "strikes": 1
- },
- "Robert Brown case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 8
  },
  "Murder of Maxwell Confait": {
   "stage": "prefilter",
@@ -4697,23 +4535,11 @@
   "date": "2026-11-29",
   "strikes": 1
  },
- "Pesseghini family murders": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-29",
-  "strikes": 2
- },
  "Murders of Terrence and Christine Hodson": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-11-29",
   "strikes": 1
- },
- "Michael Stone (criminal)": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-29",
-  "strikes": 8
  },
  "Case of the Basse-Pointe 16": {
   "stage": "prefilter",
@@ -4726,12 +4552,6 @@
   "code": "unconvicted_suspect",
   "date": "2026-11-29",
   "strikes": 1
- },
- "The Noid": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 21
  },
  "Killing of Jermaine Baker": {
   "stage": "prefilter",
@@ -4756,18 +4576,6 @@
   "code": "script_unusable",
   "date": "2026-11-29",
   "strikes": 1
- },
- "Kenneth Noye": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 21
- },
- "Porn Murders": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-29",
-  "strikes": 4
  },
  "2018 Los Angeles hostage incident": {
   "stage": "prescreen",
@@ -4798,5 +4606,197 @@
   "code": "age_restricted",
   "date": "2026-11-29",
   "strikes": 1
+ },
+ "Murder of Jason Martin-Smith": {
+  "stage": "prescreen",
+  "code": "gore",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Killing of Pascal Suleiman": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Murder of Junko Kobayashi": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Killing of Michael Ovsjannikov": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Templeton Woods murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Pesseghini family murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-11-29",
+  "strikes": 3
+ },
+ "Johnny Lee Wilson case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Bradford murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Robert Brown case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 9
+ },
+ "Murder of Brooke Wilberger": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Murder of Mellory Manning": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "2006 Ulvila homicide case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Halsman murder case": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Murder of April Jones": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Murder of Krista Harrison": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Gary Allen case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Murder of Toni-Ann and Bertram Byfield": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Kidnapping of Howard Woolverton": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Michael Stone (criminal)": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 9
+ },
+ "Kidnapping of Dr. Rajkumar": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Porn Murders": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 5
+ },
+ "The Noid": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 24
+ },
+ "Murder of Faiza Ashraf": {
+  "stage": "quality",
+  "code": "low_accuracy",
+  "date": "2026-11-29",
+  "strikes": 2
+ },
+ "Deaths of Kris Kremers and Lisanne Froon": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Murder of Jessie Earl": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 130
+ },
+ "Levi Bellfield": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 16
+ },
+ "Gay gang murders": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Killing of Cenida Ramos": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Killing of Ramapiram Kannickaisparry": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Assassination of Sokratis Giolias": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Akiyoshi Umekawa": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-11-29",
+  "strikes": 6
+ },
+ "Kenneth Noye": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 24
  }
 }
