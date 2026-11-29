@@ -14,18 +14,18 @@
    "max_n": 30,
    "metric": "avg % watched at 72h",
    "control_metrics": {
-    "n": 29,
-    "median": 20.2665,
-    "views72": 697.9237
+    "n": 30,
+    "median": 21.1875,
+    "views72": 697.0789
    },
    "variant_metrics": {
-    "n": 28,
-    "median": 21.2819,
-    "views72": 697.4778
+    "n": 29,
+    "median": 21.4094,
+    "views72": 696.7292
    },
    "verdict": "keep running",
-   "last_judged": "2026-11-28",
-   "result": "buriedcasefiles-hook_card-1 · avg % watched at 72h: KEEP RUNNING — treatment 1.05x control (21.3 vs 20.3; 90% CI 0.74–1.18, p=0.367), n=28 vs 29 (min 15, max 30)"
+   "last_judged": "2026-11-29",
+   "result": "buriedcasefiles-hook_card-1 · avg % watched at 72h: KEEP RUNNING — treatment 1.01x control (21.4 vs 21.2; 90% CI 0.74–1.15, p=0.351), n=29 vs 30 (min 15, max 30)"
   }
  ]
 }
