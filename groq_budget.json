@@ -10,8 +10,8 @@
    "tokens": 200389
   },
   "qwen/qwen3.8-27b": {
-   "requests": 4,
-   "tokens": 14742
+   "requests": 6,
+   "tokens": 22184
   }
  }
 }

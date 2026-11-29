@@ -1,88 +1,4 @@
 {
- "Death of Mark Saunders": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-11-16",
-  "strikes": 2
- },
- "Murder of Shibli Sadiq Hridoy": {
-  "stage": "prescreen",
-  "code": "gore",
-  "date": "2026-11-16",
-  "strikes": 1
- },
- "Killing of Ami Shachori": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-16",
-  "strikes": 1
- },
- "Disappearance of Agatha Christie": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-16",
-  "strikes": 1
- },
- "Penmaenmawr Killings": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-16",
-  "strikes": 1
- },
- "Death of Madison Scott": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-16",
-  "strikes": 2
- },
- "Kidnapping of Luis Albino": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-16",
-  "strikes": 2
- },
- "Murder of Brian Bishop": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-16",
-  "strikes": 2
- },
- "Murder of Menachem Stark": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-16",
-  "strikes": 1
- },
- "Kidnapping of Rubaiya Sayeed": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-16",
-  "strikes": 1
- },
- "Kidnapping of Colleen Stan": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-11-16",
-  "strikes": 1
- },
- "Murder of the Kumari-Baker sisters": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-16",
-  "strikes": 1
- },
- "Disappearance of Melissa Highsmith": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-16",
-  "strikes": 2
- },
- "Disappearance of Sandy Davidson": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-16",
-  "strikes": 1
- },
  "Kidnapping of Jack Teich": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4139,12 +4055,6 @@
   "date": "2026-11-27",
   "strikes": 54
  },
- "Operation Synytsia": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-27",
-  "strikes": 15
- },
  "Kidnapping and murder of Lesley Whittle": {
   "stage": "prescreen",
   "code": "minor_victim",
@@ -4505,12 +4415,6 @@
   "date": "2026-11-29",
   "strikes": 2
  },
- "Babes in the Wood murders (Brighton)": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 31
- },
  "Killing of Türkan Feyzullah": {
   "stage": "prescreen",
   "code": "minor_victim",
@@ -4637,29 +4541,11 @@
   "date": "2026-11-29",
   "strikes": 1
  },
- "Pesseghini family murders": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-29",
-  "strikes": 3
- },
  "Johnny Lee Wilson case": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-11-29",
   "strikes": 1
- },
- "Bradford murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 1
- },
- "Robert Brown case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 9
  },
  "Murder of Brooke Wilberger": {
   "stage": "prefilter",
@@ -4715,12 +4601,6 @@
   "date": "2026-11-29",
   "strikes": 1
  },
- "Michael Stone (criminal)": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 9
- },
  "Kidnapping of Dr. Rajkumar": {
   "stage": "legal",
   "code": "unconvicted_suspect",
@@ -4757,12 +4637,6 @@
   "date": "2026-11-29",
   "strikes": 130
  },
- "Levi Bellfield": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 16
- },
  "Gay gang murders": {
   "stage": "compliance",
   "code": "age_restricted",
@@ -4787,16 +4661,142 @@
   "date": "2026-11-29",
   "strikes": 1
  },
- "Akiyoshi Umekawa": {
+ "Nagakute hostage incident": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Death of Mark Saunders": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Murder of Francesca Bimpson": {
   "stage": "prescreen",
   "code": "minor_victim",
   "date": "2026-11-29",
-  "strikes": 6
+  "strikes": 1
+ },
+ "Killing of Ami Shachori": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Perch Garage murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Murder of Nicholas Churton": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Kidnapping of Edward Bremer": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Penmaenmawr Killings": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Murder of Shibli Sadiq Hridoy": {
+  "stage": "prescreen",
+  "code": "gore",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Murder of Nathan Blenner": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Kidnapping of Rubaiya Sayeed": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Michael Stone (criminal)": {
+  "stage": "prescreen",
+  "code": "active_proceedings",
+  "date": "2026-11-29",
+  "strikes": 10
+ },
+ "Bradford murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 2
+ },
+ "Kidnapping of Silvia Melis": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Levi Bellfield": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 19
+ },
+ "Murder of the Kumari-Baker sisters": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Pesseghini family murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-11-29",
+  "strikes": 4
+ },
+ "Babes in the Wood murders (Brighton)": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 33
+ },
+ "Murder of Menachem Stark": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 1
+ },
+ "Akiyoshi Umekawa": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-11-29",
+  "strikes": 7
  },
  "Kenneth Noye": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-11-29",
-  "strikes": 24
+  "strikes": 32
+ },
+ "Operation Synytsia": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-11-29",
+  "strikes": 19
+ },
+ "Robert Brown case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-29",
+  "strikes": 11
  }
 }
