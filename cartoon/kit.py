@@ -130,13 +130,40 @@ def font(ctx, size, face=None, bold=True):
     ctx.set_font_size(size)
 
 
+# cairo's toy text API has no font fallback: a character the font lacks is drawn as a
+# box, and the AI review blocks the video as garbled ('president□army chief', '2□1
+# decision', run 46292176837, 29 Nov 2026). Typographic punctuation becomes ASCII;
+# anything past Latin Extended-A (which Montserrat covers) keeps its base letter or goes.
+_PUNCT = str.maketrans({
+    "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "―": "-",
+    "−": "-", "‘": "'", "’": "'", "‚": "'", "′": "'",
+    "“": '"', "”": '"', "„": '"', "″": '"',
+    " ": " ", " ": " ", " ": " ", " ": " ", " ": " ",
+    "​": "", "‍": "", "﻿": "",
+})
+
+
+def clean_text(s):
+    import re
+    import unicodedata
+    s = unicodedata.normalize("NFC", str(s)).replace("…", "...").translate(_PUNCT)
+    out = []
+    for ch in s:
+        if ord(ch) <= 0x17F:
+            out.append(ch)
+        else:
+            out.append("".join(c for c in unicodedata.normalize("NFKD", ch) if ord(c) < 0x80))
+    return re.sub(r" {2,}", " ", "".join(out))
+
+
 def text_width(ctx, s, size, face=None):
     font(ctx, size, face)
-    return ctx.text_extents(s)[4]
+    return ctx.text_extents(clean_text(s))[4]
 
 
 def text(ctx, s, x, y, size, color="#ffffff", face=None, align="c", ow=0, oc=INK, alpha=1.0, rot=0.0):
     """Text centred vertically on y."""
+    s = clean_text(s)
     ctx.save()
     ctx.translate(x, y)
     if rot:

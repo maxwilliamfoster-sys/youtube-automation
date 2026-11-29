@@ -56,6 +56,18 @@ CLEARED_RE = re.compile(r"\b(released|cleared|acquitted|not guilty|no charges|ne
                         r"innocent|exonerat\w*|wrongly|overturned|quashed)\b", re.I)
 VILLAIN_MOODS = {"smug", "angry"}
 
+# A conviction that was later overturned is not a closed case. 29 Nov 2026 (run 46292176837)
+# a death sentence that was overturned got a CASE CLOSED stamp and the AI review blocked it
+# as misleading. Such a script counts as NOT convicted: no CASE CLOSED, no convict figure.
+OVERTURNED_RE = re.compile(r"\b(overturned|quashed|exonerat\w*|pardoned|wrongly convicted|wrongful conviction|"
+                           r"conviction was (?:set aside|vacated)|vacated|acquitted on appeal|freed on appeal|"
+                           r"won (?:an|his|her|their) appeal)\b", re.I)
+
+
+def is_convicted(script):
+    """The script says a court convicted someone, and does not say it was undone."""
+    return bool(CONVICTED_RE.search(script)) and not OVERTURNED_RE.search(script)
+
 
 def risky_sentence(sentence, script, convicted):
     """True when a sentence is about someone who must not look guilty: a suspect in a case
@@ -464,7 +476,7 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print):
     toks, spans = split_sentences(script)
     times = align_times(toks, word_timings, duration)
     sentences = [" ".join(toks[a:b]) for a, b in spans]
-    convicted = bool(CONVICTED_RE.search(script))
+    convicted = is_convicted(script)
     raw = []
     if use_llm:
         try:
