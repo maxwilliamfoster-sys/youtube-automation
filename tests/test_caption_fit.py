@@ -23,11 +23,17 @@ class CaptionFitsTheFrame(unittest.TestCase):
         seg = [{"text": "twenty-three-year-old", "start": 0.0, "end": 0.6}]
         size = _sizes(build_filter_script(seg, "scale=1080:1920"))["TWENTY-THREE-YEAR-OLD"]
         self.assertLess(size, 84)
-        from PIL import ImageFont
-        font = ImageFont.truetype(os.path.join(os.path.dirname(os.path.dirname(
-            os.path.abspath(__file__))), "assets", "MontserratBold.ttf"), size)
-        self.assertLessEqual(font.getlength("TWENTY-THREE-YEAR-OLD"), CAPTION_MAX_WIDTH)
         self.assertEqual(caption_font_size("TWENTY-THREE-YEAR-OLD"), size)
+        # The font is downloaded at render time (setup_music.py --font-only), not committed,
+        # so the tests workflow doesn't have it: measure with it only when it's there.
+        font_path = os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "assets", "MontserratBold.ttf")
+        if os.path.exists(font_path):
+            from PIL import ImageFont
+            font = ImageFont.truetype(font_path, size)
+            self.assertLessEqual(font.getlength("TWENTY-THREE-YEAR-OLD"), CAPTION_MAX_WIDTH)
+        else:
+            self.assertLessEqual(len("TWENTY-THREE-YEAR-OLD") * size * 0.68, CAPTION_MAX_WIDTH)
 
     def test_normal_words_keep_the_full_size(self):
         from video_composer import build_filter_script
