@@ -4739,18 +4739,6 @@
   "date": "2026-11-29",
   "strikes": 1
  },
- "The Noid": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 28
- },
- "Robert Brown case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 13
- },
  "Michael Stone (criminal)": {
   "stage": "prescreen",
   "code": "minor_victim",
@@ -4769,12 +4757,6 @@
   "date": "2026-11-30",
   "strikes": 11
  },
- "Levi Bellfield": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-30",
-  "strikes": 26
- },
  "Murder of Jessie Earl": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4791,12 +4773,30 @@
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-11-30",
-  "strikes": 8
+  "strikes": 9
+ },
+ "Robert Brown case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-30",
+  "strikes": 14
+ },
+ "The Noid": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-30",
+  "strikes": 29
+ },
+ "Levi Bellfield": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-30",
+  "strikes": 28
  },
  "Pesseghini family murders": {
   "stage": "prescreen",
   "code": "minor_victim",
   "date": "2026-11-30",
-  "strikes": 6
+  "strikes": 7
  }
 }
