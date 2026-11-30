@@ -104,3 +104,4 @@ posted_utc,video_id,format,narrator_ref,exaggeration,cfg_weight,grade,duration_s
 2026-11-28T20:50,7713327065243700519,v6-cartoon,narrator_ref_sombre_ryan.wav,0.45,0.5,overcast,40.2,Murder of Matt Ratana,,True,True,,"{""buriedcasefiles-hook_card-1"": ""control""}",chatterbox
 2026-11-28T21:27,7713336630936980769,v6-cartoon,narrator_ref_sombre_ryan.wav,0.45,0.5,overcast,36.9,Murders of John and Lois McCullough,,True,True,,"{""buriedcasefiles-hook_card-1"": ""variant""}",chatterbox
 2026-11-29T19:57,7713684634621463847,v6-cartoon,narrator_ref_sombre_ryan.wav,0.45,0.5,overcast,36.0,Death of Jeanette Bishop and Gabriella Guerin,,False,True,,"{""buriedcasefiles-hook_card-1"": ""variant""}",chatterbox
+2026-11-30T00:22,,v6-cartoon,narrator_ref_sombre_ryan.wav,0.45,0.5,overcast,31.4,1984 Libyan hostage incident,,True,False,Four British men disappeared in Libya after a London shooting.,"{""buriedcasefiles-hook_card-1"": ""control""}",chatterbox
