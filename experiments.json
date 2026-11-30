@@ -9,23 +9,40 @@
    "control": true,
    "variant": false,
    "start_date": "2026-10-25",
-   "status": "running",
+   "status": "reverted",
    "min_n": 15,
    "max_n": 30,
    "metric": "avg % watched at 72h",
    "control_metrics": {
-    "n": 30,
-    "median": 21.1875,
-    "views72": 697.0789
+    "n": 32,
+    "median": 21.9909,
+    "views72": 695.9238
    },
    "variant_metrics": {
-    "n": 29,
-    "median": 21.4094,
-    "views72": 696.7292
+    "n": 30,
+    "median": 21.6086,
+    "views72": 694.7235
    },
-   "verdict": "keep running",
-   "last_judged": "2026-11-29",
-   "result": "buriedcasefiles-hook_card-1 · avg % watched at 72h: KEEP RUNNING — treatment 1.01x control (21.4 vs 21.2; 90% CI 0.74–1.15, p=0.351), n=29 vs 30 (min 15, max 30)"
+   "verdict": "inconclusive at max n",
+   "last_judged": "2026-11-30",
+   "result": "buriedcasefiles-hook_card-1 · avg % watched at 72h: INCONCLUSIVE AT MAX N — treatment 0.98x control (21.6 vs 22; 90% CI 0.78–1.14, p=0.356), n=30 vs 32 (min 15, max 30)",
+   "ended": "2026-11-30"
+  },
+  {
+   "id": "buriedcasefiles-length-1",
+   "channel": "buriedcasefiles",
+   "lever": "length",
+   "kind": "length",
+   "hypothesis": "'long' first (autopilot 2026-11-17, stage 3 new format): a 70-80 s full case file (190-220 words: setup, the turn, the court outcome, the open question) gets more views than the 32-38 s video. Every post lands at ~700 views whatever its hold (n=52, 28 d), while UK true-crime TikTok accounts that break out tell whole cases over minutes (truecrimecaitlyn 50K-330K on 4-8 min, charleybournetruecrime 183K on 4 min). Then 'short': a 20-25 s case (50-60 words) whose end dissolves back into its first frame gets watched through and replayed.",
+   "control": "normal",
+   "variant": "long",
+   "start_date": "2026-11-30",
+   "status": "running",
+   "min_n": 15,
+   "max_n": 30,
+   "metric": "views@72h",
+   "control_metrics": {},
+   "variant_metrics": {}
   }
  ]
 }
