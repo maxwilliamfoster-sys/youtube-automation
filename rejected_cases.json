@@ -4763,18 +4763,6 @@
   "date": "2026-11-29",
   "strikes": 14
  },
- "Kenneth Noye": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 37
- },
- "Levi Bellfield": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-29",
-  "strikes": 24
- },
  "Murders of Kate Bushell and Lyn Bryant": {
   "stage": "prescreen",
   "code": "minor_victim",
@@ -4798,5 +4786,17 @@
   "code": "unconvicted_suspect",
   "date": "2026-11-30",
   "strikes": 6
+ },
+ "Kenneth Noye": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-30",
+  "strikes": 40
+ },
+ "Levi Bellfield": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-11-30",
+  "strikes": 26
  }
 }
