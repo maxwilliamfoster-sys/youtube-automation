@@ -4751,18 +4751,6 @@
   "date": "2026-11-30",
   "strikes": 1
  },
- "Murder of Jessie Earl": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-30",
-  "strikes": 134
- },
- "Robert Brown case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-30",
-  "strikes": 14
- },
  "Akiyoshi Umekawa": {
   "stage": "prescreen",
   "code": "sexual_violence",
@@ -4775,28 +4763,40 @@
   "date": "2026-12-01",
   "strikes": 29
  },
- "The Noid": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-01",
-  "strikes": 31
- },
  "Pesseghini family murders": {
   "stage": "prescreen",
   "code": "minor_victim",
   "date": "2026-12-01",
   "strikes": 9
  },
- "Kenneth Noye": {
+ "Murder of Jessie Earl": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-12-01",
-  "strikes": 43
+  "strikes": 135
  },
  "Bradford murders": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-12-01",
-  "strikes": 11
+  "strikes": 13
+ },
+ "Kenneth Noye": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-01",
+  "strikes": 44
+ },
+ "Robert Brown case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-01",
+  "strikes": 15
+ },
+ "The Noid": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-01",
+  "strikes": 32
  }
 }
