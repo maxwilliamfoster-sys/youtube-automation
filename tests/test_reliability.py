@@ -178,6 +178,29 @@ class RejectedMemoryTests(unittest.TestCase):
             picked = case_source.pick_case(lambda t: t == "Murder of Used")
         self.assertEqual(picked["title"], "Murder of Fine")
 
+    def test_fallback_skips_redirect_to_used_case(self):
+        # 1 Dec 2026: every shortlisted title was filtered out (no summary), so pick_case
+        # took its fallback path, which returned the first summary WITHOUT the redirect
+        # check. Pool titles redirecting to the used "Operation Synytsia" / "Porn Murders"
+        # came back 5 times in one run and 6 runs failed with "No guidelines-safe case".
+        import case_source
+
+        pool = [f"Dud {i}" for i in range(2)] + ["Murder of Alias", "Murder of Fine"]
+
+        def fake_summary(title):
+            if title.startswith("Dud"):
+                return {}
+            real = {"Murder of Alias": "Murder of Used"}.get(title, title)
+            return {"title": real, "extract": "x" * 300, "url": ""}
+
+        with mock.patch.object(case_source, "load_pool", return_value=pool), \
+             mock.patch.object(case_source.random, "shuffle", side_effect=lambda x: None), \
+             mock.patch.object(case_source, "get_summary", side_effect=fake_summary), \
+             mock.patch.object(case_source, "intrigue_score", return_value=30.0), \
+             mock.patch.object(case_source, "monthly_pageviews", return_value=0):
+            picked = case_source.pick_case(lambda t: t == "Murder of Used", shortlist=2)
+        self.assertEqual(picked["title"], "Murder of Fine")
+
 
 def _png_header_only(width: int, height: int) -> bytes:
     """A PNG whose header claims width x height, with a token IDAT (never decoded)."""

@@ -578,10 +578,17 @@ def pick_case(is_duplicate, tries: int = 8, shortlist: int = 12,
 
     if not scored:
         # Shortlist all rejected — fall back to the old behaviour so a run still ships.
+        # The redirect check applies here too (1 Dec 2026: without it, titles that
+        # redirect to the used "Operation Synytsia" came back again and again).
         for title in candidates[shortlist:shortlist + tries]:
             summary = get_summary(title)
-            if summary:
-                return summary
+            if not summary:
+                continue
+            real = summary.get("title") or title
+            if real != title and not _usable(real):
+                print(f"[CaseSource] Skipping {title!r} — redirects to {real!r}, already used.")
+                continue
+            return summary
         return {}
 
     scored.sort(key=lambda s: s["intrigue"], reverse=True)
