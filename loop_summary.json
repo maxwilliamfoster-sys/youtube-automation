@@ -1,14 +1,13 @@
 {
- "updated": "2026-11-30 03:44 UTC",
+ "updated": "2026-12-01 11:07 UTC",
  "summary": {
-  "views": 10917,
-  "retention": 0.22333333333333327,
+  "views": 10338,
+  "retention": 0.22419354838709676,
   "swipe_away": null,
-  "posts": 17,
+  "posts": 16,
   "note": "views = latest totals of posts from the last 7 days; retention = median avg % watched; TikTok gives no swipe-away via Buffer"
  },
  "actions": [
-  "buriedcasefiles: REVERTED hook_card to True (buriedcasefiles-hook_card-1 · avg % watched at 72h: INCONCLUSIVE AT MAX N — treatment 0.98x control (21.6 vs 22; 90% CI 0.78–1.14, p=0.356), n=30 vs 32 (min 15, max 30))",
-  "buriedcasefiles: STARTED buriedcasefiles-length-1: length 'normal' -> 'long' ('long' first (autopilot 2026-11-17, stage 3 new format): a 70-80 s full case file (190-220 words: setup, the turn, the court outcome, the open question) gets more views than the 32-38 s video. Every post lands at ~700 views whatever its hold (n=52, 28 d), while UK true-crime TikTok accounts that break out tell whole cases over minutes (truecrimecaitlyn 50K-330K on 4-8 min, charleybournetruecrime 183K on 4 min). Then 'short': a 20-25 s case (50-60 words) whose end dissolves back into its first frame gets watched through and replayed.)"
+  "buriedcasefiles: running buriedcasefiles-length-1 (buriedcasefiles-length-1 · views@72h: KEEP RUNNING — n=0 vs 0 (min 15, max 30))"
  ]
 }
