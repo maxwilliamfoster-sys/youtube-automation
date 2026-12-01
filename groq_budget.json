@@ -2,8 +2,8 @@
  "day": "2026-12-01",
  "models": {
   "openai/gpt-oss-120b": {
-   "requests": 37,
-   "tokens": 64286
+   "requests": 44,
+   "tokens": 76290
   }
  }
 }
