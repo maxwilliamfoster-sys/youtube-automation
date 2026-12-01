@@ -4751,12 +4751,6 @@
   "date": "2026-12-01",
   "strikes": 17
  },
- "Michael Stone (criminal)": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-01",
-  "strikes": 15
- },
  "Babes in the Wood murders (Brighton)": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4787,16 +4781,22 @@
   "date": "2026-12-01",
   "strikes": 33
  },
- "Bradford murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-01",
-  "strikes": 20
- },
  "Murder of Jessie Earl": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-12-01",
   "strikes": 139
+ },
+ "Michael Stone (criminal)": {
+  "stage": "prescreen",
+  "code": "active_proceedings",
+  "date": "2026-12-01",
+  "strikes": 16
+ },
+ "Bradford murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-01",
+  "strikes": 21
  }
 }
