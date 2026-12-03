@@ -69,6 +69,16 @@ ROOT_CATEGORIES = [
     "Category:Unidentified murder victims",
     "Category:Cold cases",
     "Category:Overturned convictions",
+    # 2026-12-03 (autopilot): the pool ran dry. 860 of its 1,082 cases were used or refused by the gates, and the ~220
+    # left all fail the free filters, so every run from 2 Dec failed with "no guidelines-safe case". These add ~750 new
+    # titles (19 of 30 sampled passed the free filters). English-speaking countries first; every gate still applies.
+    "Category:Murder in Ireland",
+    "Category:Murder in Australia",
+    "Category:Murder in Canada",
+    "Category:Murder in New Zealand",
+    "Category:Missing person cases in Australia",
+    "Category:Unsolved murders in the United States",
+    "Category:Missing person cases in the United States",
 ]
 # Deliberately NOT included: "Category:English gangsters" and the organised-crime
 # group categories. Those articles are biographies of named individuals, and a script
