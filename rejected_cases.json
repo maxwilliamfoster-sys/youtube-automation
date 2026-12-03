@@ -1,52 +1,4 @@
 {
- "Abduction and killing of Nachshon Wachsman": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-17",
-  "strikes": 1
- },
- "Dikko affair": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-11-17",
-  "strikes": 2
- },
- "Killing of Sean Brown": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-17",
-  "strikes": 1
- },
- "Lucia de Berk case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-17",
-  "strikes": 1
- },
- "Murder of Fawziyah Javed": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-17",
-  "strikes": 2
- },
- "3 July Affair": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-17",
-  "strikes": 2
- },
- "Murder of Harvey and Jeannette Crewe": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-17",
-  "strikes": 1
- },
- "Death of Cindy James": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-11-18",
-  "strikes": 2
- },
  "Barry Bonds perjury case": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4798,5 +4750,53 @@
   "code": "unconvicted_suspect",
   "date": "2026-12-01",
   "strikes": 21
+ },
+ "Murder of Jaswinder Kaur Sidhu": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-03",
+  "strikes": 1
+ },
+ "Vallow-Daybell murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-03",
+  "strikes": 1
+ },
+ "Killing of Gabby Petito": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-03",
+  "strikes": 1
+ },
+ "Murder of Carol Ann Dougherty": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-03",
+  "strikes": 1
+ },
+ "Suitland murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-03",
+  "strikes": 1
+ },
+ "Richardson family murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-03",
+  "strikes": 1
+ },
+ "Killing of Gavin Brett": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-03",
+  "strikes": 1
+ },
+ "Murder of Robert Eric Wone": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
+  "date": "2026-12-03",
+  "strikes": 1
  }
 }

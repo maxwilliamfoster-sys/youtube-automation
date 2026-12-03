@@ -10174,6 +10174,48 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-03T21:28:38+00:00",
+   "platform": "tiktok",
+   "file": "Bloodhounds_Trace_Negrete_Then_Vanish_at_20261203_212805.mp4",
+   "sha256": "7e44e2316b832b72d87900adc30036af947121f278d914b179f79ebbac0eba6c",
+   "head": "The Michael Negrete case, explained.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.697,
+   "report": {
+    "seconds": 37.7,
+    "lufs": -14.8,
+    "speech_match": 0.89,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3595,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7134,
+     "predicted_tokens": 5053,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
