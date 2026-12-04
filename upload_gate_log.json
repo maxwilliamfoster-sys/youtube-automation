@@ -10478,6 +10478,136 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-04T20:59:43+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "adc2cba7b092e124a339c88eef340ac622a1156f913b4b65e4c52c2be0a69da0",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.689,
+   "report": {
+    "seconds": 34.73,
+    "lufs": -15.1,
+    "speech_match": 0.88,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 5,
+    "tokens": 3804,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7118,
+     "predicted_tokens": 5043,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-04T21:07:29+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "360f805425a8c2424ae21b32bdfe270e081c6db30a90ef29e851d3b4fe407840",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.677,
+   "report": {
+    "seconds": 33.4,
+    "lufs": -15.2,
+    "speech_match": 0.93,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 2,
+    "quality": 2,
+    "tokens": 3755,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7117,
+     "predicted_tokens": 5039,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-04T21:22:08+00:00",
+   "platform": "tiktok",
+   "file": "Woburn_Murder_Two_Witnesses_Blame_Each_O_20261204_212151.mp4",
+   "sha256": "82855ff8870ae6dac7056155d59dcabdfff92d76f752858cf8747a40001b9313",
+   "head": "True crime: the Melanie Melanson case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.677,
+   "report": {
+    "seconds": 32.67,
+    "lufs": -14.9,
+    "speech_match": 0.96,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3575,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7102,
+     "predicted_tokens": 5028,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
