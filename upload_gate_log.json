@@ -10608,6 +10608,94 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-04T22:27:57+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "35a63882fe460ec806dbfdd9c28627649b9a62a26743ef98ea5b6993b5da70a3",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.581,
+   "report": {
+    "seconds": 38.93,
+    "lufs": -14.9,
+    "speech_match": 0.97,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 5,
+    "quality": 4,
+    "tokens": 3824,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7111,
+     "predicted_tokens": 5031,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-04T22:49:38+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "e0b1254332b97df260c4d26c15c2c2c8a5ddb318ecfa48611baf327e3c779b15",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.618,
+   "report": {
+    "seconds": 34.57,
+    "lufs": -14.9,
+    "speech_match": 1.0,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 5,
+    "tokens": 3700,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7120,
+     "predicted_tokens": 5044,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
