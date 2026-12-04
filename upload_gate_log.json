@@ -10216,6 +10216,136 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-04T18:34:33+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "f4bd240b46a2b244227c4760135d1d9698c02d4a43ac21069c972fde4d712b3d",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.594,
+   "report": {
+    "seconds": 70.63,
+    "lufs": -15.0,
+    "speech_match": 0.9,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 5,
+    "quality": 4,
+    "tokens": 3862,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7281,
+     "predicted_tokens": 5142,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-04T18:50:17+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "4b658c4efd8e793b4a1f51c02db9c72eb2c5cd7e8b0214a3a03008676b4576c0",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.679,
+   "report": {
+    "seconds": 74.97,
+    "lufs": -15.0,
+    "speech_match": 0.96,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 5,
+    "tokens": 3851,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7281,
+     "predicted_tokens": 5133,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-04T19:12:17+00:00",
+   "platform": "tiktok",
+   "file": "Vanished_After_Crash_Car_Remains_Untouch_20261204_191133.mp4",
+   "sha256": "274e6e6a74802d3c708d844a66feaf6e72c4b89544cbecdfeb274d3817ee1720",
+   "head": "Maura Murray: the full story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.755,
+   "report": {
+    "seconds": 72.8,
+    "lufs": -14.9,
+    "speech_match": 0.9,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3694,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7272,
+     "predicted_tokens": 5130,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
