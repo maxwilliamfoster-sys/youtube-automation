@@ -1,64 +1,4 @@
 {
- "Abduction of Jody Plauché": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-20",
-  "strikes": 1
- },
- "Murder of Diane Sindall": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Zoe Nelson": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Moll McCarthy": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-21",
-  "strikes": 2
- },
- "Murder of Katarzyna Zowada": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Mueller family murders": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Arlene Arkinson": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Paiche Onyemaechi": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Tom ap Rhys Pryce": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-21",
-  "strikes": 2
- },
- "Beenham murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
  "Kidnapping of Peggy McMath": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4796,6 +4736,66 @@
  "Lynching of Mack Charles Parker": {
   "stage": "prefilter",
   "code": "sexual_violence",
+  "date": "2026-12-04",
+  "strikes": 1
+ },
+ "Murder of Juli Busken": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-04",
+  "strikes": 1
+ },
+ "Murder of Vera Page": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-04",
+  "strikes": 1
+ },
+ "Disappearance of Helena Andersson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-04",
+  "strikes": 1
+ },
+ "Murder of Ruth Waymire": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-04",
+  "strikes": 1
+ },
+ "Murder of Tara Lynn Grant": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-04",
+  "strikes": 1
+ },
+ "Death of Shedrick Thompson": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-04",
+  "strikes": 1
+ },
+ "Murders of Eve Stratford and Lynne Weedon": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-04",
+  "strikes": 1
+ },
+ "Murder of Brianna Denison": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-04",
+  "strikes": 1
+ },
+ "Murder of Erica Green": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-04",
+  "strikes": 1
+ },
+ "Murder of Sophie Hook": {
+  "stage": "prefilter",
+  "code": "minor_victim",
   "date": "2026-12-04",
   "strikes": 1
  }
