@@ -1,22 +1,4 @@
 {
- "Kidnapping of Peggy McMath": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Willington Quay child abduction case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Yasuko Watanabe": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-21",
-  "strikes": 1
- },
  "Death of Linda Chua": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4797,6 +4779,24 @@
   "stage": "prefilter",
   "code": "minor_victim",
   "date": "2026-12-04",
+  "strikes": 1
+ },
+ "Murder of Helen Gorrie": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Sian Kingi": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Disappearance of Paige Renkoski": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-05",
   "strikes": 1
  }
 }
