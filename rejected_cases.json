@@ -1,136 +1,4 @@
 {
- "Murder of Deborah Linsley": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Shawn Seesahai": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Disappearance of Cherrie Mahan": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Brighton trunk murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Lynda Farrow": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Brian King": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Freda Burnell": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Marion Parker": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Allen Redston": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Richard Everitt": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murders of Harry and Megan Tooze": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Elsie Frost": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Killing of Kirsty Bentley": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Hamdania incident": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Anthony Walker": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-21",
-  "strikes": 2
- },
- "Murder of Rohit Duggal": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Jayne MacDonald": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Hannah Foster": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "The Family Murders": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Disappearance of the Ameen family": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Kissimmee carjacking murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Harmony Montgomery": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
  "Murder of Asad Shah": {
   "stage": "prescreen",
   "code": "other",
@@ -4796,6 +4664,138 @@
  "Kidnapping of Shannon Matthews": {
   "stage": "prefilter",
   "code": "sexual_violence",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Mary-Ann Leneghan": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Manacled Mormon case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Isla Bryson case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Disappearance of Jason Landry": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Jimmy Ryce": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Death of Flora Prior": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murders of Andrew Bagby and Zachary Turner": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Thora Chamberlain": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Disappearance of Fiona Pender": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Rikki Neave": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Claire Woolterton": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Death of Katrien De Cuyper": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Oklahoma Girl Scout murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Disappearance of Virginia Carpenter": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Simon Levy case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Disappearance of Marvin Clark": {
+  "stage": "quality",
+  "code": "low_accuracy",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Freda Burnell": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Richard Everitt": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Shirley Soosay": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Masego Kgomo": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Allen Redston": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Lynsey Quy": {
+  "stage": "prefilter",
+  "code": "gore",
   "date": "2026-12-05",
   "strikes": 1
  }
