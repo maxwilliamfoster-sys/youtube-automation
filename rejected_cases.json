@@ -1,136 +1,4 @@
 {
- "Death of Sonja Engelbrecht": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Lambeth Mystery": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Kidnapping of Elliot Eastman": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Jane Thurgood-Dove": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Death of Chan Yin-lam": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Mona Tinsley": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Bedford Square Mystery": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Death of Luis Andres Colmenares": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Suzanne Bombardier": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Arenc affair": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Pimlico Mystery": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Bernadette Walker": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Death of Paulette Gebara Farah": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Tia Rigg": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Lake Bodom murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Renee and Andrew MacRae": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Sandeep Kothari": {
-  "stage": "prescreen",
-  "code": "gore",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Jaclyn Dowaliby": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Grégory Villemin": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Linda Goldstone": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Disappearance of Cédrika Provencher": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Jeanine Nicarico": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
  "Murder of Helen McCourt": {
   "stage": "prescreen",
   "code": "sexual_violence",
@@ -4796,6 +4664,138 @@
  "Murder of Daniel Handley": {
   "stage": "prefilter",
   "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murders of Annette Cooper and Todd Schultz": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Ilan Halimi": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Maria Ridulph": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Marrisa Shen": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Geylang Bahru family murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Mona Blades": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Killing of Lizzie O'Neill": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murders of Patricia Mann and Jesse McBane": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Arlene Arkinson": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "1980s Franciscan priest murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Kidnapping of George Gill Jamieson": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Killing of Judy Smith": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "New York Ripper murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "The Family Murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Jacob Wetterling": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Rilya Wilson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Don Lewis": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Brian King": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Hannah Williams": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murders of Sally McNelly and Shane Stewart": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Cassius Turvey": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Killing of Shosei Koda": {
+  "stage": "prefilter",
+  "code": "gore",
   "date": "2026-12-06",
   "strikes": 1
  }

@@ -11126,6 +11126,41 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-06T21:04:20+00:00",
+   "platform": "tiktok",
+   "file": "Cox_disappears_after_final_meeting_with__20261206_210354.mp4",
+   "sha256": "2cf0ebe57dcd1682a1a2467e2da6322b1b8aad638f5311c69c8b53f6b6c016ce",
+   "head": "Inside the Richard Colvin Cox case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.667,
+   "report": {
+    "seconds": 26.67,
+    "lufs": -15.3,
+    "speech_match": 1.0,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 10,
+    "quality": 10,
+    "tokens": 4281,
+    "retryable": false,
+    "reason": null,
+    "model": "gemini-flash-lite-latest",
+    "summary": "[ai_pass]"
+   }
   }
  ]
 }
