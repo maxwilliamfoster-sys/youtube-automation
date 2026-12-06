@@ -1,46 +1,4 @@
 {
- "Disappearance of Peng Shuai": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Whitehall Mystery": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Tracie McBride": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Disappearance of Mona Blades": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murders of Channon Christian and Christopher Newsom": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "2013 Kamduni gang rape and murder case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Patsy Morris": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
  "Death of Sonja Engelbrecht": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4796,6 +4754,48 @@
  "Bear Brook murders": {
   "stage": "prefilter",
   "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Nyleen Marshall": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Martine Vik Magnussen": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Sheree Beasley": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Kidnapping and murder of Eloá Cristina Pimentel": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Sally Anne Bowman": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Ashikaga murder case": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Daniel Handley": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
   "date": "2026-12-06",
   "strikes": 1
  }
