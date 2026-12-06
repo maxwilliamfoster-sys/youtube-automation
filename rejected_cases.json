@@ -1,424 +1,4 @@
 {
- "Murder of Asad Shah": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-21",
-  "strikes": 2
- },
- "Murder of Romona Moore": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Kidnapping of Hannah Anderson": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murders of Annette Cooper and Todd Schultz": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Brianna Ghey": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Martine Vik Magnussen": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Rosie Palmer": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Colette Aram": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Wineville Chicken Coop murders": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "D.C. mansion murders": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Reagan Tokes": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Killing of Maria Colwell": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Francis Saville Kent": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Carrie Brown": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-21",
-  "strikes": 1
- },
- "Murder of Mary Theresa Simpson": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Tulay Goren": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Assassination of Benazir Bhutto": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Sasha Marsden": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Death of Lamduan Armitage": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Inokashira Park dismemberment incident": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Killing of Timothy Wiltsey": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Muriel Drinkwater": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "2012 Alps killings": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Rajan case": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Disappearance of Relisha Rudd": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Jacob Wetterling": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Barbara Tucker": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Geeta and Sanjay Chopra kidnapping case": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Countess of Chester Hospital baby murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Clare Morrison": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Killing of Corryn Rayney": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Killing of Palmira Silva": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Aamir Siddiqi": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Dini Haryati": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Elizabeth Parravicini": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Redhead murders": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-11-22",
-  "strikes": 2
- },
- "Ashikaga murder case": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Disappearance of Krystal Fraser": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Chohan family murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Robert McCartney": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Karin Grech": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Hello Kitty murder case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Ang May Hong": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Abduction and killing of Nissim Toledano": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Ashlynne Mike": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Jessica Lunsford": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murders of Katherine and Sheila Lyon": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Killing of Damilola Taylor": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Geylang Bahru family murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Killing of Louise Jensen": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murders of Helen and Margaret Lynch": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Mary Speir Gunn": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Shana Grice": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Preston Davey": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Killing of Amy Joyner-Francis": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Aw Teck Boon": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Killing of Shanquella Robinson": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Solange Grabenheimer": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Disappearance of Amy Lynn Bradley": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Soham murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Raja Ahmed": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-11-22",
-  "strikes": 2
- },
- "Disappearance of Rahul Raju": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Paul Quinn": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Zara Aleena": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Simon Dale": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Francis Imbard affair": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Anuj Bidve": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Gitchie Manitou murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Killing of Marian Beattie": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Hena Akhter": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
  "Disappearance of Peng Shuai": {
   "stage": "prescreen",
   "code": "sexual_violence",
@@ -4797,6 +4377,426 @@
   "stage": "prefilter",
   "code": "gore",
   "date": "2026-12-05",
+  "strikes": 1
+ },
+ "Murder of Carla Walker": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Ava White": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Segametsi Mogomotsi": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Anthony Walker": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Sam Nordquist": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Henry Nowak": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Deborah Linsley": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of LeeAnna Warner": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Killing of Dot King": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Colette Aram": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Wendy Wolin": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Michael Vanzandt": {
+  "stage": "empty_script",
+  "code": "script_unusable",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Jennifer Dulos": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Ann Maguire": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Lakshmikanthan murder case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Rohit Duggal": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Tiffany Daniels": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Thomas Oliver": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Susana Morales": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Zahra Baker": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Shafia family murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Jennifer Kesse": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Maureen Braddy and Allan Whyte": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Killing of Sean Brown": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Patricia O'Connor": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Killing of Naomi Irion": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Rajan case": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Marion Parker": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Diao Aiqing": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Carol Wilkinson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murders of Harry and Megan Tooze": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Georgann Hawkins": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Elianne Andam": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Nancy Moyer": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Alphabet murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Christie Farni": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Tulay Goren": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "North Kanto serial kidnappings and murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Thomas Gibson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Zainab Ansari": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Mary Margaret Moran": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Anthonette Cayedito": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Elizabeth Parravicini": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Tina Harmon": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Noor Mukadam": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Abduction of Russian diplomats in Iraq": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Louisa Dunne": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Laci Peterson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Katarzyna Zowada": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Ellie Gould": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "1991 Austin yogurt shop murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Death of Rey Rivera": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Muriel Drinkwater": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Shirley Banks": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Killing of Timothy Wiltsey": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Betsy Aardsma": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Death of Azaria Chamberlain": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Leanne Holland": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Bega schoolgirl murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Kamarie Holland": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Karmein Chan": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Sigrid Giskegjerde Schjetne": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Janet Chandler": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Kidnapping of Jaycee Dugard": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Tia Sharp": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Sasha Marsden": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Killing of Nick Berg": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Disappearance of Nancy Guthrie": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Kriss Donald": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Bear Brook murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-06",
   "strikes": 1
  }
 }

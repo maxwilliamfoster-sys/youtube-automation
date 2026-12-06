@@ -10998,6 +10998,92 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-06T18:14:32+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "13e2021d85c8e9412c2677d366a81c43ce99767d12052cb8f70a470e5c2d9fc2",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.621,
+   "report": {
+    "seconds": 72.5,
+    "lufs": -14.9,
+    "speech_match": 0.9,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 6,
+    "quality": 8,
+    "tokens": 3822,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7281,
+     "predicted_tokens": 5140,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-06T19:36:16+00:00",
+   "platform": "tiktok",
+   "file": "Teakettle_boiled_Susan_Pearson_vanished_20261206_193527.mp4",
+   "sha256": "9c3737e60cc7fc751983d684cbb9317896eb91d6464784e04f8475fc83c86e79",
+   "head": "Susan Pearson: the full story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.691,
+   "report": {
+    "seconds": 79.43,
+    "lufs": -15.0,
+    "speech_match": 0.92,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3677,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7276,
+     "predicted_tokens": 5134,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
