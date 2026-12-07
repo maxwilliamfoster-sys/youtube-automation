@@ -1,40 +1,4 @@
 {
- "Murder of Helen McCourt": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Amber Hagerman": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Peter Weinberger": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Mandy Lemaire": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Disappearance of Damien Nettles": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Logan Mwangi": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
  "Disappearance of Crystal Rogers": {
   "stage": "legal",
   "code": "unconvicted_suspect",
@@ -4797,6 +4761,42 @@
   "stage": "prefilter",
   "code": "gore",
   "date": "2026-12-06",
+  "strikes": 1
+ },
+ "Murder of Tori Stafford": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-07",
+  "strikes": 1
+ },
+ "Cheltenham torso mystery": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-07",
+  "strikes": 1
+ },
+ "Murder of Patsy Morris": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-07",
+  "strikes": 1
+ },
+ "Death of Manon Dubé": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-07",
+  "strikes": 1
+ },
+ "Mineral, Washington murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-07",
+  "strikes": 1
+ },
+ "Murder of Jennifer Odom": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-07",
   "strikes": 1
  }
 }

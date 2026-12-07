@@ -11161,6 +11161,48 @@
     "model": "gemini-flash-lite-latest",
     "summary": "[ai_pass]"
    }
+  },
+  {
+   "checked_at": "2026-12-07T23:17:58+00:00",
+   "platform": "tiktok",
+   "file": "Missing_Man_Returns_Dead_Under_New_Ident_20261207_231636.mp4",
+   "sha256": "a7dde8427503f404d6206ff58ffafbfc7c4fb7d5658d50f490924f202b1b5511",
+   "head": "Robert Hoagland case. | True crime story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.694,
+   "report": {
+    "seconds": 82.8,
+    "lufs": -15.1,
+    "speech_match": 0.96,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3699,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7307,
+     "predicted_tokens": 5152,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
