@@ -217,8 +217,10 @@ SET_RULES = [
 GENERIC_SETS = ("office", "incident_room")
 # Sets never used, and what replaces them. The AI review blocked a cartoon on 2026-11-19
 # (run 44527156471) because the drawn house's front door and driveway read as "a real
-# private home" under the upload gate's privacy rule.
-RETIRED_SETS = {"house": "street_day"}
+# private home" under the upload gate's privacy rule. The living room / bedroom set followed
+# on 2026-12-07: 3-6 Dec the review blocked 4+ cartoons as "a residential bedroom" or "a
+# private residence"; the case board room never contradicts a line said indoors.
+RETIRED_SETS = {"house": "street_day", "home_interior": "incident_room"}
 
 
 def strong_set(sentence):
@@ -355,7 +357,8 @@ def _flat(s):
 def rule_scene(i, sentence, toks, span, convicted, prev_set=None):
     """Keyword storyboard for one sentence (no LLM needed)."""
     a, b = span
-    st = _first(SET_RULES, sentence, None) or ["office", "street_day", "incident_room", "home_interior"][i % 4]
+    st = _first(SET_RULES, sentence, None) or ["office", "street_day", "incident_room", "street_night"][i % 4]
+    st = RETIRED_SETS.get(st, st)
     if st == prev_set and st in ("office", "incident_room"):
         st = "incident_room" if st == "office" else "office"
     mood = _first(MOOD_RULES, sentence, "neutral")
@@ -408,7 +411,7 @@ def validate_scene(raw, i, sentence, toks, span, script, convicted, prev_set=Non
     named = strong_set(sentence)
     swapped = bool(named and st in GENERIC_SETS and named != st)
     if swapped:
-        st = named
+        st = RETIRED_SETS.get(named, named)
     elif st in GENERIC_SETS and st == prev_set:
         st = "incident_room" if st == "office" else "office"
     risky = risky_sentence(sentence, script, convicted)

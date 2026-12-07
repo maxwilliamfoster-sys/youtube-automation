@@ -299,6 +299,17 @@ class TestSentenceMatch(unittest.TestCase):
                           [], 6.0, use_llm=False, log=lambda *a: None)
         self.assertNotIn("house", [sc["set"] for sc in pl["scenes"]])
 
+    def test_home_interior_never_used(self):
+        # The AI review blocked 4+ cartoons 3-6 Dec as "a residential bedroom / private residence".
+        out = self._v({"set": "home_interior", "actors": [{"role": "woman"}]}, "She was last seen in her bedroom.")
+        self.assertNotEqual(out["set"], "home_interior")
+        out = self._v({"set": "office", "actors": [{"role": "police"}]}, "Police searched the kitchen and the living room.")
+        self.assertNotEqual(out["set"], "home_interior")
+        pl = planner.plan("She sat on the sofa in her bedroom. Nobody saw her leave. The case went cold. "
+                          "Detectives had no leads. Years passed. Her family still waits.",
+                          [], 12.0, use_llm=False, log=lambda *a: None)
+        self.assertNotIn("home_interior", [sc["set"] for sc in pl["scenes"]])
+
     def test_guilt_stamps_become_case_closed(self):
         script = "In 2019 he pleaded guilty to murder and was sentenced to life in prison."
         out = self._v({"set": "courtroom", "actors": [{"role": "judge"}], "props": [{"stamp": "GUILTY", "cue": "guilty"}]},
