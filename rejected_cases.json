@@ -1,136 +1,4 @@
 {
- "Murder of Rachael Anderson": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Lillelid murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Münsterland murders": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Vizconde murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Death of Kuang Zhijun": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murders of Lorraine McNab and Peter Sopow": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Killing of Chris Kaba": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of the Lowe family": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Linda Cook": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Kidnapping of Hossein Alikhani": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Andrea Scherpf and Bernd Göricke": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Disappearance of Etan Patz": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Daniel Pełka": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Disappearance of Patrick Warren and David Spencer": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Danielle Jones": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Brian McDermott": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Milly Dowler": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Disappearance of Deirdre Jacob": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Shafilea Ahmed": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Jonathan Coulom": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Disappearance of Mary Flanagan": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Kayleigh Haywood": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
  "Killing of Leah Croucher": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4796,6 +4664,138 @@
  "Favoriten Girl Murders": {
   "stage": "prefilter",
   "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Aw Teck Boon": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Zoe Nelson": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Karen Price": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Ben Kinsella": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Harmony Montgomery": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Maggie de la Riva rape case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Killing of Suzanne Jovin": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Killing of Joseph Augustus Zarelli": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Kissimmee carjacking murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Iris Temperley": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Disappearance of Elizabeth Clarke": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Death of Sonja Engelbrecht": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Jaclyn Dowaliby": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Death of Celine Cremer": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Marie Goudreau": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Grégory Villemin": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Logan Mwangi": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Disappearance of Martin Allen": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Konitz affair": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Disappearance of Steven Koecher": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Hannah Foster": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murders of John Greenwood and Gary Miller": {
+  "stage": "prefilter",
+  "code": "minor_victim",
   "date": "2026-12-08",
   "strikes": 1
  }

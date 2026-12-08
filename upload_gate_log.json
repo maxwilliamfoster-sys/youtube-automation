@@ -11245,6 +11245,92 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-08T05:00:52+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "0a25dd81f8f052766feb0f037fac657cb7fde0e3b6fbe500c588c3c28ea9125f",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.655,
+   "report": {
+    "seconds": 67.6,
+    "lufs": -14.9,
+    "speech_match": 0.93,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 5,
+    "tokens": 3818,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7271,
+     "predicted_tokens": 5135,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-08T05:34:14+00:00",
+   "platform": "tiktok",
+   "file": "Van_Found_2_Days_After_Disappearance_Van_20261208_053322.mp4",
+   "sha256": "521b1a03b422b61e7bf5286f3d420c4891f750858e289bd8bfd5c9ab7489b231",
+   "head": "Christopher Kerze: the full story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.61,
+   "report": {
+    "seconds": 82.73,
+    "lufs": -15.1,
+    "speech_match": 0.93,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3699,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7306,
+     "predicted_tokens": 5156,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
