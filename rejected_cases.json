@@ -1,70 +1,4 @@
 {
- "Disappearance of Crystal Rogers": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Disappearance of Lee Boxell": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Killing of Lyhanna Rameau Bernard": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Jean McConville": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "White House Farm murders": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Arlene Fraser": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Jimmy Mizen": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Franciscan University murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Janie Perrin": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Gatton murders": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-22",
-  "strikes": 1
- },
- "Murder of Anne Noblett": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-22",
-  "strikes": 1
- },
  "Murder of Rachael Anderson": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4797,6 +4731,72 @@
   "stage": "prefilter",
   "code": "minor_victim",
   "date": "2026-12-07",
+  "strikes": 1
+ },
+ "Killing of Louise Jensen": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Rosie Palmer": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Peter Weinberger": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Carly Ryan": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Elizabeth Parravincina": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Disappearance of Kyron Horman": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Becky O'Connell": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Ashlynne Mike": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Betty Van Patter": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Murder of Chloé Ansel": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
+  "strikes": 1
+ },
+ "Favoriten Girl Murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-08",
   "strikes": 1
  }
 }

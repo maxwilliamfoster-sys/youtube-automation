@@ -11203,6 +11203,48 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-08T03:05:27+00:00",
+   "platform": "tiktok",
+   "file": "Mysterious_Letter_Vanished_Car_20261208_030433.mp4",
+   "sha256": "a3845e8e9da0b218a4eed8e39cf5fe0eb742feee04f11fa4c4613d35ab7e360b",
+   "head": "The Toni Sharpless case, explained.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.716,
+   "report": {
+    "seconds": 76.97,
+    "lufs": -15.0,
+    "speech_match": 0.9,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3702,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7293,
+     "predicted_tokens": 5146,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
