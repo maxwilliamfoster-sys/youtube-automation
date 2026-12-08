@@ -11331,6 +11331,92 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-08T22:27:28+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "8e04d821ce0104e81b5c0d5295fb865e947c93a1ede75f056dcb77aa39a540cd",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.75,
+   "report": {
+    "seconds": 33.87,
+    "lufs": -15.1,
+    "speech_match": 0.9,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 2,
+    "quality": 2,
+    "tokens": 3725,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7131,
+     "predicted_tokens": 5053,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-08T22:43:28+00:00",
+   "platform": "tiktok",
+   "file": "Vanished_42_Years_Louisvilles_Silent_Mys_20261208_224303.mp4",
+   "sha256": "7ab03573d00e4694916d84a12989c5086c39b2198c582136dc7aedbb5804ed1e",
+   "head": "True crime: the Kidnapping of Michelle Marie Newton case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.659,
+   "report": {
+    "seconds": 34.8,
+    "lufs": -14.9,
+    "speech_match": 0.98,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3577,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7115,
+     "predicted_tokens": 5034,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
