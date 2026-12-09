@@ -11417,6 +11417,48 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-09T02:34:47+00:00",
+   "platform": "tiktok",
+   "file": "Breakfast_Clue_Leads_to_Dirickson_Murder_20261209_023341.mp4",
+   "sha256": "58de68b468489af116b93928c4b010aaaa4183b9c29ae2b9aeb707c57fb3a4d5",
+   "head": "Inside the Leonard Dirickson case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.71,
+   "report": {
+    "seconds": 76.83,
+    "lufs": -15.2,
+    "speech_match": 0.9,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3700,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7294,
+     "predicted_tokens": 5138,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
