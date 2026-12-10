@@ -1,46 +1,4 @@
 {
- "Kidnapping of Heinrich Kreipe": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Death of Colin Roach": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Murder of Syed Modi": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Disappearance of Lisa Marie Young": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Alta View Hospital hostage incident": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Bilkis Bano case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-11-25",
-  "strikes": 1
- },
- "Murder of Lauren Burk": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-25",
-  "strikes": 1
- },
  "Best Bakery case": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4796,6 +4754,48 @@
  "Murder of Naomi Smith": {
   "stage": "prefilter",
   "code": "gore",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Murder of Ashleigh Hall": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Murder of Simon Dale": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Killing of Scott Guy": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Murder of Karen Gilliland": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Murder of Aqsa Parvez": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Leongatha mushroom murders": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Murder of Tracie McBride": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
   "date": "2026-12-10",
   "strikes": 1
  }
