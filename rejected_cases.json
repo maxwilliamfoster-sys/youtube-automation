@@ -1,10 +1,4 @@
 {
- "Death of Peter Farquhar": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-24",
-  "strikes": 1
- },
  "Kidnapping of Heinrich Kreipe": {
   "stage": "prescreen",
   "code": "other",
@@ -4796,6 +4790,12 @@
  "Murder of Judith Roberts": {
   "stage": "prefilter",
   "code": "minor_victim",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Murder of Naomi Smith": {
+  "stage": "prefilter",
+  "code": "gore",
   "date": "2026-12-10",
   "strikes": 1
  }
