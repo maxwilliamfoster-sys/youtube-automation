@@ -11459,6 +11459,48 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-10T00:25:13+00:00",
+   "platform": "tiktok",
+   "file": "Beach_Mystery_Unsolved_Disappearance_20261210_002448.mp4",
+   "sha256": "2104ec289fa1f66405677190165687e1bd0f06e361db539dec4f0627a335927d",
+   "head": "Wilma Montesi case. | True crime story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.743,
+   "report": {
+    "seconds": 26.27,
+    "lufs": -15.2,
+    "speech_match": 0.92,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3586,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7087,
+     "predicted_tokens": 5034,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }

@@ -1,70 +1,4 @@
 {
- "Murder of Libby Squire": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Murder of Marie Wilks": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Disappearance of Sarah MacDiarmid": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "2008 Noida double murder case": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Death of Jean Perera Sinnappa": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "2006 Noida serial murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Murder of Reagan Simmons-Hancock": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "SOS incident": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Murder of Carole Packman": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Murder of Carol Wardell": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-24",
-  "strikes": 1
- },
- "Abduction of Chloe Ayling": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-11-24",
-  "strikes": 2
- },
  "Death of Peter Farquhar": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4797,6 +4731,72 @@
   "stage": "prefilter",
   "code": "active_proceedings",
   "date": "2026-12-09",
+  "strikes": 1
+ },
+ "Disappearance of Sofia Juarez": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Murder of Shawn Seesahai": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Murder of Karin Grech": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Murder of Tammy Alexander": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Disappearance of Diane Suzuki": {
+  "stage": "empty_script",
+  "code": "script_unusable",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Megan Williams case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Wanda Beach murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Death of Paulette Gebara Farah": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Murder of Billie-Jo Jenkins": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Wells Gray Provincial Park murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-10",
+  "strikes": 1
+ },
+ "Murder of Judith Roberts": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-10",
   "strikes": 1
  }
 }
