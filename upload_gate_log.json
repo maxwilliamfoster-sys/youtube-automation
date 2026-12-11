@@ -11669,6 +11669,85 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-11T08:43:15+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "4c8626aabedc79f08f6dc81d30f20b25158288039173bc6b0168576f9c0eafaa",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.667,
+   "report": {
+    "seconds": 32.67,
+    "lufs": -15.1,
+    "speech_match": 1.0,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 2,
+    "quality": 3,
+    "tokens": 3853,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7097,
+     "predicted_tokens": 5021,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-11T09:25:35+00:00",
+   "platform": "tiktok",
+   "file": "Killer_cop_interviewed_on_TV_days_later_20261211_092433.mp4",
+   "sha256": "19d3df495bee91a376c82b979653e6826487905bbd2fb5bf4b640f5bc718f333",
+   "head": "Cara Knott case. | True crime story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.776,
+   "report": {
+    "seconds": 78.0,
+    "lufs": -15.0,
+    "speech_match": 0.89,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 10,
+    "quality": 10,
+    "tokens": 4445,
+    "retryable": false,
+    "reason": null,
+    "model": "gemini-flash-lite-latest",
+    "summary": "[ai_pass]"
+   }
   }
  ]
 }
