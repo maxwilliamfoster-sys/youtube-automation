@@ -327,7 +327,15 @@ def important_boxes(plan, t, seed=None):
 
 
 # ---------- frames ----------
-def draw_frame(ctx, plan, t, seed):
+def draw_props(ctx, plan, t):
+    sc, _ = _scene_at(plan, t)
+    for pr, slot in _layout_props(sc["props"]):
+        _draw_prop(ctx, pr, slot, t)
+
+
+def draw_frame(ctx, plan, t, seed, person_fn=None, props=True):
+    """person_fn swaps the character drawing (the doodle style's stick figures); props=False
+    leaves the pop-ups off so a style pass can draw them clean on top afterwards."""
     sc, idx = _scene_at(plan, t)
     spec = SETS[sc["set"]]
     src(ctx, "#1c1838")
@@ -350,20 +358,39 @@ def draw_frame(ctx, plan, t, seed):
             mid_done = True
         x, y, kw = poses[j]
         role = kw.pop("role")
-        person(ctx, x, y, role=role, **kw)
+        (person_fn or person)(ctx, x, y, role=role, **kw)
     if not mid_done and spec.get("mid"):
         spec["mid"](ctx, seed + idx, t)
     if spec["fg"]:
         spec["fg"](ctx, seed + idx, t)
     ctx.restore()
     vignette(ctx, 0.45)
-    for pr, slot in _layout_props(sc["props"]):
-        _draw_prop(ctx, pr, slot, t)
+    if props:
+        draw_props(ctx, plan, t)
 
 
-def render(plan, out_path, seed_text="", fps=FPS, log=print, zones=None):
+STYLES = ("cartoon", "doodle")
+
+
+def _doodle_frame(surf, plan, t, seed):
+    """Paint the doodle frame for time t into surf; returns its drawing step (8 a second)."""
+    from . import doodle
+    step = int(t * doodle.STEP_FPS + 1e-6)
+    tq = step / doodle.STEP_FPS
+    draw_frame(SafeCtx(surf), plan, tq, seed, person_fn=doodle.stick_person, props=False)
+    doodle.paste(surf, doodle.post(doodle.jitter(doodle.grab(surf), step, seed), step, seed))
+    draw_props(SafeCtx(surf), plan, tq)          # pop-up text stays crisp: never pencil-warped
+    surf.flush()
+    return step
+
+
+def render(plan, out_path, seed_text="", fps=FPS, log=print, zones=None, style="cartoon"):
     """Silent background MP4 covering the narration + 0.6 s. zones (cartoon.layout.text_zones)
-    are the captions and cards the composer will burn in; faces and pop-ups are kept off them."""
+    are the captions and cards the composer will burn in; faces and pop-ups are kept off them.
+    style: "cartoon" (v6) or "doodle" (stick figures, pencil on paper, 8 drawings a second)."""
+    style = style or "cartoon"
+    if style not in STYLES:
+        raise ValueError(f"cartoon render: unknown style {style!r}")
     seed = zlib.crc32(seed_text.encode()) % 10000
     prepare(plan, zones or [], seed)
     moved = sum(1 for sc in plan["scenes"] if sc["cam_fix"] != [0, None])
@@ -377,10 +404,16 @@ def render(plan, out_path, seed_text="", fps=FPS, log=print, zones=None):
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     try:
+        last = None
         for i in range(n):
-            ctx = SafeCtx(surf)
-            draw_frame(ctx, plan, i / fps, seed)
-            surf.flush()
+            if style == "doodle":
+                # one drawing per step, held for the frames in between (and drawn only once)
+                if int(i / fps * 8 + 1e-6) != last:       # 8 = doodle.STEP_FPS
+                    last = _doodle_frame(surf, plan, i / fps, seed)
+            else:
+                ctx = SafeCtx(surf)
+                draw_frame(ctx, plan, i / fps, seed)
+                surf.flush()
             proc.stdin.write(bytes(surf.get_data()))
             if i % (fps * 15) == 0:
                 log(f"[Cartoon] frame {i}/{n}")
@@ -389,12 +422,16 @@ def render(plan, out_path, seed_text="", fps=FPS, log=print, zones=None):
         proc.wait()
     if proc.returncode != 0 or not os.path.exists(out_path):
         raise RuntimeError("cartoon render: ffmpeg failed")
-    log(f"[Cartoon] rendered {n} frames -> {out_path}")
+    log(f"[Cartoon] rendered {n} frames ({style}) -> {out_path}")
     return out_path
 
 
-def still(plan, t, png_path, seed_text=""):
+def still(plan, t, png_path, seed_text="", style="cartoon"):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-    draw_frame(SafeCtx(surf), plan, t, zlib.crc32(seed_text.encode()) % 10000)
+    seed = zlib.crc32(seed_text.encode()) % 10000
+    if style == "doodle":
+        _doodle_frame(surf, plan, t, seed)
+    else:
+        draw_frame(SafeCtx(surf), plan, t, seed)
     surf.write_to_png(png_path)
     return png_path

@@ -11,10 +11,10 @@ from . import planner, engine, layout, qc  # noqa: F401
 
 
 def make_background(script, word_timings, duration, out_path, title="", use_llm=True, log=print,
-                    hook_text="", cta_text="", case_tag=""):
+                    hook_text="", cta_text="", case_tag="", style="cartoon"):
     """Plan + render, keeping faces and pop-ups off the text the composer will add.
-    Returns (bg_path, plan)."""
+    style: "cartoon" (v6) or "doodle" (lever 'style'). Returns (bg_path, plan)."""
     pl = planner.plan(script, word_timings, duration, title=title, use_llm=use_llm, log=log)
     zones = layout.text_zones(duration, hook_text=hook_text, cta_text=cta_text, case_tag=case_tag)
-    engine.render(pl, out_path, seed_text=title or script[:40], log=log, zones=zones)
+    engine.render(pl, out_path, seed_text=title or script[:40], log=log, zones=zones, style=style)
     return out_path, pl

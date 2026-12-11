@@ -1,5 +1,5 @@
 {
- "_doc": "Allowed levers for the nightly experiment loop (experiment_loop.py). ONLY these levers and values can ever be applied. Order = test queue. Every value must render cleanly (hook/cta '' = no card; music_volume is the documentary music bed, default config.DOC_MUSIC_VOLUME 0.10). length 'short' (2026-11-12) = a 50-60 word script and a loop end; judged on views@72h, since a shorter video gets a higher % watched for free. length 'long' (2026-11-17) = a 190-220 word full case file (~70-80 s), also judged on views@72h; it runs before 'short'.",
+ "_doc": "Allowed levers for the nightly experiment loop (experiment_loop.py). ONLY these levers and values can ever be applied. Order = test queue. Every value must render cleanly (hook/cta '' = no card; music_volume is the documentary music bed, default config.DOC_MUSIC_VOLUME 0.10). length 'short' (2026-11-12) = a 50-60 word script and a loop end; judged on views@72h, since a shorter video gets a higher % watched for free. length 'long' (2026-11-17) = a 190-220 word full case file (~70-80 s), also judged on views@72h; it runs before 'short'. style 'doodle' (2026-12-10) = stick figures drawn as pencil on paper (cartoon/doodle.py), judged on views@72h; queued before the rest of length so it runs straight after length 'long' (series parts sit it out).",
  "channel": "buriedcasefiles",
  "metric": "avg % watched at 72h",
  "min_n": 15,
@@ -15,6 +15,16 @@
     false
    ],
    "hypothesis": "Dropping the 1.8s hook title card (straight into the spoken cold open) raises avg % watched; research says a cold open beats a title card."
+  },
+  {
+   "lever": "style",
+   "kind": "visual style",
+   "control": "cartoon",
+   "variants": [
+    "doodle"
+   ],
+   "primary": "views72",
+   "hypothesis": "Max's pick (2026-12-10), queued after length 'long': the same story drawn as wobbly pencil stick figures on paper at 8 drawings a second (line boil) instead of the v6 flat cartoon gets more views at 72h. Views have sat at ~650-700 for 8+ weeks whatever the hook or length; a look nobody else in UK true crime uses is a new reason to stop scrolling (report 'Animation styles for true crime shorts', 2026-12-10). Judged on views@72h like length."
   },
   {
    "lever": "length",

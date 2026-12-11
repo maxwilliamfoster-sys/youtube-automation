@@ -94,13 +94,13 @@ class TestNightly(Sandbox):
         exps = self.read("experiments.json")["experiments"]
         self.assertEqual(exps[0]["status"], "promoted")
         self.assertIs(self.read("loop_config.json")["values"]["hook_card"], False)
-        self.assertEqual(exps[1]["lever"], "length")         # next in the queue (2026-11-12), judged on views@72h
+        self.assertEqual(exps[1]["lever"], "style")          # next in the queue (doodle, 2026-12-10), judged on views@72h
         with mock.patch.object(ln, "collect",
                                return_value=(fake_posts(exps[1]["id"], 16, 30, 45, views_c=800, views_v=400), {})):
             ln.main([])
         exps = self.read("experiments.json")["experiments"]
         self.assertEqual(exps[1]["status"], "reverted")      # more % watched, fewer views: views decide
-        self.assertEqual(self.read("loop_config.json")["values"]["length"], "normal")
+        self.assertEqual(self.read("loop_config.json")["values"]["style"], "cartoon")
         self.assertIs(self.read("loop_config.json")["values"]["hook_card"], False)
 
     def test_dry_run_writes_nothing(self):

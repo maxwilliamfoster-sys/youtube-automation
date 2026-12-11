@@ -86,7 +86,9 @@ class CaseTag(unittest.TestCase):
             levers = json.load(fh)["levers"]
         names = [lv["lever"] for lv in levers]
         self.assertEqual(names.index("case_tag"), names.index("length") + 1)
-        self.assertEqual(names.index("length"), names.index("hook_card") + 1)
+        # 2026-12-10: the doodle style test went between hook_card and length
+        self.assertEqual(names.index("style"), names.index("hook_card") + 1)
+        self.assertEqual(names.index("length"), names.index("style") + 1)
         self.assertIs(next(lv for lv in levers if lv["lever"] == "case_tag")["control"], False)
 
 

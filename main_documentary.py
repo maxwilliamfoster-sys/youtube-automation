@@ -91,7 +91,7 @@ def _ensure_ffmpeg_on_path():
 def _loop_values():
     """Lever values for this post from the nightly experiment loop, and its arms.
 
-    Allowed levers: levers.json (hook_card, case_tag, length, cta_card, music_volume). Missing or
+    Allowed levers: levers.json (hook_card, style, length, case_tag, cta_card, music_volume). Missing or
     broken loop files give ({}, {}) and the video renders exactly as before.
     LOOP_FORCE_VALUES (JSON) previews a queued value; LOOP_FORCE_ARM pins the arm.
     """
@@ -203,6 +203,10 @@ def _generate_one() -> tuple:
         # these posts out of the cta test so they can't confound it.
         loop_vals.pop("cta_card")
         story["loop_arms"] = {k: v for k, v in story["loop_arms"].items() if "cta" not in k}
+    if story.get("series_part") and "style" in loop_vals:
+        # Every part of a series keeps one look, so series parts sit out the style test.
+        loop_vals.pop("style")
+        story["loop_arms"] = {k: v for k, v in story["loop_arms"].items() if "style" not in k}
     hook_text = story.get("hook", "") if loop_vals.get("hook_card", True) else ""
     import video_composer
     video_composer.CASE_TAG = (story.get("case_tag") or "") if loop_vals.get("case_tag", False) else ""
@@ -217,10 +221,13 @@ def _generate_one() -> tuple:
         print("\n--- STEP 4: Animating Cartoon Scenes ---")
         try:
             import cartoon
+            # lever 'style' (2026-12-10): "doodle" = stick figures, pencil on paper, 8 drawings/s
+            story["style"] = loop_vals.get("style") or "cartoon"
             cartoon_bg, plan = cartoon.make_background(
                 story["script"], tts.get("word_timings") or [], tts["duration"],
                 os.path.join(SCENE_IMAGES_DIR, prefix, "cartoon_bg.mp4"), title=story["title"],
-                hook_text=hook_text, cta_text=cta_text or "", case_tag=video_composer.CASE_TAG)
+                hook_text=hook_text, cta_text=cta_text or "", case_tag=video_composer.CASE_TAG,
+                style=story["style"])
             story["visual"] = "cartoon"
             story["cartoon_scenes"] = [{"set": s["set"], "source": s["source"]} for s in plan["scenes"]]
         except Exception as e:
