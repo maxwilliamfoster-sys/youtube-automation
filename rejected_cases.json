@@ -1,28 +1,4 @@
 {
- "Disappearance of Dulce Maria Alavez": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-11-27",
-  "strikes": 1
- },
- "Dacer–Corbito double murder case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-27",
-  "strikes": 1
- },
- "Murders of Christine and Lucy Lee": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-11-27",
-  "strikes": 1
- },
- "Kidnapping of Shahbaz Taseer": {
-  "stage": "prescreen",
-  "code": "gore",
-  "date": "2026-11-27",
-  "strikes": 1
- },
  "Death of Alberto Nisman": {
   "stage": "prescreen",
   "code": "active_proceedings",
@@ -4794,6 +4770,30 @@
   "strikes": 1
  },
  "Disappearance of Charlene Downes": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-11",
+  "strikes": 1
+ },
+ "Murder of Rachael Anderson": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-11",
+  "strikes": 1
+ },
+ "Murder of Brianna Ghey": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-11",
+  "strikes": 1
+ },
+ "Murder of Karyn Hearn Slover": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-11",
+  "strikes": 1
+ },
+ "Murders of Katherine and Sheila Lyon": {
   "stage": "prefilter",
   "code": "sexual_violence",
   "date": "2026-12-11",

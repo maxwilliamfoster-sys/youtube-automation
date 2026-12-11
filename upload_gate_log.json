@@ -11627,6 +11627,48 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-11T06:32:05+00:00",
+   "platform": "tiktok",
+   "file": "She_chased_adventure_and_vanished_comple_20261211_063123.mp4",
+   "sha256": "7e19c5288e2832f2e898c2a4110296103505847cfc99fe4c7097d4a14fd45591",
+   "head": "Inside the Leah Roberts case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.721,
+   "report": {
+    "seconds": 69.5,
+    "lufs": -15.0,
+    "speech_match": 0.96,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3659,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7233,
+     "predicted_tokens": 5100,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
