@@ -11585,6 +11585,48 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-11T03:50:56+00:00",
+   "platform": "tiktok",
+   "file": "She_vanished_Then_her_searchers_died_Par_20261211_035034.mp4",
+   "sha256": "aea30045dc29855bd0fa7f623ee52853efcadf58b0da8bf0404ab833a7929b51",
+   "head": "True crime: the Aimee Semple McPherson case. Part 1/2",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-11-17",
+   "head_similarity": 0.593,
+   "report": {
+    "seconds": 33.37,
+    "lufs": -15.0,
+    "speech_match": 0.96,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3588,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7116,
+     "predicted_tokens": 5035,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
