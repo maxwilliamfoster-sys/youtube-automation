@@ -169,10 +169,26 @@ class TestHostingAndGate(unittest.TestCase):
     def test_ai_label_only_when_ai_pictures_can_be_in_it(self):
         # Max, 2026-11-24: cartoons drawn by code + a generic TTS narrator aren't realistic
         # AI content, so no label; the stock path can use Pollinations AI photos, so it keeps it
-        self.assertFalse(md.needs_ai_label({"visual": "cartoon"}))
-        self.assertTrue(md.needs_ai_label({"visual": "stock"}))
-        self.assertTrue(md.needs_ai_label({}))
+        import config
+        with mock.patch.object(config, "NARRATOR_REAL_VOICE", False):
+            self.assertFalse(md.needs_ai_label({"visual": "cartoon"}))
+            self.assertTrue(md.needs_ai_label({"visual": "stock"}))
+            self.assertTrue(md.needs_ai_label({}))
         self.assertFalse(md._gate_profile(ai_realistic=False)["ai_realistic"])
+
+    def test_real_person_voice_clone_always_gets_the_ai_label(self):
+        # 2026-12-11: narrator cloned from Max's friend's real voice = realistic AI audio
+        import config
+        with mock.patch.object(config, "NARRATOR_REAL_VOICE", True):
+            self.assertTrue(md.needs_ai_label({"visual": "cartoon"}))
+            self.assertTrue(md.needs_ai_label({"visual": "stock"}))
+
+    def test_default_narrator_is_the_mate_clone(self):
+        import config
+        self.assertEqual(config.CHATTERBOX_REFERENCE, "assets/narrator_ref_mate.wav")
+        self.assertTrue(os.path.exists(os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), config.CHATTERBOX_REFERENCE)))
+        self.assertTrue(config.NARRATOR_REAL_VOICE)
 
     def test_post_video_sends_the_label_it_is_given(self):
         sent = {}

@@ -635,7 +635,12 @@ def needs_ai_label(story) -> bool:
     """TikTok's AI label is for REALISTIC AI images, audio or video. Cartoon videos (drawn
     by code, generic text-to-speech narrator) don't need it; the stock path can fall back
     to Pollinations AI photos, so it keeps the label (Max, 2026-11-24: the label was
-    costing views on content that doesn't need it)."""
+    costing views on content that doesn't need it).
+    2026-12-11: the narrator is now a clone of a real person's voice (config.NARRATOR_REAL_VOICE),
+    which is realistic AI audio, so every video carries the label while that is on."""
+    import config as _C
+    if getattr(_C, "NARRATOR_REAL_VOICE", False):
+        return True
     return (story or {}).get("visual") != "cartoon"
 
 

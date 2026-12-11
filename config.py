@@ -123,7 +123,15 @@ CHATTERBOX_ENABLED     = os.getenv("CHATTERBOX_ENABLED", "1") not in ("0", "fals
 # The reference is an edge-tts Ryan read of a sombre passage at -12% rate / -6 Hz.
 # REVERT: CHATTERBOX_REFERENCE=assets/narrator_ref_energetic_ryan.wav,
 #         CHATTERBOX_EXAGGERATION=1.0, CHATTERBOX_CFG_WEIGHT=0.42, CHATTERBOX_SENTENCE_GAP=0.42
-CHATTERBOX_REFERENCE   = os.getenv("CHATTERBOX_REFERENCE", "assets/narrator_ref_sombre_ryan.wav")
+# 2026-12-11 -> v5-mate-voice: the narrator is now a clone of Max's friend's real voice
+# (he gave permission). Opening 10.7 s of his own true-crime read, 24 kHz mono, loudnorm -20.
+# Clone vs his real voice 0.82 speaker similarity (sombre Ryan scored 0.31); Whisper read
+# every word. Same exaggeration/cfg/gap/tempo as v3. Switched for every video at once.
+# REVERT: CHATTERBOX_REFERENCE=assets/narrator_ref_sombre_ryan.wav, NARRATOR_REAL_VOICE=0
+CHATTERBOX_REFERENCE   = os.getenv("CHATTERBOX_REFERENCE", "assets/narrator_ref_mate.wav")
+# The reference above is a REAL person's voice, so the narration is realistic AI audio and
+# TikTok requires its AI-generated label on every video (cartoon ones too).
+NARRATOR_REAL_VOICE    = os.getenv("NARRATOR_REAL_VOICE", "1") not in ("0", "false", "False")
 CHATTERBOX_EXAGGERATION = float(os.getenv("CHATTERBOX_EXAGGERATION", "0.45"))
 # Lower cfg_weight = slower, more deliberate delivery.
 CHATTERBOX_CFG_WEIGHT  = float(os.getenv("CHATTERBOX_CFG_WEIGHT", "0.5"))
