@@ -138,7 +138,11 @@ class Lever(unittest.TestCase):
 
     def test_opencv_is_installed_in_the_cloud(self):
         with open(os.path.join(ROOT, "requirements.txt"), encoding="utf-8") as f:
-            self.assertIn("opencv-python-headless", f.read())
+            pins = [l.split("==")[1] for l in f.read().splitlines() if l.startswith("opencv-python-headless==")]
+        self.assertEqual(len(pins), 1)
+        # documentary.yml installs chatterbox-tts after requirements.txt, and on Python 3.11 it pulls
+        # numpy back to 1.26. opencv 4.12+ declares numpy>=2, so keep a build that accepts numpy 1.x too.
+        self.assertLess(tuple(int(x) for x in pins[0].split(".")[:2]), (4, 12))
 
 
 if __name__ == "__main__":
