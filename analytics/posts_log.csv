@@ -126,3 +126,4 @@ posted_utc,video_id,format,narrator_ref,exaggeration,cfg_weight,grade,duration_s
 2026-12-11T06:32,,v6-cartoon,narrator_ref_sombre_ryan.wav,0.45,0.5,overcast,69.5,Disappearance of Leah Roberts,,False,False,Her Jeep was found at the bottom of an embankment.,"{""buriedcasefiles-length-1"": ""variant""}",chatterbox
 2026-12-11T09:29,7717975823755545889,v6-cartoon,narrator_ref_sombre_ryan.wav,0.45,0.5,overcast,78.0,Murder of Cara Knott,,False,False,Craig Peyer was interviewed on television two days later.,"{""buriedcasefiles-length-1"": ""variant""}",chatterbox
 2026-12-12T04:15,,v6-cartoon,narrator_ref_sombre_ryan.wav,0.45,0.5,overcast,32.1,Disappearance of Reed Jeppson,,False,False,,"{""buriedcasefiles-length-1"": ""control""}",chatterbox
+2026-12-12T06:44,,v6-cartoon,narrator_ref_sombre_ryan.wav,0.45,0.5,overcast,34.7,Disappearance of Diane Suzuki,,False,True,Diane Suzuki vanished at 5 p.m.,"{""buriedcasefiles-length-1"": ""control""}",chatterbox

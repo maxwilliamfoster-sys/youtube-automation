@@ -11834,6 +11834,48 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-12T06:43:20+00:00",
+   "platform": "tiktok",
+   "file": "Diane_Suzukis_Vanishing_Mystery_20261212_064248.mp4",
+   "sha256": "6e0d35a2ffc1ff6a4349fcfe1ccd7231a9b2856d3e7276053e0b3d0cebe9b82c",
+   "head": "Diane Suzuki: the full story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.644,
+   "report": {
+    "seconds": 34.7,
+    "lufs": -14.8,
+    "speech_match": 0.95,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3663,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7193,
+     "predicted_tokens": 5117,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
