@@ -11792,6 +11792,48 @@
      "stage": "fewer frames"
     }
    }
+  },
+  {
+   "checked_at": "2026-12-12T04:14:38+00:00",
+   "platform": "tiktok",
+   "file": "Sisters_thirtyminute_promise_turns_deadl_20261212_041417.mp4",
+   "sha256": "50c6c6741256d51b58c1285b61d507b90a0f8cb4906891c7dcdb2bf57ebe2f20",
+   "head": "The Reed Jeppson case, explained.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.706,
+   "report": {
+    "seconds": 32.13,
+    "lufs": -15.2,
+    "speech_match": 0.98,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3660,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7192,
+     "predicted_tokens": 5116,
+     "stage": "fewer frames"
+    }
+   }
   }
  ]
 }
