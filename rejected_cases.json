@@ -1,34 +1,4 @@
 {
- "Richardson family murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-03",
-  "strikes": 1
- },
- "Killing of Gavin Brett": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-03",
-  "strikes": 1
- },
- "Murder of Robert Eric Wone": {
-  "stage": "prefilter",
-  "code": "active_proceedings",
-  "date": "2026-12-03",
-  "strikes": 1
- },
- "Murders of Kerry Graham and Francine Trimble": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Tanya Moore and Tina Rodriguez": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
  "Murder of Girly Chew Hossencofft": {
   "stage": "prefilter",
   "code": "gore",
@@ -4797,6 +4767,36 @@
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-12-12",
+  "strikes": 1
+ },
+ "Disappearance of Steven Clark": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Missing persons cases along U.S. Route 29 in Virginia": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Margaret Perry": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Disappearance of Julie Garciacelay": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murders of Karlie Pearce-Stevenson and Khandalyce Pearce": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-13",
   "strikes": 1
  }
 }

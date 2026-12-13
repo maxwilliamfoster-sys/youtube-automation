@@ -1,42 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-16T13:50:28+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "678d495c410fd61e683b44df637f65286f59656c638a3c2c51c01bd3e380affe",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 49.23,
-    "lufs": -15.1,
-    "speech_match": 0.98,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-16T15:51:18+00:00",
    "platform": "tiktok",
    "file": null,
@@ -11878,6 +11842,50 @@
      "limit": 7000,
      "requested": 7330,
      "predicted_tokens": 5198,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-13T01:40:29+00:00",
+   "platform": "tiktok",
+   "file": "Body_Hidden_Behind_Fridge_for_Ten_Years_20261213_013931.mp4",
+   "sha256": "14624a4ae71bd89318f56c16ac3d96e13f93d7874d8c95c35dc70123ee70c6e1",
+   "head": "Inside the Larry Murillo-Moncada case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [
+    "QC true_peak (…)"
+   ],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.686,
+   "report": {
+    "seconds": 65.17,
+    "lufs": -15.0,
+    "speech_match": 0.97,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3773,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7354,
+     "predicted_tokens": 5220,
      "stage": "fewer frames"
     }
    }
