@@ -1,34 +1,4 @@
 {
- "Disappearance of Andy Puglisi": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Killing of Chandra Levy": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Wettenhall family murders": {
-  "stage": "prefilter",
-  "code": "active_proceedings",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Adam Walsh": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of James Bulger": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
  "Murder of Marcus Fiesel": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4385,12 +4355,6 @@
   "date": "2026-12-13",
   "strikes": 1
  },
- "Murder of Elaine O'Hara": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-12-13",
-  "strikes": 1
- },
  "Disappearance of Logan Schiendelman": {
   "stage": "legal",
   "code": "unconvicted_suspect",
@@ -4796,6 +4760,42 @@
  "Murder of Emanuel Jaques": {
   "stage": "prefilter",
   "code": "sexual_violence",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Elaine O'Hara": {
+  "stage": "legal",
+  "code": "invites_speculation",
+  "date": "2026-12-13",
+  "strikes": 2
+ },
+ "Atlanta murders of 1979–1981": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Kelly Ann Tinyes": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Jessie Earl": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Jessie Davis": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Death of Andrew Sadek": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
   "date": "2026-12-13",
   "strikes": 1
  }

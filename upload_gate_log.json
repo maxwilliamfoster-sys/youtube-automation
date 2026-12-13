@@ -1,80 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-17T12:48:05+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "d2a5216dc37fde90dedde91756fcc945d3774fbf6830a976c8344cd490008dc5",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 49.7,
-    "lufs": -15.1,
-    "speech_match": 0.92,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 6,
-    "tokens": 4397,
-    "reason": null,
-    "summary": "[ai_block] withheld from the public log"
-   }
-  },
-  {
-   "checked_at": "2026-10-17T14:50:29+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "a7ec453f97035e0b5213b595b2085452e4c677da81016705269ffc774f3b9036",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 51.8,
-    "lufs": -15.1,
-    "speech_match": 0.91,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 5,
-    "tokens": 4358,
-    "reason": null,
-    "summary": "[ai_block] withheld from the public log"
-   }
-  },
-  {
    "checked_at": "2026-10-17T15:06:47+00:00",
    "platform": "tiktok",
    "file": null,
@@ -11909,6 +11835,92 @@
      "limit": 7000,
      "requested": 7231,
      "predicted_tokens": 5145,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-13T08:47:13+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "2da78f3242291614c7b3949a5bf7566419abae4aed547b486a80a60dfbe8b948",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.514,
+   "report": {
+    "seconds": 31.63,
+    "lufs": -14.8,
+    "speech_match": 0.99,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 6,
+    "tokens": 3879,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7206,
+     "predicted_tokens": 5127,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-13T08:54:37+00:00",
+   "platform": "tiktok",
+   "file": "The_Blue_Choker_Secret_of_Saltair_Sally_20261213_085411.mp4",
+   "sha256": "4d5f9e8528acc3d3aa55a7318e3b9485b27bf5586ca2f267589e27b835647d64",
+   "head": "Nikole Bakoles case. | True crime story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.706,
+   "report": {
+    "seconds": 33.87,
+    "lufs": -15.1,
+    "speech_match": 0.87,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3659,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7201,
+     "predicted_tokens": 5124,
      "stage": "fewer frames"
     }
    }
