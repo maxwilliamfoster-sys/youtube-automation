@@ -1,43 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-16T15:51:18+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "4e579d30b8856d7176c9e0795fb84fce4b8fae7c71a27bd325c3fa6edd420dd9",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 54.43,
-    "lufs": -15.1,
-    "speech_match": 0.96,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 3,
-    "tokens": 4369,
-    "reason": null,
-    "summary": "[ai_block] withheld from the public log"
-   }
-  },
-  {
    "checked_at": "2026-10-16T18:40:44+00:00",
    "platform": "tiktok",
    "file": null,
@@ -11886,6 +11849,50 @@
      "limit": 7000,
      "requested": 7354,
      "predicted_tokens": 5220,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-13T06:03:08+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "658184d9e94b89f579c1d4ca22ef8c7805119048ec00981c44b19bb528397dd5",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.712,
+   "report": {
+    "seconds": 32.9,
+    "lufs": -15.3,
+    "speech_match": 0.91,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 6,
+    "tokens": 3759,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7187,
+     "predicted_tokens": 5111,
      "stage": "fewer frames"
     }
    }

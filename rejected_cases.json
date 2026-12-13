@@ -1,130 +1,4 @@
 {
- "Murder of Girly Chew Hossencofft": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Janine Balding": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Atcel Olmedo": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Disappearance of Leigh Occhi": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Jun Lin": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Disappearances of Shaina Kirkpatrick and Shausha Henson": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Timothy McCoy": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Hall–Mills murder case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Death of Pheobe Bishop": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Emanuel Jaques": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Babes in the Wood murders (Pine Grove Furnace)": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Lynching of Thomas Bradshaw": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murders of Harold and Joey Pugh": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Hanna Lalango": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Killing of JonBenét Ramsey": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Leslie Mahaffy": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Atlanta murders of 1979–1981": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Ann Ogilby": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Leesa Gray": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Disappearance of Susan Powell": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Disappearance of Abigail Blagg": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
  "Murders of Lisa Cash, Christy Cawley, and Chelsea Cawley": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -2825,12 +2699,6 @@
   "date": "2026-12-08",
   "strikes": 1
  },
- "Disappearance of Logan Schiendelman": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-12-08",
-  "strikes": 1
- },
  "Murder of Jakob von Metzler": {
   "stage": "prefilter",
   "code": "gore",
@@ -4796,6 +4664,138 @@
  "Murders of Karlie Pearce-Stevenson and Khandalyce Pearce": {
   "stage": "prescreen",
   "code": "minor_victim",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Disappearance of Perry Cohen and Austin Stephanos": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Amy Yeary": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Disappearance of John and Shelly Markley": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Death of Corrie McKeague": {
+  "stage": "empty_script",
+  "code": "script_unusable",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Disappearance of Immaculate Basil": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Elaine O'Hara": {
+  "stage": "empty_script",
+  "code": "script_unusable",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Disappearance of Logan Schiendelman": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 2
+ },
+ "Murder of Robert Eric Wone": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Death of Luis Andres Colmenares": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murders of William Redmond and Helen Phelps": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Rachel McLean": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Disappearance of Randy Sellers": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Sarah Everard": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Lyn Bryant": {
+  "stage": "quality",
+  "code": "low_accuracy",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Michelle O'Keefe": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Disappearance of Lisa Marie Young": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Disappearance of Cédrika Provencher": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Suitland murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Murder of Arthur Labinjo-Hughes": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Babes in the Wood murders (Pine Grove Furnace)": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Babes in the Wood murders (Brighton)": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-13",
+  "strikes": 1
+ },
+ "Disappearance of Leigh Occhi": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
   "date": "2026-12-13",
   "strikes": 1
  }
