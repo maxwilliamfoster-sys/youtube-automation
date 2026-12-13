@@ -1,78 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-16T18:40:44+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "b689390f20301755c6d71d3d689f894b01779ee716299a85f1545d436c6a73ca",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 39.53,
-    "lufs": -14.9,
-    "speech_match": 0.92,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
-   "checked_at": "2026-10-17T12:32:16+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "b4ff7cb10a474a274a9b6bb77f567cb9c37d6a11bceb05044b81823fcd4da896",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "video check could not run (…)"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": null,
-    "lufs": null,
-    "speech_match": 0.92,
-    "longest_freeze": null,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": null,
-    "ok": null,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-17T12:48:05+00:00",
    "platform": "tiktok",
    "file": null,
@@ -11893,6 +11821,94 @@
      "limit": 7000,
      "requested": 7187,
      "predicted_tokens": 5111,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-13T06:52:59+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "4399877ff1aa41178f0e33c4c6ef27a47ae1368da4b4f1cd88acc4ef9a9e443b",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.712,
+   "report": {
+    "seconds": 33.87,
+    "lufs": -15.1,
+    "speech_match": 0.92,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 5,
+    "tokens": 3869,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7202,
+     "predicted_tokens": 5126,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-13T07:05:59+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "39bead41f04b93d91f6b64e00afd0686e9a3421979e4c1ebe23717995a4bcb20",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.623,
+   "report": {
+    "seconds": 38.73,
+    "lufs": -15.1,
+    "speech_match": 0.94,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 6,
+    "quality": 7,
+    "tokens": 3722,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7231,
+     "predicted_tokens": 5145,
      "stage": "fewer frames"
     }
    }
