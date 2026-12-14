@@ -1,116 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-17T15:06:47+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "9cf4e9e06e3bbc941a22a1d25ab7779fb48b1b836643059c8a927175096556e0",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 54.9,
-    "lufs": -15.1,
-    "speech_match": 0.93,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 5,
-    "tokens": 4434,
-    "reason": null,
-    "summary": "[ai_block] withheld from the public log"
-   }
-  },
-  {
-   "checked_at": "2026-10-17T17:45:15+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "8a20e3f3f3bc9158b076f8343e420257d11e5475b1e53de2e633c25f1da249e6",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "link in a TikTok caption (…)"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 48.17,
-    "lufs": -14.8,
-    "speech_match": 0.96,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": null,
-    "ok": null,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
-   "checked_at": "2026-10-17T17:57:06+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "52340162c200dccfd67bd2e9653a8f9ef363567fc037f100b6cf90030de6091b",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 46.1,
-    "lufs": -15.0,
-    "speech_match": 0.96,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 3,
-    "quality": 4,
-    "tokens": 4341,
-    "reason": null,
-    "summary": "[ai_block] withheld from the public log"
-   }
-  },
-  {
    "checked_at": "2026-10-18T13:01:28+00:00",
    "platform": "tiktok",
    "file": "Who_Was_He_20261018_125617.mp4",
@@ -11921,6 +11811,138 @@
      "limit": 7000,
      "requested": 7201,
      "predicted_tokens": 5124,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-14T01:21:28+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "27d15c94943dd1e1db2ee97e37581a393b1025ab5aa8f6f48bcf85cd31d791b7",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.762,
+   "report": {
+    "seconds": 70.57,
+    "lufs": -15.0,
+    "speech_match": 0.95,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 5,
+    "tokens": 3860,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7328,
+     "predicted_tokens": 5198,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-14T02:01:22+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "6853f520087bad83ef5d4778ee1a0400577c8cff08455f1e2f04841bf9dc1b93",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.571,
+   "report": {
+    "seconds": 64.3,
+    "lufs": -15.2,
+    "speech_match": 0.95,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 5,
+    "quality": 6,
+    "tokens": 3961,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7330,
+     "predicted_tokens": 5207,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-14T02:19:22+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "8462423117a232672dba8abaabc2be3f0cd013ec6b71785114415cc0b2fb0c9f",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.667,
+   "report": {
+    "seconds": 35.1,
+    "lufs": -15.1,
+    "speech_match": 0.89,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 8,
+    "quality": 9,
+    "tokens": 3801,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7220,
+     "predicted_tokens": 5144,
      "stage": "fewer frames"
     }
    }
