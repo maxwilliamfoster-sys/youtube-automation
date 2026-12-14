@@ -9,12 +9,12 @@
    "tokens": 175512
   },
   "openai/gpt-oss-20b": {
-   "requests": 50,
-   "tokens": 62406
+   "requests": 153,
+   "tokens": 201131
   },
   "qwen/qwen3.8-27b": {
-   "requests": 4,
-   "tokens": 15292
+   "requests": 5,
+   "tokens": 19120
   }
  }
 }
