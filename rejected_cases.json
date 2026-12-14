@@ -1,10 +1,4 @@
 {
- "Disappearance of Jared Negrete": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
  "Disappearance of Charles Bothuell V": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4796,6 +4790,12 @@
  "Murder of Jeff Whittington": {
   "stage": "prefilter",
   "code": "minor_victim",
+  "date": "2026-12-14",
+  "strikes": 1
+ },
+ "Murder of Dawn Olanick": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
   "date": "2026-12-14",
   "strikes": 1
  }

@@ -1,43 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-19T20:41:18+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "77e94f9c8442fa4ebcd8cf9bbe7350f1c265615f28984473750939bf3ad8cc8b",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 43.27,
-    "lufs": -15.1,
-    "speech_match": 0.95,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 3,
-    "quality": 4,
-    "tokens": 4397,
-    "reason": null,
-    "summary": "[ai_block] withheld from the public log"
-   }
-  },
-  {
    "checked_at": "2026-10-19T20:56:29+00:00",
    "platform": "tiktok",
    "file": null,
@@ -11971,6 +11934,48 @@
      "limit": 7000,
      "requested": 7197,
      "predicted_tokens": 5115,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-14T06:45:40+00:00",
+   "platform": "tiktok",
+   "file": "The_lawyer_who_vanished_during_Super_Bow_20261214_064518.mp4",
+   "sha256": "4cb7fdc70b05f7130c53b07343c3b35d06a350f1d8b95f210006148ef7208471",
+   "head": "True crime: the David Glenn Lewis case. Part 1/2",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.722,
+   "report": {
+    "seconds": 33.17,
+    "lufs": -15.0,
+    "speech_match": 0.94,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3659,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7185,
+     "predicted_tokens": 5109,
      "stage": "fewer frames"
     }
    }
