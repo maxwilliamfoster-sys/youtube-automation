@@ -1,78 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-18T15:36:10+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "5348ccbd3458812b9193d9c649953f21e16855ce6a71eb9d604be77f64acced4",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 55.6,
-    "lufs": -14.7,
-    "speech_match": 0.97,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 6,
-    "tokens": 4424,
-    "reason": null,
-    "summary": "[ai_block] withheld from the public log"
-   }
-  },
-  {
-   "checked_at": "2026-10-18T17:53:44+00:00",
-   "platform": "tiktok",
-   "file": "Kid_vanished_in_2005_20261018_174840.mp4",
-   "sha256": "057d656b610417f0356dab80450db19920ae9d2abf4638a5eb6d5bc46a0fd0f1",
-   "head": "Rahul Raju case. | True crime story.",
-   "ok": true,
-   "failures": [],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 44.1,
-    "lufs": -15.1,
-    "speech_match": 0.97,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": true,
-    "coherence": 9,
-    "quality": 9,
-    "tokens": 4157,
-    "reason": null,
-    "summary": "[ai_pass]"
-   }
-  },
-  {
    "checked_at": "2026-10-19T20:41:18+00:00",
    "platform": "tiktok",
    "file": null,
@@ -11957,6 +11885,92 @@
      "limit": 7000,
      "requested": 7333,
      "predicted_tokens": 5209,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-14T05:55:41+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "b9074527e4fde9321edd9c894706e54e5b516657c8ddf8648a30ac5132fb0d07",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.717,
+   "report": {
+    "seconds": 76.93,
+    "lufs": -15.2,
+    "speech_match": 0.97,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 5,
+    "quality": 8,
+    "tokens": 3808,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7343,
+     "predicted_tokens": 5202,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-14T06:04:25+00:00",
+   "platform": "tiktok",
+   "file": "The_Bizarre_Unsolved_Murder_Of_Blair_Ada_20261214_060406.mp4",
+   "sha256": "eb8d850eea19fc271f1691409447ee2274774cf052176df96d634e4251c1f11b",
+   "head": "Blair Adams: the full story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.655,
+   "report": {
+    "seconds": 35.3,
+    "lufs": -15.3,
+    "speech_match": 0.96,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3660,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7197,
+     "predicted_tokens": 5115,
      "stage": "fewer frames"
     }
    }
