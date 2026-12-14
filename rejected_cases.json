@@ -1,52 +1,4 @@
 {
- "Mount Pleasant murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Disappearance of Donald Izzett": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "2022 Okmulgee murders": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Disappearance of Alice Corbett": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Robert Lee Stinson case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Anders Gustafsson": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Pamela Werner": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Bernard Oliver": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
  "Murder of Jeff Whittington": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4796,6 +4748,54 @@
  "Killing of Chandra Levy": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
+  "date": "2026-12-14",
+  "strikes": 1
+ },
+ "Murder of Leslie Mahaffy": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-14",
+  "strikes": 1
+ },
+ "Murder of Ellie Butler": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-14",
+  "strikes": 1
+ },
+ "Murder of Lorenzo González Cacho": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-14",
+  "strikes": 1
+ },
+ "Murder of Rebecca Middleton": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-14",
+  "strikes": 1
+ },
+ "Murder of Laetitia Toureaux": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-14",
+  "strikes": 1
+ },
+ "Murder of Mee Kuen Chong": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-14",
+  "strikes": 1
+ },
+ "Disappearance of Brian Shaffer": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-14",
+  "strikes": 1
+ },
+ "Disappearance of Patrick McDermott": {
+  "stage": "quality",
+  "code": "low_accuracy",
   "date": "2026-12-14",
   "strikes": 1
  }

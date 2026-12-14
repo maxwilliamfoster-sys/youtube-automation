@@ -1,41 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-18T13:01:28+00:00",
-   "platform": "tiktok",
-   "file": "Who_Was_He_20261018_125617.mp4",
-   "sha256": "8d61f3cb06d3bc1e1bac6ae401435fc77b6fc193b676e257737fd0ca466dd632",
-   "head": "Peter Bergmann case case. | True crime story.",
-   "ok": true,
-   "failures": [],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 39.27,
-    "lufs": -15.1,
-    "speech_match": 0.93,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": true,
-    "coherence": 9,
-    "quality": 9,
-    "tokens": 4157,
-    "reason": null,
-    "summary": "[ai_pass]"
-   }
-  },
-  {
    "checked_at": "2026-10-18T15:10:01+00:00",
    "platform": "tiktok",
    "file": null,
@@ -11943,6 +11908,48 @@
      "limit": 7000,
      "requested": 7220,
      "predicted_tokens": 5144,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-14T03:15:26+00:00",
+   "platform": "tiktok",
+   "file": "Killer_Novelists_The_Fourth_Worlds_Dark__20261214_031453.mp4",
+   "sha256": "765405c3042bb24a34b182a244dd8ecb4dbc3bc8f2b5d702205e01a12d6506f7",
+   "head": "The Parker–Hulme murder case, explained.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.667,
+   "report": {
+    "seconds": 37.5,
+    "lufs": -15.1,
+    "speech_match": 0.93,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3670,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7209,
+     "predicted_tokens": 5130,
      "stage": "fewer frames"
     }
    }
