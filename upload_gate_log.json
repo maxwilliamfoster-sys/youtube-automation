@@ -1,41 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-20T14:00:25+00:00",
-   "platform": "tiktok",
-   "file": "Vanished_Black_Camera_Missing_Teen_Cowes_20261020_135457.mp4",
-   "sha256": "5405c6efbb18f6c834036d545b9e15e516e5fc5a83773b16685e67677b79aa1a",
-   "head": "Damien Nettles case. | True crime story.",
-   "ok": true,
-   "failures": [],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 48.73,
-    "lufs": -15.0,
-    "speech_match": 0.96,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": true,
-    "coherence": 9,
-    "quality": 9,
-    "tokens": 4260,
-    "reason": null,
-    "summary": "[ai_pass]"
-   }
-  },
-  {
    "checked_at": "2026-10-20T16:11:13+00:00",
    "platform": "tiktok",
    "file": null,
@@ -11990,6 +11955,48 @@
      "limit": 7000,
      "requested": 7186,
      "predicted_tokens": 5132,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-15T13:34:24+00:00",
+   "platform": "tiktok",
+   "file": "Black_Blazer_Mystery_From_Missouri_to_Il_20261215_133350.mp4",
+   "sha256": "f08b060c98801f40aa0c69b5482dd2538d325873263672989171b9ee50dcb526",
+   "head": "The Phoenix Coldon case, explained.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.688,
+   "report": {
+    "seconds": 36.07,
+    "lufs": -14.7,
+    "speech_match": 0.94,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3699,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7224,
+     "predicted_tokens": 5146,
      "stage": "fewer frames"
     }
    }

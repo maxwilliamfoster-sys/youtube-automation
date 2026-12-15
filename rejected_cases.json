@@ -1,70 +1,4 @@
 {
- "Murder of Tara Lynn Grant": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Death of Shedrick Thompson": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murders of Eve Stratford and Lynne Weedon": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Brianna Denison": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Erica Green": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Sophie Hook": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Helen Gorrie": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Sian Kingi": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Paige Renkoski": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Sky Metalwala": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Alesha MacPhail": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
  "Kidnapping of Peggy McMath": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4794,6 +4728,72 @@
   "strikes": 1
  },
  "Disappearance of John Patrick Kerrigan": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Disappearance of Paula Jean Welden": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Ross Parker": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Robison family murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Curtis Klassen": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murders of Kerry Graham and Francine Trimble": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Michelle Le": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Xuzhou chained woman incident": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Jonelle Matthews": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Cowden family murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Rowan Ford": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Sian Kingi": {
   "stage": "prefilter",
   "code": "sexual_violence",
   "date": "2026-12-15",
