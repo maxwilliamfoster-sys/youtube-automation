@@ -1,94 +1,4 @@
 {
- "Disappearance of Charles Bothuell V": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Lazaro Figueroa": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Lilie James": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Christopher Barrios Jr.": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Eleanor Doney": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Disappearance of Trudie Adams": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Kidnapping of Ese Oruru": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Disappearance of Tammy Belanger": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Kristen French": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Rania Alayed": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Lynching of Mack Charles Parker": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Juli Busken": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Vera Page": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Disappearance of Helena Andersson": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-04",
-  "strikes": 1
- },
- "Murder of Ruth Waymire": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-04",
-  "strikes": 1
- },
  "Murder of Tara Lynn Grant": {
   "stage": "prefilter",
   "code": "gore",
@@ -4797,6 +4707,96 @@
   "stage": "prefilter",
   "code": "active_proceedings",
   "date": "2026-12-14",
+  "strikes": 1
+ },
+ "Murder of Marcia Trimble": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Evelyn Colon": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Disappearance of Mary Flanagan": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Death of William DaShawn Hamilton": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Lazaro Figueroa": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Zebb Quinn": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Brittanee Drexel": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Betty Alexander": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Fred Fulton and Verna Decarie": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Christopher Barrios Jr.": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Keddie murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Disappearance of Andy Puglisi": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Pamela Werner": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Murder of Shana Grice": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Disappearance of John Patrick Kerrigan": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-15",
   "strikes": 1
  }
 }

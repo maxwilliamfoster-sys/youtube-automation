@@ -1,41 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-19T21:12:49+00:00",
-   "platform": "tiktok",
-   "file": "River_Body_Mysterious_Note_20261019_210804.mp4",
-   "sha256": "985f751a29e912926a324b9b5744ca112c9912885e1732496c809176e12b89c9",
-   "head": "Great Basin Murders case. | True crime story.",
-   "ok": true,
-   "failures": [],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 44.1,
-    "lufs": -15.0,
-    "speech_match": 0.91,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": true,
-    "coherence": 9,
-    "quality": 9,
-    "tokens": 4229,
-    "reason": null,
-    "summary": "[ai_pass]"
-   }
-  },
-  {
    "checked_at": "2026-10-20T14:00:25+00:00",
    "platform": "tiktok",
    "file": "Vanished_Black_Camera_Missing_Teen_Cowes_20261020_135457.mp4",
@@ -11983,6 +11948,48 @@
      "limit": 7000,
      "requested": 7204,
      "predicted_tokens": 5126,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-15T10:50:36+00:00",
+   "platform": "tiktok",
+   "file": "Vanished_Nurse_Found_3000_Feet_Below_20261215_105013.mp4",
+   "sha256": "68c65ff4b886bfe52777e90134f11bf61cd819d89377eb21dda42ab26135dbcf",
+   "head": "Gerry Largay case. | True crime story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.758,
+   "report": {
+    "seconds": 27.8,
+    "lufs": -15.1,
+    "speech_match": 0.97,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3675,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7186,
+     "predicted_tokens": 5132,
      "stage": "fewer frames"
     }
    }
