@@ -1,43 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-19T20:56:29+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "6b319313c2a9371dee86d70839df3e9a424edd69187adb02319b916a7a607929",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 48.3,
-    "lufs": -15.1,
-    "speech_match": 0.91,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 3,
-    "quality": 4,
-    "tokens": 4448,
-    "reason": null,
-    "summary": "[ai_block] withheld from the public log"
-   }
-  },
-  {
    "checked_at": "2026-10-19T21:12:49+00:00",
    "platform": "tiktok",
    "file": "River_Body_Mysterious_Note_20261019_210804.mp4",
@@ -11976,6 +11939,50 @@
      "limit": 7000,
      "requested": 7185,
      "predicted_tokens": 5109,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-15T07:05:58+00:00",
+   "platform": "tiktok",
+   "file": "Vanished_Super_Bowl_weekend_1600_miles_a_20261215_070536.mp4",
+   "sha256": "5db9ee7234163469dfc4319938709e7f9afd3772df453ca822a0308e3cf12771",
+   "head": "True crime: the David Glenn Lewis case. Part 2/2",
+   "ok": true,
+   "failures": [],
+   "warnings": [
+    "near-duplicate first caption line (…)"
+   ],
+   "gate_version": "2026-12-11",
+   "head_similarity": 1.0,
+   "report": {
+    "seconds": 34.97,
+    "lufs": -15.0,
+    "speech_match": 0.98,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3678,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7204,
+     "predicted_tokens": 5126,
      "stage": "fewer frames"
     }
    }
