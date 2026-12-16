@@ -1,64 +1,4 @@
 {
- "Disappearance of Walter Collins": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Green Bicycle Case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Babes in the Wood murders (Stanley Park)": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Steven Damman": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Mary Quigley": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Jetseta Gage": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Deaths of John and Joyce Sheridan": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Wendy Albano": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Madeleine McCann": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Death of Linda Chua": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
  "Murder of Jessica Ridgeway": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4796,6 +4736,66 @@
  "Murder of Atcel Olmedo": {
   "stage": "prefilter",
   "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Bobbie Jo Stinnett": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Heshu Yones": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Sky Metalwala": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Wendy Sewell": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Walter Collins": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Ravindra Mhatre": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Christina Marie Williams": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Steven Damman": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Killing of Ebby Steppach": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of April Tinsley": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
   "date": "2026-12-16",
   "strikes": 1
  }
