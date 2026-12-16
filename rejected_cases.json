@@ -1,70 +1,4 @@
 {
- "Murder of Holly Bobo": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Jennifer Moore": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Killing of Phillip Esposito and Louis Allen": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Stacey Mitchell": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Gail Shollar": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Amber-Rose Rush": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Paiche Onyemaechi": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "House of Blood murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Amber McFarland": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of the Grimes sisters": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Central Park jogger case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
  "Disappearance of Johnny Gosch": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4794,6 +4728,72 @@
   "strikes": 1
  },
  "Soujanya rape and murder case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Angie Dodge": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Girly Chew Hossencofft": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Shanda Sharer": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Killing of Pelumi Onifade": {
+  "stage": "prescreen",
+  "code": "active_proceedings",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Death of Lim Shiow Rong": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Green Bicycle Case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of the Notorious B.I.G.": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Brianna Denison": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Kidnapping of Jalal Sharafi": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Rania Alayed": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Gail Shollar": {
   "stage": "prefilter",
   "code": "sexual_violence",
   "date": "2026-12-16",
