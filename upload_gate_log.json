@@ -1,78 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-20T16:11:13+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "e192db7cca6783c9c5c4ffd0ffb1d903aa1e294e1892b7bb4f6f21216521d8ac",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 53.77,
-    "lufs": -15.0,
-    "speech_match": 0.94,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
-   "checked_at": "2026-10-20T16:16:30+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "e192db7cca6783c9c5c4ffd0ffb1d903aa1e294e1892b7bb4f6f21216521d8ac",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 53.77,
-    "lufs": -15.0,
-    "speech_match": 0.94,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-20T16:21:46+00:00",
    "platform": "tiktok",
    "file": null,
@@ -11997,6 +11925,94 @@
      "limit": 7000,
      "requested": 7224,
      "predicted_tokens": 5146,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-16T04:40:33+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "e01ce84a480f71ca549508fd6a9505d877652f94700d1495825a190b2fbbf251",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.677,
+   "report": {
+    "seconds": 73.2,
+    "lufs": -15.0,
+    "speech_match": 0.93,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 2,
+    "quality": 3,
+    "tokens": 3949,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7362,
+     "predicted_tokens": 5221,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-16T05:03:14+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "feaa9d86ac5413f78576129de7806806248fadcd85a5d40ce5f4a190607d49bb",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.704,
+   "report": {
+    "seconds": 75.47,
+    "lufs": -15.1,
+    "speech_match": 0.94,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 6,
+    "tokens": 3881,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7358,
+     "predicted_tokens": 5213,
      "stage": "fewer frames"
     }
    }

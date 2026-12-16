@@ -1,202 +1,4 @@
 {
- "Kidnapping of Peggy McMath": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Anthony Joseph Dolff": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Shauna Howe": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Laureen Rahn": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Mueller family murders": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Killing of Ebby Steppach": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Kirsa Jensen": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Kayla Berg": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Barbara Barnes": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Sharpe family murders": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Amy Billig": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Victoria Hall": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Decker children murders": {
-  "stage": "prefilter",
-  "code": "active_proceedings",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Death of Steven Crawford": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Angie Dodge": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearances of Terrance Williams and Felipe Santos": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Kirsty Jones": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Shanda Sharer": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Lisa Ann French": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Lundy murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Timmothy Pitzen": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance and murder of Gannon Stauch": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Bobbie Jo Stinnett": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Death of Adre-Anna Jackson": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Sara Anne Wood": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Linda Pagano": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Beenham murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Wendy Sewell": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of the Notorious B.I.G.": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Christie Marceau": {
-  "stage": "prefilter",
-  "code": "active_proceedings",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Killing of Nooran Rezayi": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Carolyn Eaton": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Death of Tina Fontaine": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
  "Murder of Lily Peters": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4797,6 +4599,204 @@
   "stage": "prefilter",
   "code": "sexual_violence",
   "date": "2026-12-15",
+  "strikes": 1
+ },
+ "Assassination of Lord Mountbatten": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Melissa Ann Tremblay": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Amy Wroe Bechtel": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Shandee Blackburn": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Tammy Zywicki": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Crawford family murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Trudie Adams": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Seath Jackson": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Dr. X killings": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Kidnapping of Peggy McMath": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murders of Jay Cook and Tanya Van Cuylenborg": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Eleanor Doney": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "West Mesa murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Rahma el-Dennaoui": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Kidnapping of Ese Oruru": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Kirsa Jensen": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Vera Page": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Killing of Jamie Meah": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Kidnapping of Colleen Stan": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Kayla Berg": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Ebony Simpson": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Donald Izzett": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Wettenhall family murders": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Helena Andersson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Dacer–Corbito double murder case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Tammy Belanger": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Alesha MacPhail": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Chaim Weiss": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Michiko Okuyama": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Leesa Gray": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Alice Corbett": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Lin family murders (Australia)": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Carolyn Eaton": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-16",
   "strikes": 1
  }
 }
