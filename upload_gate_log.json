@@ -1,42 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-20T16:27:02+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "e192db7cca6783c9c5c4ffd0ffb1d903aa1e294e1892b7bb4f6f21216521d8ac",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 53.77,
-    "lufs": -15.0,
-    "speech_match": 0.94,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-20T16:32:18+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12021,6 +11985,50 @@
      "limit": 7000,
      "requested": 7205,
      "predicted_tokens": 5133,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-16T08:48:03+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "74b1a9d85e2d71688aade5c120e8b5751791a1f84f2bce664103fde220c8a315",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.667,
+   "report": {
+    "seconds": 66.23,
+    "lufs": -14.9,
+    "speech_match": 0.92,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 5,
+    "quality": 8,
+    "tokens": 3945,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7365,
+     "predicted_tokens": 5236,
      "stage": "fewer frames"
     }
    }

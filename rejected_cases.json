@@ -1,16 +1,4 @@
 {
- "Disappearance of Adele Marie Wells": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Yasuko Watanabe": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
  "Disappearance of Walter Collins": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4794,6 +4782,18 @@
   "strikes": 1
  },
  "Beenham murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Kidnapping of Jayme Closs": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Atcel Olmedo": {
   "stage": "prefilter",
   "code": "minor_victim",
   "date": "2026-12-16",
