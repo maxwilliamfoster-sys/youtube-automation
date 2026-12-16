@@ -1,100 +1,4 @@
 {
- "Murder of Jessica Ridgeway": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Denise Amber Lee": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Kidnapping of Jalal Sharafi": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Minerliz Soriano": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Susan Poupart": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Abduction of Jody Plauché": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Dorothy Jane Scott": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Raymond Fife": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Holly Jones": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Lynching of Felix Hall": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Evelyn Hartley": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Bijan Ebrahimi": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Holly Piirainen": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Susan Smalley and Stacie Madison": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Tammy Kingery": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Ann Marie Burr": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
  "Murder of Holly Bobo": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4794,6 +4698,102 @@
   "strikes": 1
  },
  "Murder of April Tinsley": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Wendy Albano": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murders of Ben Smart and Olivia Hope": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Johnathon Robert Madden": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Victoria Hall": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Death of Steven Crawford": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Timmothy Pitzen": {
+  "stage": "factcheck_unsafe",
+  "code": "factcheck_unsafe",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Christie Marceau": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Sara Anne Wood": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Teresa Ann Davidson-Murphy": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Sharpe family murders": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Helen Gorrie": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Paige Renkoski": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Prosper family murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearances of Terrance Williams and Felipe Santos": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Robert Lee Stinson case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Soujanya rape and murder case": {
   "stage": "prefilter",
   "code": "sexual_violence",
   "date": "2026-12-16",
