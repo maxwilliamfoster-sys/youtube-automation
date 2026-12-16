@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15 16:16 UTC",
+ "updated": "2026-12-16 10:02 UTC",
  "summary": {
-  "views": 10723,
+  "views": 9657,
   "retention": 0.15727272727272726,
   "swipe_away": null,
-  "posts": 19,
+  "posts": 17,
   "note": "views = latest totals of posts from the last 7 days; retention = median avg % watched; TikTok gives no swipe-away via Buffer"
  },
  "actions": [
-  "buriedcasefiles: running buriedcasefiles-length-1 (buriedcasefiles-length-1 · views@72h: KEEP RUNNING — treatment 0.96x control (651 vs 676; 90% CI 0.88–1.04, p=0.330), n=7 vs 5 (min 15, max 30) · guardrail worse: hold)"
+  "buriedcasefiles: running buriedcasefiles-length-1 (buriedcasefiles-length-1 · views@72h: KEEP RUNNING — treatment 0.97x control (651 vs 670; 90% CI 0.89–1.07, p=0.617), n=7 vs 6 (min 15, max 30) · guardrail worse: hold)"
  ]
 }
