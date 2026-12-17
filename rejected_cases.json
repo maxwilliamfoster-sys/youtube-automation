@@ -1,142 +1,4 @@
 {
- "Murder of Rikki Neave": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Claire Woolterton": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Death of Katrien De Cuyper": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Oklahoma Girl Scout murders": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Virginia Carpenter": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Simon Levy case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Marvin Clark": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Freda Burnell": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Richard Everitt": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Shirley Soosay": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Masego Kgomo": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Allen Redston": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Lynsey Quy": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Carla Walker": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Ava White": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Segametsi Mogomotsi": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Anthony Walker": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Sam Nordquist": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Henry Nowak": {
-  "stage": "prefilter",
-  "code": "active_proceedings",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Deborah Linsley": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Disappearance of LeeAnna Warner": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Killing of Dot King": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Colette Aram": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-06",
-  "strikes": 1
- },
  "Murder of Wendy Wolin": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4796,6 +4658,144 @@
  "Disappearance of Susan Smalley and Stacie Madison": {
   "stage": "prescreen",
   "code": "active_proceedings",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Death of Tina Fontaine": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Stacey Mitchell": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "House of Blood murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Adam Walsh": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Mackenzie Cowell": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Disappearance of Jason Landry": {
+  "stage": "quality",
+  "code": "low_accuracy",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Mary-Ann Leneghan": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Jennifer Moore": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Disappearance of Virginia Carpenter": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Killing of Lasa and Zabala": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Crocker child murders": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Pistachio ice cream case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Minerliz Soriano": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Disappearance of Tabitha Tuders": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Sophie Hook": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Tair Rada": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Aundria Bowman": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Roy Tutill": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Audrii Cunningham": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Disappearance of Adele Marie Wells": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Killing of Toyosi Shittabey": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Shooting of Gold Dagal": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murders of Andrew Bagby and Zachary Turner": {
+  "stage": "prefilter",
+  "code": "minor_victim",
   "date": "2026-12-17",
   "strikes": 1
  }
