@@ -1,52 +1,4 @@
 {
- "Manacled Mormon case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Isla Bryson case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Jason Landry": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Jimmy Ryce": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Death of Flora Prior": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murders of Andrew Bagby and Zachary Turner": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Thora Chamberlain": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Fiona Pender": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
  "Murder of Rikki Neave": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4796,6 +4748,54 @@
  "Murder of Daniel Valerio": {
   "stage": "prefilter",
   "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Denise Amber Lee": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Tara Lynn Grant": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Killing of Phillip Esposito and Louis Allen": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Lynching of Felix Hall": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Disappearance of Ann Marie Burr": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Babes in the Wood murders (Stanley Park)": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Holly Jones": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Disappearance of Susan Smalley and Stacie Madison": {
+  "stage": "prescreen",
+  "code": "active_proceedings",
   "date": "2026-12-17",
   "strikes": 1
  }
