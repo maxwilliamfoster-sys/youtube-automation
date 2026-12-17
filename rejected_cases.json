@@ -1,82 +1,4 @@
 {
- "Death of Lauren Cho": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Erika Hill": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Tiahleigh Palmer": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Roy Tutill": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Death of David Glenn Lewis": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Julie Weflen": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Marion Crofts": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Sharron Prior": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Katheryne Eggleston": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Disappearance of Jamie Fraley": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Amanda Zhao": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Kidnapping of Shannon Matthews": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Mary-Ann Leneghan": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
  "Manacled Mormon case": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4794,6 +4716,84 @@
   "strikes": 1
  },
  "Lynching of Mack Charles Parker": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Barbara Barnes": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Erica Green": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Alexandra Wiwcharuk": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Yasuko Watanabe": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Elizabeth Olten": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of James Bulger": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Tara Grinstead murder case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Martha Moxley": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Death of Carl Isaacs Jr.": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Killing of Nooran Rezayi": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Penny Bell": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Tiahleigh Palmer": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Daniel Valerio": {
   "stage": "prefilter",
   "code": "sexual_violence",
   "date": "2026-12-17",
