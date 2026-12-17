@@ -1,94 +1,4 @@
 {
- "Disappearance of Johnny Gosch": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Death of Paula Hounslea": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Kidnapping of Selsela Alikhil": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Babes in the Wood murders (Epping Forest)": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Killing of Tayla and Murphy Cox": {
-  "stage": "prefilter",
-  "code": "active_proceedings",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Becky Watts": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Michael Gilbert": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Martha Moxley": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Daniel Valerio": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Bella Bond": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Santosh Deshmukh": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Killing of Rachel Nickell": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Killing of Lasa and Zabala": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murders of Tay Chow Lyang and Tony Tan Poh Chuan": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-05",
-  "strikes": 1
- },
- "Murder of Elizabeth Olten": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-05",
-  "strikes": 1
- },
  "Death of Lauren Cho": {
   "stage": "legal",
   "code": "unconvicted_suspect",
@@ -4797,6 +4707,96 @@
   "stage": "prefilter",
   "code": "sexual_violence",
   "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance and murder of Gannon Stauch": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Zoe Parker": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Holly Piirainen": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Jill Meagher": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Kidnapping of Elliot Eastman": {
+  "stage": "prescreen",
+  "code": "active_proceedings",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Bijan Ebrahimi": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Central Park jogger case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Reet Jurvetson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Amber-Rose Rush": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Amy Billig": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Becky Watts": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Murder of Kristen French": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-16",
+  "strikes": 1
+ },
+ "Disappearance of Amber McFarland": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Kirsty Jones": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Lynching of Mack Charles Parker": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
   "strikes": 1
  }
 }
