@@ -1,42 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-20T16:42:51+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "e192db7cca6783c9c5c4ffd0ffb1d903aa1e294e1892b7bb4f6f21216521d8ac",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 53.77,
-    "lufs": -15.0,
-    "speech_match": 0.94,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-20T16:48:07+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12045,6 +12009,48 @@
      "limit": 7000,
      "requested": 7409,
      "predicted_tokens": 5253,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-17T19:18:03+00:00",
+   "platform": "tiktok",
+   "file": "Vanished_Car_Crash_Midnight_Abandonment__20261217_191732.mp4",
+   "sha256": "edde0d6d551c81f626511d029cecc5bceaf1a1387ea55851b243698eaa956993",
+   "head": "Jason Landry: the full story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.679,
+   "report": {
+    "seconds": 36.03,
+    "lufs": -15.5,
+    "speech_match": 0.92,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3683,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7220,
+     "predicted_tokens": 5141,
      "stage": "fewer frames"
     }
    }

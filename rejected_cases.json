@@ -1,52 +1,4 @@
 {
- "Murder of Wendy Wolin": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Disappearance of Michael Vanzandt": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Jennifer Dulos": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Ann Maguire": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Lakshmikanthan murder case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Rohit Duggal": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Disappearance of Tiffany Daniels": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Thomas Oliver": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-06",
-  "strikes": 1
- },
  "Murder of Susana Morales": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4796,6 +4748,54 @@
  "Murders of Andrew Bagby and Zachary Turner": {
   "stage": "prefilter",
   "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Deborah Linsley": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Sam Nordquist": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Isla Bryson case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Shauna Howe": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "2017 Bucks County murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Paiche Onyemaechi": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Murder of Wendy Wolin": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-17",
+  "strikes": 1
+ },
+ "Killing of Tayla and Murphy Cox": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
   "date": "2026-12-17",
   "strikes": 1
  }
