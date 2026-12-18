@@ -136,7 +136,11 @@ def check_content(plan):
         sent = sc["text"]
         flat = f" {planner._flat(sent)} "
         named = planner.strong_set(sent)
-        if named and sc["set"] in planner.GENERIC_SETS:
+        # A retired set (home interior -> incident room, house -> street) is never drawn, so
+        # its replacement is the right picture. Before 2026-12-18 this blocked 3+ finished
+        # videos 16-17 Dec ("set in the incident room but ... a home interior scene").
+        named = planner.RETIRED_SETS.get(named, named) if named else named
+        if named and named != sc["set"] and sc["set"] in planner.GENERIC_SETS:
             failures.append(f"scene {k + 1} is set in the {sc['set'].replace('_', ' ')} but the narrator is "
                             f"talking about a {named.replace('_', ' ')} scene ('{sent[:60]}')")
         for pr in sc["props"]:

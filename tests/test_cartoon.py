@@ -267,6 +267,17 @@ class TestCartoonGate(unittest.TestCase):
         self.assertTrue(any("boat icon" in f for f in failures), failures)
         self.assertTrue(any("courtroom scene" in f for f in failures), failures)
 
+    def test_content_accepts_the_retired_sets_replacement(self):
+        # 16-17 Dec: "set in the incident room but ... a home interior scene" blocked finished videos,
+        # although the home interior is retired and always drawn as the incident room.
+        from cartoon import qc
+        _, pl = _court_plan()
+        engine.prepare(pl, [], seed=1)
+        sc = pl["scenes"][1]
+        sc["text"] = "Her purse and most belongings sat inside, but her passport was gone."
+        sc["set"] = "incident_room"
+        self.assertFalse([f for f in qc.check_content(pl) if "is set in the" in f])
+
 
 class TestSentenceMatch(unittest.TestCase):
     def _v(self, raw, sentence, script=SCRIPT, prev=None):
