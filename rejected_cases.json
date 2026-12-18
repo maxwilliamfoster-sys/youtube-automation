@@ -1,10 +1,4 @@
 {
- "Murder of Tia Sharp": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-06",
-  "strikes": 1
- },
  "Murder of Sasha Marsden": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4794,6 +4788,12 @@
   "strikes": 1
  },
  "Murders of Jennifer Ertman and Elizabeth Peña": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-18",
+  "strikes": 1
+ },
+ "Murder of Lisa Ann French": {
   "stage": "prefilter",
   "code": "sexual_violence",
   "date": "2026-12-18",
