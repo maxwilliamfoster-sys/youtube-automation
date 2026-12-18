@@ -1,52 +1,4 @@
 {
- "Murder of Sasha Marsden": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Killing of Nick Berg": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Disappearance of Nancy Guthrie": {
-  "stage": "prefilter",
-  "code": "active_proceedings",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Kriss Donald": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Bear Brook murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Disappearance of Nyleen Marshall": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Martine Vik Magnussen": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Sheree Beasley": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-06",
-  "strikes": 1
- },
  "Kidnapping and murder of Eloá Cristina Pimentel": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4794,6 +4746,54 @@
   "strikes": 1
  },
  "Murder of Lisa Ann French": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-18",
+  "strikes": 1
+ },
+ "Murder of Diao Aiqing": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-18",
+  "strikes": 1
+ },
+ "Shafia family murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-18",
+  "strikes": 1
+ },
+ "Murder of Lynsey Quy": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-18",
+  "strikes": 1
+ },
+ "Disappearance of Jamie Fraley": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-18",
+  "strikes": 1
+ },
+ "Murder of Alisha Heinrich": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-18",
+  "strikes": 1
+ },
+ "Murder of Olivia Pratt-Korbel": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-18",
+  "strikes": 1
+ },
+ "Disappearance of Marvin Clark": {
+  "stage": "quality",
+  "code": "low_accuracy",
+  "date": "2026-12-18",
+  "strikes": 1
+ },
+ "Bega schoolgirl murders": {
   "stage": "prefilter",
   "code": "sexual_violence",
   "date": "2026-12-18",
