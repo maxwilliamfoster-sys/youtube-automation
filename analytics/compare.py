@@ -50,6 +50,22 @@ def _case_key(text):
     return re.sub(r"[^a-z]", "", text.lower())[:18]
 
 
+def _letters(text):
+    return re.sub(r"[^a-z]", "", (text or "").lower())
+
+
+def _caption_names_case(desc, case):
+    """True when the caption's opening names the logged case, whatever the title style
+    ('The X case, explained.', 'X: the full story.', 'Inside the X case.', 'True crime:
+    the X case.', 'X case. | ...'). Autopilot 2026-12-18: the old key only read the text
+    before ' case.', so 17 of ~30 length-test posts since 30 Nov lost their arm."""
+    full = _letters(case)
+    core = _letters(re.sub(r"^(murder|killing|disappearance|death|deaths|murders|kidnapping|"
+                           r"abduction|disappearances) of (the )?", "", (case or "").strip(), flags=re.I))
+    head = _letters(desc[:160])
+    return bool(core) and len(core) >= 6 and (core in head or (full and full in head))
+
+
 def load_videos():
     """video_id -> {posted, dur, format, exp, views[(age,v)], likes[(age,v)], watch[(age,pct)]}"""
     snaps = _read("snapshots.csv")
@@ -76,6 +92,13 @@ def load_videos():
             part = m.group(1) if m else ""
             row = next((r for r in free if key and _case_key(r.get("case")) == key
                         and (r.get("series_part") or "") == part), None)
+            if row is None:
+                # Scheduled posts go live up to ~30 h after they are logged; never match
+                # a row logged after the video went out or more than 48 h before it.
+                row = next((r for r in free if (r.get("series_part") or "") == part
+                            and r.get("posted_utc")
+                            and 0 <= (_t(v["posted"]) - _t(r["posted_utc"])).total_seconds() <= 48 * 3600
+                            and _caption_names_case(v["desc"], r.get("case"))), None)
             if row is None:
                 near = [(abs((_t(r["posted_utc"]) - _t(v["posted"])).total_seconds()), i)
                         for i, r in enumerate(free) if r.get("posted_utc")]
