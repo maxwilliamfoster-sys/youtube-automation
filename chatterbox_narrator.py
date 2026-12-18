@@ -73,7 +73,27 @@ def sentence_match(heard: str, sentence: str) -> float:
     blocks = SequenceMatcher(None, want, got, autojunk=False).get_matching_blocks()
     matched = sum(b.size for b in blocks) / len(want)
     extra = max(0, len(got) - len(want)) / len(want)     # repeated or invented words
+    if _echoed_ending(heard, sentence):
+        return 0.0
     return max(0.0, matched - extra)
+
+
+def _echoed_ending(heard: str, sentence: str) -> bool:
+    """The last word said again after the sentence ends ("never found. found.", "windshield. field.").
+    Heard on posted videos in Dec 2026; one extra word only cost ~7% of the score, so it passed. Names count
+    here (the echo is often a name), and a sentence that itself ends on a doubled word is left alone."""
+    h, s = _words(heard), _words(sentence)
+    if len(h) < 2 or len(h) <= len(s):
+        return False
+    return _echo(h[-2], h[-1]) and not (len(s) >= 2 and _echo(s[-2], s[-1]))
+
+
+def _echo(before: str, last: str) -> bool:
+    """`last` repeats the end of `before`: same last 3+ letters, covering most of `last`."""
+    n = 0
+    while n < min(len(before), len(last)) and before[-1 - n] == last[-1 - n]:
+        n += 1
+    return n >= 3 and n >= 0.6 * len(last)
 
 
 class _SentenceChecker:
