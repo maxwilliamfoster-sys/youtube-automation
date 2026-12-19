@@ -2,12 +2,16 @@
  "day": "2026-12-19",
  "models": {
   "openai/gpt-oss-120b": {
-   "requests": 37,
-   "tokens": 46778
+   "requests": 82,
+   "tokens": 104854
+  },
+  "openai/gpt-oss-20b": {
+   "requests": 25,
+   "tokens": 31010
   },
   "qwen/qwen3.8-27b": {
-   "requests": 2,
-   "tokens": 7549
+   "requests": 3,
+   "tokens": 11327
   }
  }
 }
