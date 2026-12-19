@@ -1,42 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-20T19:01:05+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "d21a13e3dd4574c88ac38f888bc157c54195cec836e9667693b9a277eb34e532",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "video check could not run (…)"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": null,
-    "lufs": null,
-    "speech_match": 0.89,
-    "longest_freeze": null,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": null,
-    "ok": null,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-21T14:02:49+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12098,6 +12062,48 @@
      "limit": 7000,
      "requested": 7200,
      "predicted_tokens": 5122,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-19T19:18:25+00:00",
+   "platform": "tiktok",
+   "file": "Vanished_on_Trail_One_Photo_Remains_20261219_191806.mp4",
+   "sha256": "8451cdf4868db640076e8b54fdc9a7df4ea445053c9e14ec027f8873714ae4c2",
+   "head": "Jared Negrete: the full story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.667,
+   "report": {
+    "seconds": 35.43,
+    "lufs": -15.1,
+    "speech_match": 0.92,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3657,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7192,
+     "predicted_tokens": 5111,
      "stage": "fewer frames"
     }
    }

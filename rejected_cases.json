@@ -1,16 +1,4 @@
 {
- "Murder of Mandy Lemaire": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Disappearance and death of Marion Barter": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-08",
-  "strikes": 1
- },
  "Murder of Jeffrey Howe": {
   "stage": "prefilter",
   "code": "gore",
@@ -4796,6 +4784,18 @@
  "Killing of Timothy Wiltsey": {
   "stage": "prefilter",
   "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Kidnapping and murder of Eloá Cristina Pimentel": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Disappearance of Christie Farni": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
   "date": "2026-12-19",
   "strikes": 1
  }
