@@ -1,78 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-20T17:09:11+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "e192db7cca6783c9c5c4ffd0ffb1d903aa1e294e1892b7bb4f6f21216521d8ac",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 53.77,
-    "lufs": -15.0,
-    "speech_match": 0.94,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
-   "checked_at": "2026-10-20T17:14:27+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "e192db7cca6783c9c5c4ffd0ffb1d903aa1e294e1892b7bb4f6f21216521d8ac",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 53.77,
-    "lufs": -15.0,
-    "speech_match": 0.94,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-20T17:39:39+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12077,6 +12005,92 @@
      "limit": 7000,
      "requested": 7268,
      "predicted_tokens": 5163,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-19T15:17:28+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "0dc39b7827d55408df9c56372f6921a8cc516ed66299735cdf1e374b428c2c69",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.719,
+   "report": {
+    "seconds": 32.9,
+    "lufs": -15.1,
+    "speech_match": 0.94,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 5,
+    "tokens": 3771,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7215,
+     "predicted_tokens": 5138,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-19T15:48:09+00:00",
+   "platform": "tiktok",
+   "file": "Backpack_Left_Behind_Mystery_Unfolds_on__20261219_154719.mp4",
+   "sha256": "41093f33588f0320cc7b45853522751c9058a7e064cb7ae8a2dcb5212c69e066",
+   "head": "The Rachel Funari case, explained.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.677,
+   "report": {
+    "seconds": 77.23,
+    "lufs": -14.9,
+    "speech_match": 0.96,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3778,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7364,
+     "predicted_tokens": 5219,
      "stage": "fewer frames"
     }
    }

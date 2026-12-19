@@ -1,130 +1,4 @@
 {
- "New York Ripper murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "The Family Murders": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Jacob Wetterling": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Disappearance of Rilya Wilson": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Disappearance of Don Lewis": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Brian King": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Hannah Williams": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murders of Sally McNelly and Shane Stewart": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Cassius Turvey": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Killing of Shosei Koda": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-06",
-  "strikes": 1
- },
- "Murder of Tori Stafford": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-07",
-  "strikes": 1
- },
- "Cheltenham torso mystery": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-07",
-  "strikes": 1
- },
- "Murder of Patsy Morris": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-07",
-  "strikes": 1
- },
- "Death of Manon Dubé": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-07",
-  "strikes": 1
- },
- "Mineral, Washington murders": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-07",
-  "strikes": 1
- },
- "Murder of Jennifer Odom": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-07",
-  "strikes": 1
- },
- "Killing of Louise Jensen": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Rosie Palmer": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Peter Weinberger": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Carly Ryan": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Elizabeth Parravincina": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-08",
-  "strikes": 1
- },
  "Disappearance of Kyron Horman": {
   "stage": "prescreen",
   "code": "unconvicted_suspect",
@@ -4797,6 +4671,132 @@
   "stage": "prefilter",
   "code": "sexual_violence",
   "date": "2026-12-18",
+  "strikes": 1
+ },
+ "Murder of Katarzyna Zowada": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murders of Jacqueline Ansell-Lamb and Barbara Mayo": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Ashikaga murder case": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Arlene Arkinson": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Killing of Judy Smith": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Tia Sharp": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Geylang Bahru family murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murders of Nathan O'Brien, Kathryn Liknes, and Alvin Liknes": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Ellie Gould": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Killing of Rachel Nickell": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Disappearance of Thomas Gibson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Mueller family murders": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "1991 Austin yogurt shop murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Killing of Naomi Irion": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Disappearance of Fiona Pender": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Hannah Williams": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Ilan Halimi": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Marion Crofts": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Patsy Morris": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Noor Mukadam": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Death of Manon Dubé": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
   "strikes": 1
  }
 }
