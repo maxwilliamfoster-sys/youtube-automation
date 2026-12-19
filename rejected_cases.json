@@ -1,106 +1,4 @@
 {
- "Murder of Jeffrey Howe": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Death of Lamduan Armitage": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Suellen Evans": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Jakob von Metzler": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Dawn Magyar": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Disappearance of Robin Graham": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Mona Tinsley": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Disappearance of Mary Louise Day": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Killing of Savannah Graziano": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murders of Lorraine McNab and Peter Sopow": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Bob Chappell": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Joanna Yeates": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Disappearance of Suzy Lamplugh": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "2013 Kamduni gang rape and murder case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Willington Quay child abduction case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Kacie Woody": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-08",
-  "strikes": 1
- },
- "Murder of Hailey Owens": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-08",
-  "strikes": 1
- },
  "Hello Kitty murder case": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4796,6 +4694,108 @@
  "Disappearance of Christie Farni": {
   "stage": "prescreen",
   "code": "unconvicted_suspect",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Sigrid Giskegjerde Schjetne": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "1980s Franciscan priest murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Disappearance of Ann Gotlib": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Susana Morales": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Logan Mwangi": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Zoe Nelson": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Shirley Soosay": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Hannah Foster": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Abduction of Russian diplomats in Iraq": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Disappearance of Steven Koecher": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Carla Walker": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murders of Annette Cooper and Todd Schultz": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murders of Lorraine McNab and Peter Sopow": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Jacob Wetterling": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Murder of Jetseta Gage": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Lakshmikanthan murder case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-19",
+  "strikes": 1
+ },
+ "Willington Quay child abduction case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
   "date": "2026-12-19",
   "strikes": 1
  }

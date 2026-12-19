@@ -1,43 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-21T14:02:49+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "6ec7112bd5382bf0f599a8ceb65d9b064f66f627c7d8d8b3475fd6ef83ed7b53",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 44.03,
-    "lufs": -14.9,
-    "speech_match": 0.99,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 3,
-    "quality": 4,
-    "tokens": 4350,
-    "reason": null,
-    "summary": "[ai_block] withheld from the public log"
-   }
-  },
-  {
    "checked_at": "2026-10-21T14:18:31+00:00",
    "platform": "tiktok",
    "file": "Lock_Clicked_Life_Ended_20261021_141303.mp4",
@@ -12104,6 +12067,48 @@
      "limit": 7000,
      "requested": 7192,
      "predicted_tokens": 5111,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-19T21:07:43+00:00",
+   "platform": "tiktok",
+   "file": "Ohio_Skeleton_Mystery_Solved_20261219_210658.mp4",
+   "sha256": "4b5226f47db6189ce298c2d8fe67e5a77c16645b76f6c97eb2a86c41be987c4c",
+   "head": "True crime: the Linda Pagano case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.746,
+   "report": {
+    "seconds": 64.1,
+    "lufs": -15.0,
+    "speech_match": 0.95,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3745,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7328,
+     "predicted_tokens": 5205,
      "stage": "fewer frames"
     }
    }
