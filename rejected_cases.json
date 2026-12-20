@@ -1,154 +1,4 @@
 {
- "Murder of Diane Sindall": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Suzanne Bombardier": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Ipswich serial murders": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Hena Akhter": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Disappearance of Arianna Fitts": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Disappearance of Rachel Antonio": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murders of Helen and Margaret Lynch": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Ann Heron": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Mark Tildesley": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Terry Bowers Jr.": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Killing of Damilola Taylor": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Kidnapping of Debra Puglisi": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Denise McGregor": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Disappearance of Erin Foster and Jeremy Bechtel": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Leanne Tiernan": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Preston Davey": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Cannock Chase murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Tanya Jackson and Tatiana Dykes": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Simone Strobel": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Milly Dowler": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Disappearance of Susan Walsh": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Disappearance of Zelimkhan Murdalov": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Setiabudi 13 case": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murders of Pamela Buckley and James Freund": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "D.C. mansion murders": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-09",
-  "strikes": 1
- },
  "Soham murders": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4798,5 +4648,155 @@
   "code": "other",
   "date": "2026-12-20",
   "strikes": 2
+ },
+ "Disappearance of Relisha Rudd": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Killing of Palmira Silva": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Disappearance of Nancy Moyer": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Lake Bodom murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Disappearance of Jennifer Kesse": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Huntington, West Virginia prom night murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Disappearance of Mona Blades": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Elsie Frost": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Diane Sindall": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Meredith Emerson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Tina Harmon": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Yingying Zhang": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Oklahoma Girl Scout murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Killing of Joseph Augustus Zarelli": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Kern County child abuse cases": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Disappearance of Patrick Warren and David Spencer": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Peter Weinberger": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Mary Quigley": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Preston Davey": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Maggie de la Riva rape case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Death of Rey Rivera": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of the Lowe family": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Death of Sherin Mathews": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Jakob von Metzler": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of the monks of Tibhirine": {
+  "stage": "prescreen",
+  "code": "gore",
+  "date": "2026-12-20",
+  "strikes": 1
  }
 }
