@@ -1,58 +1,4 @@
 {
- "Soham murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Killing of Julie Ward": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Bernadette Walker": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Vickie Deblieux": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Villisca axe murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Udin": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Serena McKay": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Murder of Jean McConville": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-09",
-  "strikes": 1
- },
- "Killing of Salwan Momika": {
-  "stage": "prefilter",
-  "code": "active_proceedings",
-  "date": "2026-12-09",
-  "strikes": 1
- },
  "Death of Jaryd Atadero": {
   "stage": "prescreen",
   "code": "minor_victim",
@@ -4795,6 +4741,60 @@
  },
  "Murder of the monks of Tibhirine": {
   "stage": "prescreen",
+  "code": "gore",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Disappearance of Tiffany Sessions": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Peggy Hettrick": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "The Family Murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Amanda Zhao": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Disappearance of Mary Louise Day": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Death of Sonja Engelbrecht": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Disappearance of Beverly Potts": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "Murder of Sheree Beasley": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-20",
+  "strikes": 1
+ },
+ "D.C. mansion murders": {
+  "stage": "prefilter",
   "code": "gore",
   "date": "2026-12-20",
   "strikes": 1
