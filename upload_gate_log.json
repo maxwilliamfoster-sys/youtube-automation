@@ -1,41 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-21T14:18:31+00:00",
-   "platform": "tiktok",
-   "file": "Lock_Clicked_Life_Ended_20261021_141303.mp4",
-   "sha256": "38065b8de207e90cbd074b3ba8b3a4ac6adb023e2c604ea0059ad0c1d6206541",
-   "head": "Matthew Kitandwe case. | UK crime story.",
-   "ok": true,
-   "failures": [],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 50.4,
-    "lufs": -14.9,
-    "speech_match": 0.93,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": true,
-    "coherence": 9,
-    "quality": 9,
-    "tokens": 4225,
-    "reason": null,
-    "summary": "[ai_pass]"
-   }
-  },
-  {
    "checked_at": "2026-10-21T16:23:22+00:00",
    "platform": "tiktok",
    "file": "Mystery_Red_Car_on_CarFree_Promenade_20261021_162020.mp4",
@@ -12109,6 +12074,48 @@
      "limit": 7000,
      "requested": 7328,
      "predicted_tokens": 5205,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-20T15:35:04+00:00",
+   "platform": "tiktok",
+   "file": "Three_Women_Found_After_Twelve_Years_Und_20261220_153428.mp4",
+   "sha256": "4799cb2902269495496ba0e719da95fa7022bd0e968b2b630fdb1fba2a003f1f",
+   "head": "Inside the 2018 Wayne Place murder case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.629,
+   "report": {
+    "seconds": 35.83,
+    "lufs": -15.2,
+    "speech_match": 0.95,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3677,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7204,
+     "predicted_tokens": 5127,
      "stage": "fewer frames"
     }
    }
