@@ -52,7 +52,7 @@
     "views72": 647.6175
    },
    "verdict": "keep running",
-   "last_judged": "2026-12-19",
+   "last_judged": "2026-12-20",
    "result": "buriedcasefiles-length-1 · views@72h: KEEP RUNNING — treatment 1.00x control (648 vs 648; 90% CI 0.93–1.05, p=0.818), n=13 vs 15 (min 15, max 30) · guardrail worse: hold"
   }
  ]
