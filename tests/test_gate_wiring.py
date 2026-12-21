@@ -199,6 +199,7 @@ class TestGitErrors(unittest.TestCase):
         bad = mock.Mock(returncode=1, stdout="",
                         stderr="fatal: https://x-access-token:SECRET123@github.com/o/r.git denied")
         with mock.patch.object(tiktok_buffer.subprocess, "run", return_value=bad), \
+                mock.patch.object(tiktok_buffer.time, "sleep"), \
                 mock.patch.dict(os.environ, {"GITHUB_TOKEN": "SECRET123"}):
             with self.assertRaises(tiktok_buffer.PublishError) as cm:
                 tiktok_buffer._git(["push", "origin", "media"], ".")

@@ -39,6 +39,15 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 POOL_FILE = os.path.join(BASE_DIR, "case_pool.json")
 POOL_TTL_DAYS = 30
 
+# 2026-12-21: the audience is 91% UK. Over 101 videos under 46 s, UK cases were watched 7.5 s against 6.0 s (p=0.001),
+# got 18 likes against 12 (p=0.01) and 750 views against 699 (p=0.003), yet only 1 post in 5 since the cartoons was a
+# UK case. So most picks come from UK cases and the rest from anywhere (Max, 2026-10-09: "they don't all have to be UK").
+UK_SHARE = float(os.environ.get("UK_SHARE", "0.75"))
+_UK_TEXT = re.compile(r"\b(england|scotland|(?<!new south )wales|united kingdom|u\.?k\.?|britain|british|english|scottish|welsh|"
+                      r"london|manchester|birmingham|liverpool|leeds|sheffield|bristol|glasgow|edinburgh|cardiff|"
+                      r"yorkshire|lancashire|kent|essex|sussex|surrey|norfolk|suffolk|devon|cornwall|dorset|"
+                      r"merseyside|midlands)\b", re.I)
+
 # Roots are expanded through their sub-categories (by country, by decade), which is
 # where the breadth comes from — a few roots fan out into thousands of real cases.
 ROOT_CATEGORIES = [
@@ -300,6 +309,30 @@ def build_pool(depth: int = 2) -> list:
     return sorted(titles)
 
 
+def uk_titles(titles: list) -> list:
+    """The titles whose Wikipedia short description ("1993 murder in London, England") or own name says UK.
+    50 titles a call, so the whole pool costs about 40 calls. Raises if Wikipedia can't be reached."""
+    out = set()
+    for i in range(0, len(titles), 50):
+        batch = titles[i:i + 50]
+        q = _get({"action": "query", "prop": "description", "redirects": "1", "titles": "|".join(batch)}).get("query", {})
+        renamed = {r["to"]: r["from"] for k in ("normalized", "redirects") for r in q.get(k, [])}
+        for page in (q.get("pages") or {}).values():
+            title = page.get("title", "")
+            if _UK_TEXT.search(f"{title} {page.get('description', '')}"):
+                out.update(t for t in (title, renamed.get(title), renamed.get(renamed.get(title))) if t)
+    return sorted(out & set(titles))
+
+
+def load_uk() -> set:
+    """UK titles saved with the pool; empty (no preference) when the file is missing or old."""
+    try:
+        with open(POOL_FILE, encoding="utf-8") as f:
+            return set(json.load(f).get("uk") or [])
+    except Exception:
+        return set()
+
+
 def _sources_hash() -> str:
     """Fingerprint of the category list, so editing it forces a rebuild."""
     import hashlib
@@ -331,9 +364,15 @@ def load_pool(force_refresh: bool = False) -> list:
     print(f"[CaseSource] Pool: {len(cases)} real cases.")
     if cases:
         try:
+            uk = uk_titles(cases)
+        except Exception as e:             # a pool without UK labels still works, it just has no UK preference
+            print(f"[CaseSource] could not label the UK cases ({str(e)[:100]})")
+            uk = sorted(load_uk() & set(cases))
+        try:
             with open(POOL_FILE, "w", encoding="utf-8") as f:
                 json.dump({"built_at": int(time.time()),
                        "sources_hash": _sources_hash(),
+                       "uk": uk,
                        "cases": cases}, f, indent=1)
         except Exception:
             pass
@@ -491,11 +530,11 @@ def intrigue_score(summary: dict) -> float:
         score += 2.5
 
     title = summary.get("title", "").lower()
-    # Disappearances are the channel's strongest format: the mystery is the premise,
-    # and they consistently clear the Community Guidelines gate that graphic murders
-    # trip on, so they are far likelier to actually reach the For You feed.
+    # Disappearances clear the guidelines gate more easily, so they keep a small bonus. It was 4.0 on the belief that
+    # they are the strongest format; measured 2026-12-21 they are the weaker one (5.8 s watched against 6.7 s, 11 likes
+    # against 16 (p=0.02), 101 videos under 46 s), and the bonus had pushed them to half of all posts.
     if title.startswith(("disappearance", "vanishing")):
-        score += 4.0
+        score += 1.0
     elif "unidentified" in title or "mystery" in title:
         score += 3.0
 
@@ -562,6 +601,11 @@ def pick_case(is_duplicate, tries: int = 8, shortlist: int = 12,
         candidates = [t for t in pool if _usable(t)] or pool
 
     random.shuffle(candidates)
+    uk = load_uk()
+    if uk and random.random() < UK_SHARE:
+        home = [t for t in candidates if t in uk]
+        print(f"[CaseSource] UK pick: {len(home)} unused UK cases")
+        candidates = home + [t for t in candidates if t not in uk]     # the rest only if the UK ones run out
 
     scored = []
     for title in candidates[:shortlist]:

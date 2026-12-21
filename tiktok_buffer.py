@@ -37,8 +37,12 @@ MAX_HOST_MB = 95             # GitHub refuses files over 100 MB
 # this, but GitHub can start a scheduled run hours late; a video finished outside the
 # window is queued in Buffer for the next morning instead of going out at 2am.
 UK = ZoneInfo("Europe/London")
-WINDOW = (8, 22)             # UK local hours: earliest post 08:00, latest 21:59
-MORNING_POST = (8, 30)       # where an out-of-window video lands
+WINDOW = (11, 22)            # UK local hours: earliest post 11:00, latest 21:59
+# 2026-12-21: every out-of-window video used to land at 08:30, so 2-3 went out in the same minute (25 posts since 2 Nov:
+# 671 views and 9 likes against 723 and 13 for posts on their own, p=0.004). Now a waiting video takes the next free slot
+# and no post goes out within MIN_GAP of another.
+SLOTS_UK = ((12, 30), (17, 0), (20, 0))
+MIN_GAP = timedelta(hours=2, minutes=30)
 
 
 class PublishError(RuntimeError):
@@ -279,14 +283,37 @@ def wait_for_post(post_id, timeout=900):
     return post
 
 
-def post_time(now=None):
-    """None = post now (inside the UK window), else the UTC datetime to schedule for."""
+def busy_times(chan):
+    """UTC times of this channel's latest and waiting posts. [] when Buffer can't say (a late post beats none)."""
+    try:
+        times = []
+        for statuses in (["scheduled"], ["sent"]):      # the query shape escape-cup/publish.py runs every day
+            data = _gql("""query($o: OrganizationId!, $c: [ChannelId!], $s: [PostStatus!]) {
+                posts(first: 20, input: {organizationId: $o, filter: {status: $s, channelIds: $c}}) {
+                  edges { node { id dueAt } } } }""",
+                        {"o": chan["org"], "c": [chan["id"]], "s": statuses})
+            times += [e["node"].get("dueAt") for e in data["posts"]["edges"]]
+        return [datetime.fromisoformat(t.replace("Z", "+00:00")) for t in times if t]
+    except Exception as e:
+        print(f"[buffer] could not read the other posts' times ({str(e)[:120]}) - spacing not checked")
+        return []
+
+
+def post_time(now=None, busy=()):
+    """None = post now (inside the UK window, no post within MIN_GAP), else the UTC datetime of the next free slot."""
     now = (now or datetime.now(timezone.utc)).astimezone(UK)
-    if WINDOW[0] <= now.hour < WINDOW[1]:
+
+    def free(t):
+        return all(abs(t - b) >= MIN_GAP for b in busy)
+    if WINDOW[0] <= now.hour < WINDOW[1] and free(now):
         return None
-    day = now.date() if now.hour < WINDOW[0] else now.date() + timedelta(days=1)
-    due = datetime(day.year, day.month, day.day, *MORNING_POST, tzinfo=UK)
-    return due.astimezone(timezone.utc)
+    for days in range(8):
+        day = now.date() + timedelta(days=days)
+        for h, m in SLOTS_UK:
+            due = datetime(day.year, day.month, day.day, h, m, tzinfo=UK)
+            if due >= now + timedelta(minutes=10) and free(due):
+                return due.astimezone(timezone.utc)
+    return None
 
 
 # Buffer fetches the video URL when the post is created. Right after a Pages deploy
@@ -323,7 +350,7 @@ def post_video(video_path, caption, timeout=900, ai_label=True):
         chan = find_channel()
         if os.path.getsize(video_path) / 1048576 > MAX_HOST_MB:
             raise PublishError(f"video is over {MAX_HOST_MB} MB - too big to host on Pages")
-        due = post_time()
+        due = post_time(busy=busy_times(chan))
         filename = os.path.basename(video_path)
         url = host_video(video_path, filename)
         inp = {
@@ -349,8 +376,8 @@ def post_video(video_path, caption, timeout=900, ai_label=True):
         post_id = res["post"]["id"]
         if due:
             when = due.astimezone(UK).strftime("%a %d %b %H:%M")
-            print(f"[buffer] outside UK posting hours - scheduled {when} UK -> {chan['name']}: {post_id}")
-            return True, f"Scheduled for {when} UK (finished outside posting hours)"
+            print(f"[buffer] scheduled {when} UK (outside posting hours, or too close to another post) -> {chan['name']}: {post_id}")
+            return True, f"Scheduled for {when} UK (the next free slot)"
         print(f"[buffer] shareNow -> {chan['name']}: {post_id}")
 
         post = wait_for_post(post_id, timeout)

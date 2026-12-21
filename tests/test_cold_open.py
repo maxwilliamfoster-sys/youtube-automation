@@ -31,12 +31,25 @@ def _reply(text):
 
 class ColdOpenLine(unittest.TestCase):
     def test_a_short_specific_first_sentence_is_kept_without_a_call(self):
-        script = "Suzy Lamplugh left her Fulham office in 1986 and vanished. " + BODY
+        script = "An estate agent left her Fulham office in 1986. " + BODY
         with mock.patch.object(sg, "_groq_call") as call:
             line, out = sg._cold_open(None, CASE, script)
         call.assert_not_called()
-        self.assertEqual(line, "Suzy Lamplugh left her Fulham office in 1986 and vanished.")
+        self.assertEqual(line, "An estate agent left her Fulham office in 1986.")
         self.assertEqual(out, script)
+
+    def test_an_opening_that_names_the_victim_is_rewritten_once(self):
+        named = "Suzy Lamplugh left her Fulham office in 1986 and vanished."
+        new = "A Fulham estate agent went to a viewing in 1986."
+        with mock.patch.object(sg, "_groq_call", return_value=_reply(new)) as call:
+            line, out = sg._cold_open(None, CASE, named + " " + BODY)
+        call.assert_called_once()
+        self.assertEqual(line, new)
+        # the rewrite names the victim too, or the writer is down: the valid first sentence stays
+        for kw in ({"return_value": _reply("Suzy Lamplugh went to a viewing in 1986.")}, {"side_effect": RuntimeError("down")}):
+            with mock.patch.object(sg, "_groq_call", **kw):
+                line, out = sg._cold_open(None, CASE, named + " " + BODY)
+            self.assertEqual((line, out), (named, named + " " + BODY))
 
     def test_a_long_first_sentence_gets_a_separate_cold_open(self):
         script = ("When the estate agent left her office that afternoon nobody imagined it would be "

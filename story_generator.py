@@ -717,8 +717,9 @@ The single most important metric is how many people watch past the first 3 secon
 MANDATORY STRUCTURE (in this exact order):
 1. THE COLD OPEN — sentence 1: ONE complete sentence of 10 words or fewer. It is also shown on
    screen in full, so it must stand alone and never trail off with "...". The single most
-   shocking, concrete, verifiable fact of the case, with one concrete specific (a number, a
-   name or a place) inside it — but NOT a "In 1982" / "On [date]" preamble at the start. Drop
+   shocking, concrete, verifiable fact of the case, with one concrete specific (best an exact
+   number, a clock time or an odd object; else a place) inside it. Do NOT name the victim in it
+   (viewers don't know the name yet): say who they were. And NOT a "In 1982" / "On [date]" preamble at the start. Drop
    the viewer straight into the most impossible or unexplained detail so they CANNOT scroll
    away. Never state or imply that anyone not convicted is guilty.
    GOOD: "His diary entries continued for seven years after his death."
@@ -1019,8 +1020,12 @@ def _write_cold_open(client, case: dict, script: str) -> str:
             "narrator says, also shown on screen.\n"
             f"- ONE complete sentence of {COLD_OPEN_MAX_WORDS} words or fewer. Never trail off "
             "with '...'.\n"
-            "- It must contain one concrete specific from the script: a number or year, a "
-            "place, or a name.\n"
+            "- It must contain one concrete specific from the script, best of all an exact "
+            "number, a clock time or an odd object; otherwise a year or a place.\n"
+            "- Do NOT name the victim or anyone else: viewers don't know the name yet. Say who "
+            "they were instead ('A London chef', 'Three strangers').\n"
+            "  GOOD: 'Her police files are sealed until 2031.'\n"
+            "  GOOD: 'Her watch stopped at 11:54 that night.'\n"
             "- Use ONLY facts stated in the script below. No greeting, no 'in this video'.\n"
             "- Never mention nudity, sexual details or the state of a victim's body.\n"
             "- Lead with the strangest or most unexplained fact. NEVER start with a date: no "
@@ -1061,6 +1066,18 @@ def _strip_banned_opening(script: str, case: dict) -> str:
     return script
 
 
+_NAME_STOP = {"murder", "murders", "killing", "killings", "death", "deaths", "disappearance", "disappearances", "kidnapping",
+              "abduction", "shooting", "case", "cases", "mystery", "incident", "affair", "the", "and", "of", "unsolved"}
+
+
+def _names_someone(line: str, case: dict) -> bool:
+    """True when the opening line uses a name out of the case title. Measured 2026-12-21 over 72 videos under 46 s: an
+    opening that names the victim is watched 18.9% against 24.2% for one that doesn't (p=0.02)."""
+    names = {w for w in re.findall(r"[^\W\d_][\w’'-]+", str(case.get("case_name") or "")) if w[0].isupper()}
+    names = {re.sub(r"['’]s$", "", w).lower() for w in names} - _NAME_STOP
+    return bool(names & {re.sub(r"['’]s$", "", w).lower() for w in re.findall(r"[^\W\d_][\w’'-]+", line or "")})
+
+
 def _cold_open(client, case: dict, script: str):
     """(cold_open, script). Keeps the script's first sentence when it already is a valid cold
     open; otherwise asks the writer for one (one cheap call) and puts it in front of the script,
@@ -1068,12 +1085,18 @@ def _cold_open(client, case: dict, script: str):
     the lint too, returns ("", script): no hook card rather than a cut-off one."""
     first = _first_sentence(script)
     issues = _cold_open_issues(first, case) if first else ["hook_empty"]
-    if not issues:
+    if not issues and not _names_someone(first, case):
         return first, script
-    print(f"[ColdOpen] first sentence is not a cold open ({'; '.join(issues)[:160]}) - asking for one")
+    keep = first if not issues else ""      # valid, but it opens on a name: used if the rewrite is no better
+    print(f"[ColdOpen] first sentence is not a cold open ({'; '.join(issues)[:160] or 'opens on a name'}) - asking for one")
     try:
         line = _write_cold_open(client, case, script)
+        if keep and (not line or _cold_open_issues(line, case) or _names_someone(line, case)):
+            print("[ColdOpen] the rewrite is no better - keeping the first sentence")
+            return keep, script
     except Exception as e:
+        if keep:
+            return keep, script
         print(f"[ColdOpen] writer failed ({str(e)[:120]}) - no hook card")
         return "", _strip_banned_opening(script, case)
     issues = _cold_open_issues(line, case) if line else ["hook_empty"]
@@ -2039,7 +2062,7 @@ def _soften_for_guidelines(client: Groq, script: str, description: str, cta: str
             str(out.get("title") or title).strip().strip("\"'") or title)
 
 
-_UK_PLACE = re.compile(r"\b(england|scotland|wales|northern ireland|united kingdom|uk|"
+_UK_PLACE = re.compile(r"\b(england|scotland|(?<!new south )wales|northern ireland|united kingdom|uk|"
                        r"britain|london|manchester|birmingham|liverpool|leeds|glasgow|"
                        r"edinburgh|cardiff|belfast|yorkshire|lancashire|kent|essex|"
                        r"sussex|devon|cornwall)\b", re.I)
