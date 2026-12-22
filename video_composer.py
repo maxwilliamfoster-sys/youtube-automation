@@ -167,18 +167,24 @@ CASE_TAG = ""
 CAPTION_MAX_WIDTH = 960
 CAPTION_MIN_FONT_SIZE = 44
 
+# Where the text goes. main_documentary swaps this for the scene3d style (captions under the
+# action, end card at the top); cartoon.layout.text_zones takes the same three numbers.
+DEFAULT_LAYOUT = {"caption_pos": CAPTION_POSITION, "caption_size": CAPTION_FONT_SIZE, "end_top": 0.62}
+TEXT_LAYOUT = dict(DEFAULT_LAYOUT)
+
 
 def caption_font_size(text: str) -> int:
-    """CAPTION_FONT_SIZE, or smaller when this word would not fit CAPTION_MAX_WIDTH."""
+    """The caption size, or smaller when this word would not fit CAPTION_MAX_WIDTH."""
+    full = TEXT_LAYOUT["caption_size"]
     try:
         from PIL import ImageFont
-        font = ImageFont.truetype(os.path.join(ASSETS_DIR, "MontserratBold.ttf"), CAPTION_FONT_SIZE)
+        font = ImageFont.truetype(os.path.join(ASSETS_DIR, "MontserratBold.ttf"), full)
         width = font.getlength(text)
     except (ImportError, OSError):
-        width = len(text) * CAPTION_FONT_SIZE * 0.68   # Montserrat Bold caps average
+        width = len(text) * full * 0.68   # Montserrat Bold caps average
     if width <= CAPTION_MAX_WIDTH:
-        return CAPTION_FONT_SIZE
-    return max(CAPTION_MIN_FONT_SIZE, int(CAPTION_FONT_SIZE * CAPTION_MAX_WIDTH / width))
+        return full
+    return max(CAPTION_MIN_FONT_SIZE, int(full * CAPTION_MAX_WIDTH / width))
 
 
 def build_filter_script(
@@ -197,7 +203,7 @@ def build_filter_script(
       cta_text:       follow call-to-action shown in the final ~2.6s.
       total_duration: required for cta timing (video length in seconds).
     """
-    y_pos = int(VIDEO_HEIGHT * CAPTION_POSITION)
+    y_pos = int(VIDEO_HEIGHT * TEXT_LAYOUT["caption_pos"])
 
     # Montserrat Bold — clean, modern, widely used on social media.
     # Falls back to Arial Bold if the font hasn't been downloaded yet.
@@ -299,7 +305,7 @@ def build_filter_script(
         cta = _wrap_ffmpeg_text(escape_ffmpeg_text(cta_text.upper()), 14)
         cta_start = max(0.0, float(total_duration) - 2.6)
         lines += _line_drawtexts(
-            cta, font_option, top=int(VIDEO_HEIGHT * 0.62), step=86,
+            cta, font_option, top=int(VIDEO_HEIGHT * TEXT_LAYOUT["end_top"]), step=86,
             style=("fontsize=72:fontcolor=0xFFC42E:borderw=10:bordercolor=black:"
                    "shadowcolor=black@0.85:shadowx=4:shadowy=5:"),
             enable=f"between(t,{cta_start:.3f},{float(total_duration):.3f})")

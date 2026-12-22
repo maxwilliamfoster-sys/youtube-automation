@@ -220,14 +220,23 @@ def _generate_one() -> tuple:
     if _C.VISUAL_STYLE == "cartoon":
         print("\n--- STEP 4: Animating Cartoon Scenes ---")
         try:
-            import cartoon
-            # lever 'style' (2026-12-10): "doodle" = stick figures, pencil on paper, 8 drawings/s
-            story["style"] = loop_vals.get("style") or "cartoon"
-            cartoon_bg, plan = cartoon.make_background(
-                story["script"], tts.get("word_timings") or [], tts["duration"],
-                os.path.join(SCENE_IMAGES_DIR, prefix, "cartoon_bg.mp4"), title=story["title"],
-                hook_text=hook_text, cta_text=cta_text or "", case_tag=video_composer.CASE_TAG,
-                style=story["style"])
+            # lever 'style' (2026-12-10): "doodle" = stick figures, pencil on paper, 8 drawings/s;
+            # "scene3d" (2026-12-22) = 3D places and camera shots, locations never repeat post to post
+            story["style"] = loop_vals.get("style") or _C.SCENE_STYLE
+            args = dict(title=story["title"], hook_text=hook_text, cta_text=cta_text or "",
+                        case_tag=video_composer.CASE_TAG)
+            bg_file = os.path.join(SCENE_IMAGES_DIR, prefix, "cartoon_bg.mp4")
+            heard = tts.get("word_timings") or []
+            video_composer.TEXT_LAYOUT = dict(video_composer.DEFAULT_LAYOUT)
+            if story["style"] == "scene3d":
+                import scene3d
+                video_composer.TEXT_LAYOUT = scene3d.composer_layout()
+                cartoon_bg, plan = scene3d.make_background(story["script"], heard, tts["duration"], bg_file, **args)
+                story["places"] = plan["places"]      # saved by _remember_places once really posted
+            else:
+                import cartoon
+                cartoon_bg, plan = cartoon.make_background(story["script"], heard, tts["duration"], bg_file,
+                                                           style=story["style"], **args)
             story["visual"] = "cartoon"
             story["cartoon_scenes"] = [{"set": s["set"], "source": s["source"]} for s in plan["scenes"]]
         except Exception as e:
@@ -282,7 +291,10 @@ def _generate_one() -> tuple:
         # The cartoon gate (cartoon/qc.py): no text over faces or pop-ups, and every scene on
         # screen while its sentence is spoken. run_cloud_deliver blocks a video that fails it.
         print("\n--- STEP 5b: Cartoon Gate ---")
-        from cartoon import qc as cartoon_qc
+        if story.get("style") == "scene3d":
+            from scene3d import qc as cartoon_qc     # same checks + no repeated location
+        else:
+            from cartoon import qc as cartoon_qc
         story["cartoon_qc"] = cartoon_qc.check(plan, video_path)
     else:
         video_path = compose_documentary(
@@ -455,6 +467,18 @@ def _fit_telegram_limit(video_path: str, limit_mb: int = 48) -> str:
     return video_path
 
 
+def _remember_places(story: dict) -> None:
+    """A posted 3D video locks its locations for the next posts (scene3d/catalogue.py)."""
+    if not story.get("places"):
+        return
+    try:
+        from scene3d import catalogue
+        catalogue.remember({"places": story["places"]}, story.get("title", ""),
+                           datetime.utcnow().strftime("%Y-%m-%d"))
+    except Exception as e:
+        print(f"[Scene3D] could not save the location memory: {e}")
+
+
 def _log_post(detail: str, story: dict, video_path: str) -> None:
     """
     One row per posted video in analytics/posts_log.csv: which format version and
@@ -474,6 +498,7 @@ def _log_post(detail: str, story: dict, video_path: str) -> None:
         "video_id":     m.group(1) if m else "",
         # a cartoon run whose renderer failed posts the stock version: log it as that format
         "format":       ("v5-tight" if (C.FORMAT_VERSION == "v6-cartoon" and story.get("visual") == "stock")
+                         else "v7-scene3d" if story.get("style") == "scene3d"
                          else C.FORMAT_VERSION),
         "narrator_ref": os.path.basename(C.CHATTERBOX_REFERENCE),
         "exaggeration": C.CHATTERBOX_EXAGGERATION,
@@ -567,6 +592,7 @@ def _autopost_tiktok(video_path: str, caption: str, story: dict, send_alert, esc
         print(f"[TikTok] Posted: {detail}")
         story["tiktok_sound"] = getattr(tp, "last_sound", "")
         _log_post(detail, story, video_path)
+        _remember_places(story)
         _app("posted", "info", f"BuriedCasefiles posted: {story.get('title', '?')}", str(detail),
              buffer_id=str(detail))
         try:
@@ -620,9 +646,22 @@ def _credit_line(images, limit=400) -> str:
     return line if len(line) <= limit else line[:limit - 1] + "…"
 
 
-def _visual_context() -> str:
+def _visual_context(style="") -> str:
     """What the AI reviewer should expect to see (it judges frames against this)."""
     import config as C
+    if C.VISUAL_STYLE == "cartoon" and style == "scene3d":
+        return ("BuriedCasefiles: calm, factual true-crime shorts about real cases. An AI narrator reads "
+                "the script while original toon-shaded 3D cartoon scenes act out each sentence as it is spoken: "
+                "round-headed cartoon characters (detectives, police, a judge, ordinary people) in invented places "
+                "such as a harbour, a pub, a library or a courtroom, filmed from many angles, with close-ups of "
+                "single objects beside a numbered yellow evidence marker and sometimes a short paper tag. "
+                "Real people are never drawn realistically; an unidentified or convicted culprit is a faceless "
+                "shadow figure. No violence is ever shown. A hook card opens the video and a closing card asks "
+                "viewers what they think. The post has no separate title. Every place is an invented generic "
+                "drawing, never a real one: a drawn street or room is not a real private home, and shop signs, "
+                "platform numbers and departure boards are set dressing, not claims. "
+                "Check that the scenes, in order, follow the narration script, and flag any frame where "
+                "on-screen text covers a character's face or a tag.")
     if C.VISUAL_STYLE == "cartoon":
         return ("BuriedCasefiles: calm, factual true-crime shorts about real cases. An AI narrator reads "
                 "the script while simple original 2D cartoon scenes act out each sentence as it is spoken: "
@@ -649,7 +688,7 @@ def needs_ai_label(story) -> bool:
     return (story or {}).get("visual") != "cartoon"
 
 
-def _gate_profile(sample=False, ai_realistic=True):
+def _gate_profile(sample=False, ai_realistic=True, style=""):
     """Upload-gate settings for the documentaries (see upload_gate.DEFAULT_PROFILE)."""
     return {
         "bot": "bcf",                    # media_qc's rules for this bot; the gate's own window stays the default
@@ -661,7 +700,7 @@ def _gate_profile(sample=False, ai_realistic=True):
         "ai_review": "required",         # no coherence review = no post
         "ai_daily_cap": AI_DAILY_CAP,
         "ai_realistic": ai_realistic,    # realistic AI pictures in the video -> TikTok AI label
-        "ai_context": _visual_context(),
+        "ai_context": _visual_context(style),
         "ledger": None if sample else os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                                    "upload_gate_log.json"),
     }
@@ -926,7 +965,7 @@ def run_cloud_deliver(count: int = 2, sample: bool = False) -> None:
 
             def _gate():
                 v = upload_gate.check(
-                    video_path, "tiktok", profile=_gate_profile(sample, needs_ai_label(story)),
+                    video_path, "tiktok", profile=_gate_profile(sample, needs_ai_label(story), story.get("style", "")),
                     caption=caption, script=story.get("script", ""), ai_label=needs_ai_label(story))
                 try:
                     story_generator.record_review(v)

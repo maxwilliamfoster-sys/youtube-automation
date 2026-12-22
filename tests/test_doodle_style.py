@@ -132,7 +132,7 @@ class Lever(unittest.TestCase):
 
     def test_pipeline_passes_the_style_and_series_sit_out(self):
         src = open(os.path.join(ROOT, "main_documentary.py"), encoding="utf-8").read()
-        self.assertIn('story["style"] = loop_vals.get("style") or "cartoon"', src)
+        self.assertIn('story["style"] = loop_vals.get("style") or _C.SCENE_STYLE', src)   # default "cartoon"
         self.assertIn('style=story["style"]', src)
         self.assertIn('loop_vals.pop("style")', src)
 

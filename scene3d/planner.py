@@ -1,0 +1,439 @@
+"""Turn a narrated script into a timed 3D shot list.
+
+1. sentences and word timings (shared with cartoon.planner)
+2. the free LLM chain storyboards each sentence as 1-3 beats: where, who, doing what, or a
+   clue close-up. It is only offered locations the no-repeat rule leaves free.
+3. every beat is checked against fixed vocabularies, the free list and the legal rules;
+   sentences it got wrong (or all of them, when no LLM answers) are storyboarded by rules
+4. beats become shots of about 2 seconds, cut on spoken words, with the camera angle
+   changing every time
+
+Legal rules are cartoon.planner's: on-screen text only repeats the script; nobody who is only
+suspected, charged or cleared looks like a villain; "shadow" is an unidentified culprit or
+someone convicted; "convict" only once the script says so. No violence, weapons, injuries,
+bodies or children exist in the vocabulary.
+"""
+import json
+import random
+import re
+import zlib
+
+from cartoon.planner import (CLEARED_RE, CONVICTED_RE, ICON_EXTRA, ICON_RULES, LABEL_RE, _cue_index, _flat, align_times,
+                             is_convicted, norm, risky_sentence, split_sentences)
+
+from . import catalogue
+
+ROLES = ("man", "woman", "elder_man", "elder_woman", "police", "policewoman", "detective", "judge", "lawyer", "scientist",
+         "reporter", "shopkeeper", "worker", "farmer", "nurse", "soldier", "sailor", "clerk", "shadow", "convict")
+CIVILIANS = {"man", "woman", "elder_man", "elder_woman", "shopkeeper", "worker", "farmer", "nurse", "soldier", "sailor", "clerk"}
+ACTIONS = ("stand", "walk", "walk_in", "walk_away", "run", "sneak", "point", "shrug", "talk", "phone", "read", "hold", "carry",
+           "write", "think", "look_around", "look_up", "crouch", "dig", "knock", "wave", "cheer", "slam", "hands_up",
+           "arms_crossed", "head_hands", "nod")
+MOODS = ("neutral", "happy", "sad", "worried", "shocked", "angry", "sly", "thinking")
+GESTURES = {"point", "slam", "knock", "wave", "cheer", "hands_up", "shrug", "nod"}   # land on the beat's word
+GUILTY_LOOKS = {"sneak", "dig", "run", "carry", "hands_up", "slam"}
+VILLAIN_MOODS = {"sly", "angry"}
+OFFICIALS = {"police", "policewoman", "detective", "judge", "lawyer", "scientist", "reporter"}
+
+# clue object -> words it belongs to (on top of its own name). It may only appear while the
+# narrator says one of them.
+CLUES = {
+    "phone": r"phones?|mobile|text(?:ed|s)?|messages?|app|online", "telephone": r"called|calls?|rang|phoned?|telephone\w*|999|911",
+    "letter": r"letters?|notes?|wrote|written|envelope|mail\w*|posted|sent", "document": r"documents?|statement|warrant|papers?|forms?|contract|will|signed|law",
+    "report": r"reports?|files?|records?|case|investigation|findings", "newspaper": r"newspapers?|headlines?|press|media|reported|papers?|news",
+    "book": r"books?|novel|author|bible|read", "diary": r"diar\w*|journal|wrote|notebook", "map": r"maps?|miles|area|county|route|where|region|located",
+    "photo": r"photos?|photograph\w*|pictures?|images?|portrait|face|identif\w*|recogni[sz]\w*", "key": r"keys?|lock\w*|unlock\w*|door",
+    "watch": r"watch|minutes|time|seconds", "clock": r"clock|hours?|minutes?|midnight|\d+ ?[ap]m|night|morning|time|o'clock",
+    "calendar": r"days?|weeks?|months?|years?|date|decades?|january|february|march|april|may|june|july|august|september|october|november|december|(?:1[89]|20)\d\d|later|anniversary",
+    "bag": r"bags?|handbag|purse|briefcase|belongings", "backpack": r"backpacks?|rucksack|bag|hik\w*|gear", "suitcase": r"suitcases?|luggage|packed|travell\w*|holiday|trip|left",
+    "money": r"money|cash|£\S*|\$\S*|pounds|dollars|debts?|paid|ransom|insurance|stole\w*|rob\w*|fortune|reward", "coins": r"coins?|gold|change|treasure|gambl\w*",
+    "ring": r"rings?|wedding|engaged|married|marriage|wife|husband|jewel\w*", "jewels": r"jewel\w*|necklace|pearls|diamonds?|gems?",
+    "camera": r"cameras?|photograph\w*|filmed|pictures?", "cctv": r"cctv|footage|cameras?|recorded|seen|spotted|surveillance",
+    "tv": r"tv|television|broadcast\w*|news|appeal\w*|watched", "radio": r"radio|broadcast\w*|heard|signal", "computer": r"computers?|online|internet|emails?|database|website|software|files?",
+    "laptop": r"laptops?|online|internet|emails?|website|computers?", "floppy": r"floppy|disks?|discs?|metadata", "cassette": r"tapes?|cassettes?|recordings?|recorded|audio|voice",
+    "dna": r"dna|genetic\w*|genealog\w*|forensic\w*|profile|match\w*", "vial": r"samples?|tests?|tested|lab\w*|poison\w*|toxicolog\w*|chemical\w*|forensic\w*",
+    "fingerprint": r"fingerprints?|prints?|identif\w*|match\w*", "magnifier": r"clues?|evidence|investigat\w*|search\w*|examin\w*|detectives?|looked|inquir\w*|found|trace\w*",
+    "footprints": r"footprints?|tracks|footsteps|trail|prints?", "tyre_tracks": r"tyres?|tires?|tracks|drove|vehicle", "boot": r"boots?|footwear", "shoe": r"shoes?|trainers?|sneakers?|footwear",
+    "coat": r"coat|jacket|clothes|clothing|dressed|wearing|jumper|shirt|uniform", "hat": r"hat|cap|disguise\w*", "glove": r"gloves?|hands?",
+    "torch": r"torch\w*|flashlight|dark\w*|light", "shovel": r"dug|dig\w*|buried|spade|shovel|excavat\w*|garden\w*", "rope": r"ropes?|climb\w*|tied", "ladder": r"ladder|climb\w*|roof|window",
+    "crowbar": r"crowbar|forced|broke in|break-in|burgl\w*|broken into", "padlock": r"locked|padlock\w*|lock\w*|secure|sealed|shut", "safe": r"safe|vault|valuables|robb\w*|bank|locked",
+    "gavel": r"court\w*|trials?|judge|jury|guilty|sentenc\w*|verdict|convicted|acquitted|pleaded|appeal|ruled|overturned|tried",
+    "handcuffs": r"arrest\w*|custody|handcuff\w*", "bottle": r"bottles?|drink\w*|alcohol|drunk|wine|beer|whisky|pub|bar",
+    "pills": r"pills?|drugs?|tablets?|medic\w*|poison\w*|overdose|prescri\w*|dose", "cup": r"cups?|tea|coffee|mug|breakfast|drink", "cigarette": r"cigarettes?|smok\w*|cigar",
+    "food": r"food|meals?|dinner|lunch|supper|ate|eating|restaurant|breakfast|kitchen", "parcel": r"parcels?|packages?|box(?:es)?|delivered|delivery|sent", "crate": r"crates?|box(?:es)?|cargo|storage|stored",
+    "ticket": r"tickets?|train|bus|flight|travell\w*|journey|trip", "passport": r"passports?|abroad|fled|country|identity|citizen|border", "wallet": r"wallet|purse|cards?|bank|cash|identity|id",
+    "stamp": r"stamp\w*|approved|official|post office", "car": r"cars?|drove|driv\w*|vehicle|parked|taxi", "police_car": r"police|patrol|officers?|squad", "van": r"vans?|lorry|truck|delivery",
+    "bike": r"bikes?|bicycle|cycl\w*", "boat": r"boats?|ship|sail\w*|yacht|ferry|fish\w*", "plane": r"planes?|flight|flew|aircraft|airport|pilot|jet", "train": r"trains?|railway|station|carriage",
+    "house": r"homes?|houses?|flat|lived|neighbou?r\w*", "tent": r"tents?|camp\w*", "tree": r"trees?|woods?|forest|woodland", "fire": r"fires?|burn\w*|blaze|smoke|flames|arson",
+    "flowers": r"flowers?|tribute\w*|funeral|grave|memory|mourn\w*|remember\w*|garden", "candle": r"candles?|vigil|memory|remember\w*|pray\w*|died|mourn\w*",
+    "painting": r"paintings?|art\w*|portrait|gallery|museum|canvas", "question": r"\?|why|how|who|mystery|unknown|unanswered|unsolved|never|nobody|no one|what happened|strange|puzzl\w*|unexplained|vanish\w*|disappear\w*|secret|motive",
+    "badge": r"police|sheriff|officers?|badge|detectives?|inspector|fbi|sergeant|force", "dog": r"dogs?|puppy|pet|walker",
+}
+CLUES["bone_box"] = r"box(?:es)?|remains|stored"
+CUFFS_RE = re.compile(r"\b(arrest\w*|custody|handcuff\w*)\b", re.I)   # not "captured": a flash captures a face
+
+MOOD_RULES = [(r"shock\w*|stunn\w*|realis\w*|twist|suddenly|horrif\w*", "shocked"), (r"died|death|killed|murder\w*|grie\w*|mourn\w*|funeral|tragic|lost", "sad"),
+              (r"missing|vanish\w*|disappear\w*|worr\w*|fear\w*|search\w*|alarm\w*|never came", "worried"),
+              (r"solved|celebrat\w*|finally|breakthrough|happy|loved|smil\w*", "happy"), (r"why|how|mystery|unknown|theor\w*|puzzl\w*|unexplained|\?", "thinking")]
+ACTION_RULES = [(r"called|calls?|rang|phoned?", "phone"), (r"wrote|writ\w*|signed", "write"), (r"walk\w*|left|set off|headed", "walk"), (r"ran|fled|escap\w*|chas\w*", "run"),
+                (r"dug|digging|buried", "dig"), (r"knock\w*|door", "knock"), (r"search\w*|looked", "look_around"), (r"found|discover\w*", "crouch"),
+                (r"read|letters?|reports?|files?", "read"), (r"why|how|mystery|unknown|theor\w*", "think"), (r"point\w*|suspect\w*|identif\w*", "point"),
+                (r"said|told|claimed|insisted|explained|asked|announced|appeal\w*", "talk"), (r"nobody|no one|never|nothing", "shrug")]
+WHO_RULES = [(r"judge|sentenced|ruled", "judge"), (r"lawyers?|barrister|prosecut\w*|defen[cs]e|jury|trial|court", "lawyer"), (r"scientists?|forensic\w*|dna|lab\w*|autopsy", "scientist"),
+             (r"reporters?|journalists?|news\w*|headlines?|media|press", "reporter"), (r"detectives?|investigat\w*|inspector|case", "detective"), (r"police|officers?|arrest\w*|sergeant|constable|patrol", "police"),
+             (r"farmer", "farmer"), (r"doctors?|nurse\w*|hospital", "nurse"), (r"soldiers?|army|military|troops", "soldier"), (r"sailors?|captain|fisherm[ae]n|crew", "sailor"),
+             (r"shopkeeper|landlord|owner|cashier", "shopkeeper"), (r"postmaster|clerk|teller|receptionist", "clerk"), (r"builders?|workm[ae]n|workers?|driver|mechanic", "worker"),
+             (r"grandmother|elderly woman|old woman", "elder_woman"), (r"grandfather|elderly|old man|pensioner", "elder_man"),
+             (r"she|her|woman|girl|mother|wife|daughter|sister|girlfriend|mum", "woman"), (r"he|his|him|man|boy|father|husband|son|brother|boyfriend|dad", "man")]
+COMPANY_RE = re.compile(r"\b(met|with|told|asked|friends?|troop|group|family|colleagues?|neighbou?rs?|witness\w*|couple|together|they)\b", re.I)
+WEAK_CLUES = {"house", "bone_box", "map", "calendar", "report", "question", "clock", "coat", "hat", "watch", "torch"}
+ARMY_RE = re.compile(r"\b(soldiers?|army|military|troops|regiment|barracks|war|marines?|navy|veteran)\b", re.I)
+SHADOW_RE = re.compile(r"\b(killer|murderer|attacker|thief|thieves|robbers?|burglar|kidnapper|stranger|intruder|someone|culprit|whoever)\b", re.I)
+
+
+# ---------- storyboard by the LLM ----------
+SYSTEM = """You are the director of an animated 3D true-crime short. Act out the narration like a film: the viewer should follow the story with the sound off. Each numbered sentence gets 1-3 beats (short: 1, long: 2 or 3). A beat starts on a word of that sentence and shows exactly what is said there.
+
+Reply ONLY with JSON: {"scenes":[{"s":1,"beats":[{"word":"first word of the beat","place":"...","actors":[{"role":"police","action":"knock","mood":"worried"}]},{"word":"letter","clue":"letter","tag":"May 1984"}]}]}
+A beat has EITHER place + actors OR a clue, never both.
+
+place (ONLY these are available today): %(places)s
+role: %(roles)s   (add 2 for a different person of the same kind: man2, woman2)
+action: %(actions)s
+mood: %(moods)s
+clue (a close-up of one object; ONLY one of these words, never other text): %(clues)s
+
+Rules:
+- Use 5 to 7 different places over the whole video. Stay 1-3 sentences in a place, then move. Choose the place where that part really happened; when it is not in the list, choose the closest one that is. Start somewhere striking.
+- 1 or 2 actors per beat (3 at most). They DO something: walk, knock, dig, phone, read, point, look_around. Avoid "stand". Keep the same role for the same person all the way through. Give people their real job: a sergeant or constable is police, not soldier.
+- At least every second sentence has one clue beat, for an object the sentence talks about. tag = 1-3 words copied EXACTLY from the sentence (a date, name, number or place).
+- "word" is copied from that sentence. Beats are in spoken order.
+- NEVER show violence, weapons, injuries, blood or bodies. Victims appear only alive in everyday moments. Never draw children: show a clue instead.
+- shadow = an unidentified culprit, or someone a court has convicted. convict = someone convicted, after the script says so.
+- Anyone only suspected, questioned, arrested, charged, tried, released or cleared is an ordinary man or woman, neutral or worried. Never shadow, convict, sly, angry or sneaking."""
+
+
+def _llm(title, sentences, places):
+    """The bot's own free LLM chain (Groq primary -> Groq siblings -> Gemini)."""
+    from story_generator import _groq_call  # lazy: the renderer stays importable on its own
+    from config import GROQ_API_KEY, GROQ_MODEL
+    from groq import Groq
+    system = SYSTEM % {"places": ", ".join(places), "roles": ", ".join(ROLES), "actions": ", ".join(ACTIONS),
+                       "moods": ", ".join(MOODS), "clues": ", ".join(CLUES)}
+    user = f"Case: {title}\n\n" + "\n".join(f"{i + 1}. {s}" for i, s in enumerate(sentences))
+    resp = _groq_call(Groq(api_key=GROQ_API_KEY), model=GROQ_MODEL, temperature=0.5, max_tokens=4000,
+                      messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+    m = re.search(r"\{.*\}", resp.choices[0].message.content or "", re.S)
+    return (json.loads(m.group(0)) if m else {}).get("scenes") or []
+
+
+# ---------- checks ----------
+def clue_fits(clue, sentence):
+    """True when the sentence says something this object shows."""
+    if clue not in CLUES:
+        return False
+    if clue == "handcuffs":
+        return bool(CUFFS_RE.search(sentence))
+    if clue == "question" and "?" in sentence:
+        return True
+    pats = [CLUES[clue]] + [p for p, ic in ICON_RULES if ic == clue] + ([ICON_EXTRA[clue]] if clue in ICON_EXTRA else [])
+    return any(re.search(rf"(?<!\w)(?:{p})(?!\w)" if p is CLUES[clue] else p, sentence, re.I) for p in pats)
+
+
+def clean_tag(tag, sentence):
+    """The tag if it is 1-3 words copied from the sentence, else ''."""
+    tag = str(tag or "").strip().strip(".,;:!?\"'")
+    ok = 0 < len(tag.split()) <= 3 and len(tag) <= 18 and _flat(tag) and f" {_flat(tag)} " in f" {_flat(sentence)} "
+    return tag.upper() if ok else ""
+
+
+def clean_actor(ad, sentence, script, convicted):
+    """One actor forced into the vocabulary and the legal rules (None if unusable)."""
+    if not isinstance(ad, dict):
+        return None
+    m = re.fullmatch(r"([a-z_]+?)([23]?)", str(ad.get("role") or "").lower().strip())
+    role, n = (m.group(1), m.group(2)) if m and m.group(1) in ROLES else ("man", "")
+    action = ad.get("action") if ad.get("action") in ACTIONS else "stand"
+    mood = ad.get("mood") if ad.get("mood") in MOODS else "neutral"
+    risky = risky_sentence(sentence, script, convicted)
+    if (role == "shadow" and risky) or (role == "convict" and (not convicted or CLEARED_RE.search(sentence))):
+        role, mood, action = "man", "neutral", "stand"
+    if role == "soldier" and not ARMY_RE.search(script):      # an "acting sergeant" is a police officer
+        role = "police" if re.search(r"\b(police|officers?|sergeant|constable|pc)\b", script, re.I) else "man"
+    if role == "shadow" and not convicted and not SHADOW_RE.search(script):
+        # no culprit in this story (an accident, a disappearance): a lurking figure would invent one
+        role, n, mood, action = "detective", "", "thinking", "think"
+    if role in CIVILIANS:
+        if risky and mood in VILLAIN_MOODS:
+            mood = "neutral"
+        if (risky and action in GUILTY_LOOKS) or action == "sneak":
+            action = "stand"
+    hold = str(ad.get("hold") or "")
+    hold = hold if clue_fits(hold, sentence) else None
+    if action == "phone":
+        hold = "phone"
+    elif action == "dig":
+        hold = "shovel"
+    elif action == "read" and hold not in ("letter", "newspaper", "report", "document", "book", "diary", "map", "photo"):
+        hold = "report"
+    return {"id": role + n, "role": role, "action": action, "mood": mood, "hold": hold}
+
+
+def clean_beats(raw, sentence, toks, span, script, convicted, free):
+    """The LLM's beats for one sentence, checked. [] when nothing usable is left."""
+    a, b = span
+    out, last = [], a - 1
+    for k, bt in enumerate(raw["beats"] if isinstance(raw, dict) and isinstance(raw.get("beats"), list) else []):
+        if not isinstance(bt, dict) or len(out) == 3:
+            continue
+        bt = {**bt, "place": str(bt.get("place") or ""), "clue": str(bt.get("clue") or "")}
+        cue = a if not out else _cue_index(bt.get("word"), toks, span, None)
+        if cue is None or cue <= last:
+            cue = max(last + 1, a + (b - a) * k // max(2, len(raw["beats"])))
+        if cue >= b:
+            continue
+        beat = {"cue": cue, "place": bt.get("place") if bt.get("place") in free else None, "actors": [], "clue": None, "tag": ""}
+        if bt.get("clue") in CLUES and clue_fits(bt["clue"], sentence):
+            beat["clue"], beat["tag"] = bt["clue"], clean_tag(bt.get("tag"), sentence)
+        else:
+            seen = set()
+            for ad in (bt.get("actors") if isinstance(bt.get("actors"), list) else [])[:3]:
+                ac = clean_actor(ad, sentence, script, convicted)
+                if ac and ac["id"] not in seen:
+                    seen.add(ac["id"])
+                    beat["actors"].append(ac)
+            if not beat["actors"]:
+                continue
+        out.append(beat)
+        last = cue
+    return out
+
+
+# ---------- storyboard by rules ----------
+def _first(rules, text, default=None):
+    return next((v for p, v in rules if re.search(rf"(?<!\w)(?:{p})(?!\w)", text, re.I)), default)
+
+
+def best_place(sentence, free, used=()):
+    """The free location this sentence's words point to most, or None."""
+    scored = [(catalogue.says(catalogue.PLACES[n], sentence) - 0.4 * (n in used), -i, n) for i, n in enumerate(free)]
+    top = max(scored, default=(0, 0, None))
+    return top[2] if top[0] > 0.5 else None
+
+
+def rule_beats(i, sentence, toks, span, script, convicted, free, state, rnd):
+    """Keyword storyboard for one sentence."""
+    a, b = span
+    named = best_place(sentence, free, state["places"])
+    if named and (state["stay"] >= 1 or named != state["place"]) and not (state["stay"] == 1 and len(state["places"]) >= catalogue.MAX_PLACES):
+        place = named
+    elif state["place"] is None or (state["stay"] >= 1 and len(state["places"]) < catalogue.MAX_PLACES):
+        place = next((n for n in state["neutral"] if n in free and n not in state["places"]), state["place"] or free[0])
+    else:
+        place = state["place"]
+    mood = _first(MOOD_RULES, sentence, "neutral")
+    role = _first(WHO_RULES, sentence, state["who"])
+    if SHADOW_RE.search(sentence) and not risky_sentence(sentence, script, convicted):
+        role = "shadow"
+    act = _first(ACTION_RULES, sentence, rnd.choice(["talk", "think", "look_around", "walk"]))
+    main = clean_actor({"role": role, "action": act, "mood": mood}, sentence, script, convicted)
+    actors = [main]
+    if role in ("detective", "police", "reporter", "lawyer", "judge") and rnd.random() < 0.6:
+        other = {"detective": "police", "police": "detective", "reporter": "woman", "lawyer": "judge", "judge": "lawyer"}[role]
+        actors.append(clean_actor({"role": other, "action": rnd.choice(["nod", "talk", "read", "think"]), "mood": mood}, sentence, script, convicted))
+    elif len(actors) == 1 and role != "shadow" and COMPANY_RE.search(sentence):
+        actors.append(clean_actor({"role": "man2" if role == "man" else "man", "action": rnd.choice(["talk", "nod", "point"]), "mood": mood},
+                                  sentence, script, convicted))
+    state["who"] = role if role in CIVILIANS else state["who"]
+    beats = [{"cue": a, "place": place, "actors": actors, "clue": None, "tag": ""}]
+    extra = rule_clue(sentence, toks, span, state)
+    return beats + [dict(extra, place=place)] if extra else beats
+
+
+def rule_clue(sentence, toks, span, state):
+    """A clue close-up for this sentence, on the word that names the object (None if it has none)."""
+    a, b = span
+    lab = LABEL_RE.search(sentence)
+    fresh = [c for c in CLUES if c not in state["clues"][-6:] and c not in WEAK_CLUES and clue_fits(c, sentence)]
+    # the object the sentence names beats one it only hints at ("cash" = money before "case" = report)
+    clue = next((c for c in fresh if re.search(rf"\b{c.replace('_', ' ')}", sentence, re.I)), None) or next(iter(fresh), None) or ("calendar" if lab and clue_fits("calendar", sentence) else None) \
+        or ("question" if clue_fits("question", sentence) and "question" not in state["clues"][-6:] else None)
+    if not clue or b - a < 6:
+        return None
+    hit = next((k for k in range(a + 2, b - 1) if clue_fits(clue, toks[k].strip(".,;:!\"'()"))), a + (b - a) // 2)
+    state["clues"].append(clue)
+    return {"cue": hit, "place": None, "actors": [], "clue": clue, "tag": clean_tag(lab.group(1), sentence) if lab else ""}
+
+
+# ---------- shots ----------
+OPENING = ("medium", "low")        # the first second has to stop the scroll: big and close
+FIRST_LOOK = ("wide", "high", "low", "wide")
+SOLO = ("medium", "close", "low", "ots", "close", "wide")
+GROUP = ("wide", "medium", "low", "close", "ots", "high")
+BIG_MOVES = {"walk", "run", "sneak", "carry", "dig", "crouch", "walk_away", "walk_in"}
+MOVES = ("in", "none", "orbit", "in", "out", "pan")
+SHOT_LEN, SHOT_MAX, SHOT_MIN = 2.2, 3.1, 0.85
+
+
+class _Camera:
+    """Picks an angle for each shot; never the same one twice running."""
+    def __init__(self, rnd):
+        self.rnd, self.i, self.last, self.seen = rnd, rnd.randrange(6), None, set()
+
+    def pick(self, place, actors):
+        new = place not in self.seen
+        self.seen.add(place)
+        pool = OPENING if self.last is None else FIRST_LOOK if new else GROUP if len(actors) > 1 else SOLO
+        if not new and actors and actors[0]["action"] in BIG_MOVES:
+            pool = ("medium", "low", "wide", "high")
+        self.i += 1
+        kind = next(k for k in (pool[(self.i + j) % len(pool)] for j in range(len(pool))) if k != self.last)
+        self.last = kind
+        return kind, MOVES[self.i % len(MOVES)]
+
+
+def _pieces(t0, t1, times, a, b):
+    """Cut [t0, t1] into shots of about SHOT_LEN on word starts between tokens a and b."""
+    n = max(1, round((t1 - t0) / SHOT_LEN))
+    if (t1 - t0) / n > SHOT_MAX:
+        n += 1
+    cuts = [t0]
+    for k in range(1, n):
+        want = t0 + (t1 - t0) * k / n
+        near = min((times[i] - 0.06 for i in range(a, b)), key=lambda x: abs(x - want), default=want)
+        cut = near if abs(near - want) < 0.6 else want
+        if cut - cuts[-1] >= SHOT_MIN and t1 - cut >= SHOT_MIN:
+            cuts.append(cut)
+    return list(zip(cuts, cuts[1:] + [t1]))
+
+
+def plan(script, word_timings, duration, title="", use_llm=True, log=print, posts=None):
+    """{"scenes" (one per sentence), "shots", "places", "cast", ...}. posts = the location
+    memory (default: recent_locations.json)."""
+    posts = catalogue.load() if posts is None else posts
+    free = catalogue.free(posts)
+    toks, spans = split_sentences(script)
+    times = align_times(toks, word_timings, duration)
+    sentences = [" ".join(toks[a:b]) for a, b in spans]
+    convicted = is_convicted(script)
+    seed = f"{title or script[:40]}#{len(posts)}"
+    rnd = random.Random(zlib.crc32(seed.encode()))
+
+    raw = {}
+    if use_llm:
+        try:
+            offer = sorted(free)
+            for k, r in enumerate(_llm(title, sentences, offer)):
+                if isinstance(r, dict):
+                    s = r.get("s")
+                    raw[int(s) - 1 if str(s).isdigit() else k] = r
+            log(f"[Scene3D] LLM storyboard: {len(raw)} scenes for {len(sentences)} sentences")
+        except Exception as e:      # any LLM failure -> the rule storyboard, never a lost video
+            log(f"[Scene3D] LLM storyboard failed ({str(e)[:140]}) - using the rule storyboard")
+            raw = {}
+
+    neutral = [n for n in catalogue.NEUTRAL if n in free]
+    rnd.shuffle(neutral)
+    state = {"place": None, "stay": 0, "places": [], "who": _first(WHO_RULES[-2:], script, "man"), "clues": [], "neutral": neutral}
+    scenes, n_llm = [], 0
+    for i, (span, sent) in enumerate(zip(spans, sentences)):
+        beats = clean_beats(raw.get(i), sent, toks, span, script, convicted, set(free))
+        src = "llm" if beats else "rules"
+        n_llm += bool(beats)
+        # the LLM often forgets the close-ups: never two sentences running without one
+        if beats and not any(x["clue"] for x in beats) and not (scenes and any(x["clue"] for x in scenes[-1]["beats"])):
+            extra = rule_clue(sent, toks, span, state)
+            if extra:
+                beats = sorted([x for x in beats if x is beats[0] or abs(x["cue"] - extra["cue"]) > 2] + [extra], key=lambda x: x["cue"])
+        beats = beats or rule_beats(i, sent, toks, span, script, convicted, free, state, rnd)
+        for bt in beats:
+            if bt["place"] is None:
+                bt["place"] = (best_place(sent, free) if bt is beats[0] and bt["actors"] else None) or state["place"] \
+                    or best_place(script, free) or free[0]
+            if bt["place"] not in state["places"] and len(state["places"]) >= catalogue.MAX_PLACES:
+                bt["place"] = best_place(sent, state["places"]) or state["place"]
+            state["stay"] = state["stay"] + 1 if bt["place"] == state["place"] and bt is beats[0] else 0 if bt["place"] != state["place"] else state["stay"]
+            state["place"] = bt["place"]
+            if bt["place"] not in state["places"]:
+                state["places"].append(bt["place"])
+            if bt["clue"] and src == "llm" and bt["clue"] not in state["clues"][-1:]:
+                state["clues"].append(bt["clue"])
+        a, b = span
+        scenes.append({"text": sent, "span": [a, b], "source": src, "beats": beats, "t0": 0.0 if i == 0 else max(0.0, times[a] - 0.1)})
+    for s, nxt in zip(scenes, scenes[1:]):
+        s["t1"] = nxt["t0"]
+    scenes[-1]["t1"] = duration + 0.6
+
+    places = _looks(state["places"], sentences, scenes, posts, seed, rnd)
+    shots, cast = _shots(scenes, times, rnd)
+    log(f"[Scene3D] plan: {len(scenes)} sentences ({n_llm} storyboarded by the LLM), {len(shots)} shots, "
+        f"{len(places)} places: {', '.join(places)}; {len(catalogue.locked(posts))} locked by the no-repeat rule")
+    return {"scenes": scenes, "shots": shots, "places": places, "cast": cast, "duration": duration, "convicted": convicted,
+            "tokens": toks, "seed": seed}
+
+
+def _looks(names, sentences, scenes, posts, seed, rnd):
+    """Time of day, weather and seed for each place: what the words say, else something that
+    differs from the place before it and from this place's last appearance."""
+    out, prev = {}, None
+    for name in names:
+        said = " ".join(s["text"] for s in scenes if any(b["place"] == name for b in s["beats"]))
+        inside = name in catalogue.INDOOR
+        before, _ = catalogue.last_look(posts, name)
+        time = next((t for t, w in catalogue.TIME_WORDS if t != before and re.search(rf"\b(?:{w})\b", said, re.I)), None)
+        if time is None:
+            nights = sum(p["time"] in ("night", "dusk") for p in out.values())
+            pool = [t for t in catalogue.TIMES if t not in (prev, before) and not (nights >= 2 and t in ("night", "dusk"))]
+            time = rnd.choice(pool)
+        weather = "clear"
+        if not inside:
+            weather = next((w for w, p in catalogue.WEATHER_WORDS if re.search(rf"\b(?:{p})\b", said, re.I)), None) \
+                or rnd.choices(["clear", "rain", "fog"], [8, 1, 1])[0]
+        out[name] = {"name": name, "time": time, "weather": weather, "seed": f"{seed}/{name}"}
+        prev = time
+    return out
+
+
+def _shots(scenes, times, rnd):
+    """Beats -> timed shots. Also gives every scene the actors/props lists the gate reads."""
+    cam, shots, cast, num, last_actors = _Camera(rnd), [], {}, 0, []
+    for si, sc in enumerate(scenes):
+        a, b = sc["span"]
+        # a beat needs room for a shot; one that has none folds into its neighbour
+        beats, starts = [], []
+        for bt in sc["beats"]:
+            t = sc["t0"] if not beats else times[bt["cue"]] - 0.08
+            if beats and (t - starts[-1] < SHOT_MIN or sc["t1"] - t < SHOT_MIN):
+                continue
+            beats.append(bt)
+            starts.append(t)
+        sc["actors"], sc["props"] = [], []
+        for k, (bt, t0) in enumerate(zip(beats, starts)):
+            t1 = starts[k + 1] if k + 1 < len(beats) else sc["t1"]
+            end = beats[k + 1]["cue"] if k + 1 < len(beats) else b
+            tc = times[bt["cue"]]
+            if bt["clue"]:
+                num += 1
+                stop = t1 if t1 - t0 <= 2.6 or not last_actors else min(t1 - SHOT_MIN, t0 + 2.0)
+                shots.append({"t0": t0, "t1": stop, "scene": si, "place": bt["place"], "kind": "insert", "move": "in", "actors": [],
+                              "clue": {"name": bt["clue"], "tag": bt["tag"], "num": num}})
+                sc["props"].append({"kind": "clue", "value": bt["clue"], "tag": bt["tag"], "cue": bt["cue"], "t": tc})
+                cam.last = "insert"
+                t0, actors = stop, [dict(x, action="think" if x["action"] in BIG_MOVES | GESTURES else x["action"], hold=None if x["action"] in BIG_MOVES else x["hold"]) for x in last_actors]
+                if t1 - t0 < SHOT_MIN * 0.9:
+                    continue
+            else:
+                actors = bt["actors"]
+                for x in actors:
+                    sc["actors"].append({"role": x["role"], "action": x["action"], "cue": bt["cue"], "t": tc})
+                last_actors = actors
+            for x in actors:
+                cast.setdefault(x["id"], {"role": x["role"]})
+            for j, (u0, u1) in enumerate(_pieces(t0, t1, times, bt["cue"], end)):
+                kind, move = cam.pick(bt["place"], actors)
+                acts = [{**x, "tc": tc if x["action"] in GESTURES and j == 0 else u0, "before": "neutral" if j == 0 and x["mood"] == "shocked" else None} for x in actors]
+                shots.append({"t0": u0, "t1": u1, "scene": si, "place": bt["place"], "kind": kind, "move": move,
+                              "actors": acts, "focus": j % max(1, len(acts))})
+        sc["set"] = beats[0]["place"]
+        sc["beats"] = beats
+    return shots, cast

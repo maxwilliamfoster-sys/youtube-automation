@@ -148,6 +148,9 @@ CHATTERBOX_TEMPO = float(os.getenv("CHATTERBOX_TEMPO", "1.2"))
 # VISUAL_STYLE: "cartoon" (default since 2026-11-19) or "stock" (the old Pexels b-roll path).
 # A cartoon failure falls back to stock for that one video, so a renderer bug never loses a post.
 VISUAL_STYLE = os.getenv("VISUAL_STYLE", "cartoon").strip().lower()
+# Which animation draws the scenes: "cartoon" (flat 2D sets, 2026-11-19) or "scene3d" (3D places, many
+# camera shots, no location repeated for 6 posts; scene3d/, 2026-12-22). A running style test overrides it.
+SCENE_STYLE = os.getenv("SCENE_STYLE", "cartoon").strip().lower()
 FORMAT_VERSION = os.getenv("FORMAT_VERSION", "v6-cartoon" if VISUAL_STYLE == "cartoon" else "v5-tight")
 
 TTS_DOCUMENTARY_VOICE = "bm_george"   # British male, deep documentary narrator
