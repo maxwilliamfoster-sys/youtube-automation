@@ -2,7 +2,12 @@
  "posts": {
   "z:6b2a8fe94a66614315c1f3cd": {
    "sound": "7655435219848382498",
-   "name": "FLOWER - Unsent Words 未寄出的話"
+   "name": "FLOWER - Unsent Words 未寄出的話",
+   "result": "sent"
+  },
+  "z:6b2ae0080fb7f9027880a459": {
+   "sound": "7437199130570967057",
+   "name": "Aghata Ashanti - In the Touch of Silence"
   }
  },
  "bad": {}
