@@ -102,6 +102,9 @@ def escape_ffmpeg_text(text: str) -> str:
     # A clock time keeps a separator: "11:54" -> "11.54" (UK style) instead of "11 54"
     # (autopilot 2026-11-26, hook card watched 2026-11-23).
     text = re.sub(r"(?<=\d):(?=\d{2}\b)", ".", text)
+    # An apostrophe inside or after a word stays, as the curly one drawtext can't trip over:
+    # "McKay's" was shown as "MCKAYS" (3D sample, 2026-12-22). Quote marks still go.
+    text = re.sub(r"(?<=\w)[\u2018\u2019'](?=\w)", "\ue000", text)
     bad_chars = [
         (chr(0x2018), ''),  # left curly apostrophe  -> remove
         (chr(0x2019), ''),  # right curly apostrophe -> remove
@@ -115,7 +118,7 @@ def escape_ffmpeg_text(text: str) -> str:
     ]
     for bad, good in bad_chars:
         text = text.replace(bad, good)
-    return text.strip()
+    return text.replace("\ue000", "\u2019").strip()
 def _wrap_ffmpeg_text(text: str, max_chars: int = 16) -> str:
     """Greedily wrap text to lines of at most max_chars, joined by real newlines
     (FFmpeg drawtext renders an embedded newline as a line break)."""

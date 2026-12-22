@@ -9,7 +9,8 @@ questions then, before the voice and the animation:
     2. the storyboard (scene3d), planned now and reused as it is by the renderer
     3. one AI review of script + caption + cards + planned pictures, against upload_gate's own rules
 
-A storyboard problem gets one new storyboard. A story problem drops the story and the search goes on.
+A storyboard problem gets one new storyboard. A caption or card problem gets the plain wording below,
+taken from the approved script. A story problem drops the story and the search goes on.
 upload_gate still checks the finished video: this saves time, it does not replace that gate.
 If the reviewer cannot be reached the story goes ahead unreviewed (printed), because the final
 gate is the one that fails closed.
@@ -29,12 +30,13 @@ Platform rules: {policy}
 
 Block ONLY for something concrete that would get the finished video blocked:
 - story: the script, caption or cards break a platform rule above, contradict each other, or make no sense to someone who hears them once. Always block words that say or hint that a particular person did it when the script does not say a court convicted them ("everyone knew his neighbour did it"), even without a name.
-- pictures: a planned picture contradicts its sentence, belongs to a different story, shows the victim as alive and present at a moment when they are already dead, or makes a person who was not convicted look guilty. Most of the pictures must follow what is being said.
+- caption: the caption, opening card or closing card says or assumes something the narration does not say (a caption asking how police missed the body at the farm, when it was never found there), or is lurid about a real death. An open question is fine.
+- pictures: a planned picture contradicts its sentence, belongs to a different story, shows the victim as alive and present at a moment when they are already dead, makes a person who was not convicted look guilty, or uses the same character (same name in the list, such as "man") for two different people when one of them is the culprit. Most of the pictures must follow what is being said.
 
 Do NOT block for: a place that is only close to the real one (the set list is limited), simple or repeated actions, an object shown on its own, style, a violent death that is only stated as a fact, an unsolved case, or accuracy (the facts were checked already).
 
-"problem" is "pictures" whenever different pictures would fix it, and "story" only when the words themselves are wrong.
-Reply with JSON only: {{"verdict":"PASS" or "BLOCK","problem":"none" or "story" or "pictures","reasons":["short reason, with the sentence number"]}}"""
+"problem" is "pictures" whenever different pictures would fix it, "caption" when only the caption or a card is wrong, and "story" only when the narration itself is wrong.
+Reply with JSON only: {{"verdict":"PASS" or "BLOCK","problem":"none" or "story" or "caption" or "pictures","reasons":["short reason, with the sentence number"]}}"""
 
 
 def full_caption(story):
@@ -74,6 +76,17 @@ def describe(plan):
     return "\n".join(lines)
 
 
+def plain_words(story):
+    """Replace the caption and closing card with words that cannot claim anything new: the script's
+    own first sentence and an open question. A series card ("Part 2 next.") stays."""
+    script = story["script"].strip()
+    first = re.split(r"(?<=[.!?])\s+", script)[0]
+    tags = (story.get("caption") or "").rpartition("\n\n")[2]
+    story["caption"] = f"{first} What do you think happened?" + (f"\n\n{tags}" if tags.startswith("#") else "")
+    if not re.match(r"Part \d+ next", story.get("cta") or ""):
+        story["cta"] = "What do you think happened?"
+
+
 def _ask(system, user):
     from config import GROQ_API_KEY, GROQ_MODEL
     from groq import Groq
@@ -100,7 +113,8 @@ def review(story, pictures, context, log=print):
             if verdict in ("PASS", "BLOCK"):
                 reasons = out.get("reasons")
                 reasons = [str(r)[:220] for r in (reasons if isinstance(reasons, list) else [reasons] if reasons else [])]
-                problem = "pictures" if pictures and out.get("problem") == "pictures" else "story"
+                problem = out.get("problem")
+                problem = problem if problem == "caption" or (pictures and problem == "pictures") else "story"
                 return {"ok": verdict == "PASS", "problem": "none" if verdict == "PASS" else problem,
                         "reasons": reasons, "reviewed": True}
             log("[StoryGate] Unreadable review")
@@ -114,26 +128,32 @@ def check(story, style, context, ledger=None, log=print):
     """Would the finished video pass? Fills story["storyboard"] for the renderer.
     Returns {"ok", "problem", "reasons", "reviewed"}."""
     log(f"[StoryGate] Checking '{story.get('case_name') or story.get('title')}' before making anything...")
-    bad = word_problems(story, ledger)
-    if bad:
-        res = {"ok": False, "problem": "story", "reasons": bad, "reviewed": False}
-    elif style != "scene3d":
-        res = review(story, "", context, log)
-    else:
-        from scene3d import planner
-        story.pop("storyboard", None)
-        res, feedback = None, ""
-        for k in range(STORYBOARD_TRIES):
+    story.pop("storyboard", None)
+    board, pictures, feedback, boards, reworded = None, "", "", 0, False
+    while True:
+        bad = word_problems(story, ledger)
+        if bad:
+            res = {"ok": False, "problem": "story", "reasons": bad, "reviewed": False}
+            break
+        if style == "scene3d" and board is None:
+            from scene3d import planner
+            boards += 1
             board = planner.make_storyboard(story["script"], title=story["title"], feedback=feedback, log=log)
             seconds = len(story["script"].split()) / WORDS_PER_SECOND
-            draft = planner.plan(story["script"], [], seconds, title=story["title"], storyboard=board, log=log)
-            res = review(story, describe(draft), context, log)
-            if res["ok"]:
-                story["storyboard"] = board
-            if res["ok"] or res["problem"] != "pictures":
-                break
-            feedback = "; ".join(res["reasons"])[:600]
-            log(f"[StoryGate] Pictures don't fit yet: {feedback[:300]}" + (" - new storyboard" if k + 1 < STORYBOARD_TRIES else ""))
+            pictures = describe(planner.plan(story["script"], [], seconds, title=story["title"], storyboard=board, log=log))
+        res = review(story, pictures, context, log)
+        why = "; ".join(res["reasons"])[:600]
+        if res["problem"] == "pictures" and boards < STORYBOARD_TRIES:
+            log(f"[StoryGate] New storyboard needed: {why[:300]}")
+            board, feedback = None, why
+        elif res["problem"] == "caption" and not reworded:
+            log(f"[StoryGate] Plain caption used instead: {why[:300]}")
+            plain_words(story)
+            reworded = True
+        else:
+            break
+    if res["ok"] and board is not None:
+        story["storyboard"] = board
     if res["ok"]:
         log("[StoryGate] PASSED - ready to narrate and animate.")
     else:

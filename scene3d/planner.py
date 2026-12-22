@@ -105,7 +105,7 @@ clue (a close-up of one object; ONLY one of these words, never other text): %(cl
 
 Rules:
 - Use 5 to 7 different places over the whole video. Stay 1-3 sentences in a place, then move. Choose the place where that part really happened; when it is not in the list, choose the closest one that is. Start somewhere striking.
-- 1 or 2 actors per beat (3 at most). They DO something: walk, knock, dig, phone, read, point, look_around. Avoid "stand". Keep the same role for the same person all the way through. Give people their real job: a sergeant or constable is police, not soldier.
+- 1 or 2 actors per beat (3 at most). They DO something: walk, knock, dig, phone, read, point, look_around. Avoid "stand". Keep the same role for the same person all the way through, and never give two people the same role: a husband and a kidnapper are man and man2. Give people their real job: a sergeant or constable is police, not soldier.
 - At least every second sentence has one clue beat, for an object the sentence talks about. tag = 1-3 words copied EXACTLY from the sentence (a date, name, number or place).
 - "word" is copied from that sentence. Beats are in spoken order.
 - NEVER show violence, weapons, injuries, blood or bodies. Victims appear only alive in everyday moments. Never draw children: show a clue instead. From the moment a sentence says the victim is dead or has been found, the victim is not in the picture: show the finder, the police, or a clue.
@@ -149,6 +149,15 @@ def clean_tag(tag, sentence):
     return tag.upper() if ok else ""
 
 
+def before_mobiles(script, sentence):
+    """True when this sentence happens before mobile phones: the last year said by then (or the
+    first one in the story) is before 1998. Muriel McKay's 1969 kidnapper once held a smartphone."""
+    said = script[:script.find(sentence) + len(sentence)] if sentence in script else ""
+    years = [int(y) for y in re.findall(r"\b(?:1[89]|20)\d\d\b", said)][-1:] or \
+            [int(y) for y in re.findall(r"\b(?:1[89]|20)\d\d\b", script)][:1]
+    return bool(years) and years[0] < 1998
+
+
 def clean_actor(ad, sentence, script, convicted):
     """One actor forced into the vocabulary and the legal rules (None if unusable)."""
     if not isinstance(ad, dict):
@@ -173,7 +182,7 @@ def clean_actor(ad, sentence, script, convicted):
     hold = str(ad.get("hold") or "")
     hold = hold if clue_fits(hold, sentence) else None
     if action == "phone":
-        hold = "phone"
+        hold = "handset" if before_mobiles(script, sentence) else "phone"
     elif action == "dig":
         hold = "shovel"
     elif action == "read" and hold not in ("letter", "newspaper", "report", "document", "book", "diary", "map", "photo"):
@@ -197,6 +206,8 @@ def clean_beats(raw, sentence, toks, span, script, convicted, free):
         beat = {"cue": cue, "place": bt.get("place") if bt.get("place") in free else None, "actors": [], "clue": None, "tag": ""}
         if bt.get("clue") in CLUES and clue_fits(bt["clue"], sentence):
             beat["clue"], beat["tag"] = bt["clue"], clean_tag(bt.get("tag"), sentence)
+            if beat["clue"] == "phone" and before_mobiles(script, sentence) and clue_fits("telephone", sentence):
+                beat["clue"] = "telephone"
         else:
             seen = set()
             for ad in (bt.get("actors") if isinstance(bt.get("actors"), list) else [])[:3]:
@@ -378,12 +389,27 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
         s["t1"] = nxt["t0"]
     scenes[-1]["t1"] = duration + 0.6
 
+    _split_villains(scenes)
     places = _looks(state["places"], sentences, scenes, posts, seed, rnd)
     shots, cast = _shots(scenes, times, rnd)
     log(f"[Scene3D] plan: {len(scenes)} sentences ({n_llm} storyboarded by the LLM), {len(shots)} shots, "
         f"{len(places)} places: {', '.join(places)}; {len(catalogue.locked(posts))} locked by the no-repeat rule")
     return {"scenes": scenes, "shots": shots, "places": places, "cast": cast, "duration": duration, "convicted": convicted,
             "tokens": toks, "seed": seed}
+
+
+def _split_villains(scenes):
+    """One face is never both the menacing one and the worried one: the LLM gave a kidnapper and the
+    victim's husband the same "man" (3D sample, 2026-12-22). The menacing one becomes someone else."""
+    actors = [x for sc in scenes for bt in sc["beats"] for x in bt["actors"] if x["role"] in CIVILIANS]
+    bad = {x["id"] for x in actors if x["mood"] in VILLAIN_MOODS}
+    for who in sorted(bad & {x["id"] for x in actors if x["mood"] in ("sad", "worried", "shocked")}):
+        role = next(x["role"] for x in actors if x["id"] == who)
+        taken = {x["id"] for x in actors}
+        new = next((role + n for n in ("2", "3", "4", "") if role + n not in taken), None)
+        for x in actors:
+            if x["id"] == who and x["mood"] in VILLAIN_MOODS and new:
+                x["id"] = new
 
 
 def _looks(names, sentences, scenes, posts, seed, rnd):

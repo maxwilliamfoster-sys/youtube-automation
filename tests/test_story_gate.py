@@ -99,6 +99,41 @@ class Gate(unittest.TestCase):
     def test_junk_reviews_are_survived(self):
         self.assertFalse(self.run_gate([{}, {"verdict": "block", "reasons": "text", "problem": 3}])["ok"])
 
+    def test_a_wrong_caption_is_replaced_and_the_story_kept(self):
+        res = self.run_gate([block("caption"), PASS], story(cta="Where is her body?"))
+        self.assertTrue(res["ok"])
+        self.assertEqual(len(self.boards), 1)
+        self.assertEqual(self.story["caption"], "She left the pub at midnight and walked home along the canal. What do you think happened?\n\n#truecrime #unsolved")
+        self.assertEqual(self.story["cta"], "What do you think happened?")
+        self.assertFalse(self.run_gate([block("caption"), block("caption")])["ok"])
+
+    def test_a_series_card_is_kept(self):
+        self.run_gate([block("caption"), PASS], story(cta="Part 2 next."))
+        self.assertEqual(self.story["cta"], "Part 2 next.")
+
+    def test_no_smartphones_before_mobiles(self):
+        def held(script, sentence):
+            return planner.clean_actor({"role": "man", "action": "phone", "mood": "neutral"}, sentence, script, False)["hold"]
+        s = "In 1969 a man rang the house. In 2024 police rang her son."
+        self.assertEqual(held(s, "In 1969 a man rang the house."), "handset")
+        self.assertEqual(held(s, "In 2024 police rang her son."), "phone")
+        self.assertEqual(held("He rang her. It was 1975.", "He rang her."), "handset")
+        self.assertEqual(held("He rang her.", "He rang her."), "phone")
+
+    def test_the_husband_and_the_kidnapper_never_share_a_face(self):
+        def beat(mood):
+            return {"beats": [{"word": "", "place": "farmyard", "actors": [{"role": "man", "action": "talk", "mood": mood}]}]}
+        text = "The kidnapper rang at midnight that night. Her husband waited beside the phone all night. The kidnapper rang again before the morning."
+        pl = planner.plan(text, [], 20, storyboard={0: beat("angry"), 1: beat("worried"), 2: beat("sly")}, log=quiet, posts=[])
+        ids = [x["id"] for sc in pl["scenes"] for bt in sc["beats"] for x in bt["actors"]]
+        self.assertEqual(ids, ["man2", "man", "man2"])
+        self.assertLessEqual({"man", "man2"}, set(pl["cast"]))
+
+    def test_apostrophes_stay_on_screen(self):
+        from video_composer import escape_ffmpeg_text as esc
+        self.assertEqual(esc("WHERE IS MCKAY'S 'WIFE'?"), "WHERE IS MCKAY\u2019S WIFE?")
+        self.assertNotIn("'", esc("DON'T \u2018x\u2019"))
+
     def test_other_styles_are_checked_on_the_words_only(self):
         self.assertTrue(self.run_gate([PASS], style="cartoon")["ok"])
         self.assertEqual(self.boards, [])

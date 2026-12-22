@@ -1,6 +1,6 @@
 # 3D scene style for @buriedcasefiles (branch `scene3d`)
 
-Status 2026-12-22: Max chose 3D for EVERY video. Branch pushed; `main` (live) still has the old style until a GitHub sample passes and is fast enough.
+Status 2026-12-22 ~20:20 UTC: **LIVE for every video** (`main`). Sample run 51144148394 passed (video 2 of 2; 12 min voice + 10-18 min animation each).
 
 ## Why
 Every post reused about six flat sets (blue pinboard room, teal office, lab, purple NEWS room), because `cartoon/planner.py`
@@ -29,11 +29,12 @@ Tried on the real reviewer: a good story passed; dead-man-waving, random-picture
 - Three samples pass the gate and share no place: `output/samples/` (git-ignored).
 - Speed: about 0.17 s a frame without a graphics card on this PC. NOT measured on GitHub's machines yet.
 
-## Going live
-1. Push the branch, run `documentary.yml` with `mode=sample` and `loop_force {"style":"scene3d"}` (Telegram only); check run time.
-2. All videos: set `SCENE_STYLE` to `scene3d` in the workflow, and the `style` lever's control in `levers.json` to `scene3d`.
-   Half as a test: add `scene3d` as a `style` lever variant; the 70-80 s length test is still running, one main test at a time.
-3. After the first post check that `recent_locations.json` was committed.
+## After going live
+- Check the first real post: 3D style in the log, posted, and `recent_locations.json` committed.
+- Undo: `SCENE_STYLE` default in `config.py` back to `cartoon`'s old value (see git show 5c9097e) and the `style` lever in `levers.json`.
+
+Fixed after watching the sample: smartphone in 1969 (handset before 1998), husband and kidnapper with one face, caption that assumed
+where the body was, missing apostrophes, and the final reviewer blocking the words "found dead" (it now knows that rule is about pictures).
 
 ## Known weak spots
 - The keyword fallback tells the story less well (same man in most scenes). It is only used when the LLM call fails.
