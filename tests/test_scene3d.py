@@ -159,6 +159,11 @@ class Legal(unittest.TestCase):
         self.assertEqual(self.one("Sergeant Bishop waited by the hidden cash all day. The robber came back for the money.", a)["role"], "police")
         self.assertEqual(self.one("The soldier left his barracks late that evening. He never came back to his regiment.", a)["role"], "soldier")
 
+    def test_an_airman_is_not_drawn_as_police(self):
+        s = "An airman walked out to his plane in 1943. Police searched for him."
+        ac = planner.clean_actor({"role": "soldier", "action": "walk", "mood": "neutral"}, s, s, False)
+        self.assertEqual(ac["role"], "soldier")
+
     def test_no_shadow_when_the_story_has_no_culprit(self):
         s = "She probably died in the bushland near the coast that night. The coroner recorded an open finding in May."
         self.assertEqual(self.one(s, {"role": "shadow", "action": "crouch"})["role"], "detective")

@@ -39,9 +39,9 @@ def spec(plan, zones):
 
 
 def make_background(script, word_timings, duration, out_path, title="", use_llm=True, log=print,
-                    hook_text="", cta_text="", case_tag="", posts=None):
-    """Plan + render. Returns (bg_path, plan)."""
-    pl = planner.plan(script, word_timings, duration, title=title, use_llm=use_llm, log=log, posts=posts)
+                    hook_text="", cta_text="", case_tag="", posts=None, storyboard=None):
+    """Plan + render. Returns (bg_path, plan). storyboard: the one story_gate.py approved."""
+    pl = planner.plan(script, word_timings, duration, title=title, use_llm=use_llm, log=log, posts=posts, storyboard=storyboard)
     pl["zones"] = text_zones(duration, hook_text, cta_text, case_tag)
     fps = int(os.environ.get("SCENE3D_FPS", render.FPS))
     pl["boxes"] = render.render(spec(pl, pl["zones"]), out_path, fps=fps, log=log)

@@ -87,7 +87,7 @@ WHO_RULES = [(r"judge|sentenced|ruled", "judge"), (r"lawyers?|barrister|prosecut
              (r"she|her|woman|girl|mother|wife|daughter|sister|girlfriend|mum", "woman"), (r"he|his|him|man|boy|father|husband|son|brother|boyfriend|dad", "man")]
 COMPANY_RE = re.compile(r"\b(met|with|told|asked|friends?|troop|group|family|colleagues?|neighbou?rs?|witness\w*|couple|together|they)\b", re.I)
 WEAK_CLUES = {"house", "bone_box", "map", "calendar", "report", "question", "clock", "coat", "hat", "watch", "torch"}
-ARMY_RE = re.compile(r"\b(soldiers?|army|military|troops|regiment|barracks|war|marines?|navy|veteran)\b", re.I)
+ARMY_RE = re.compile(r"\b(soldiers?|army|military|troops|regiment|barracks|war|marines?|navy|veteran|airm[ae]n|air force|raf|squadron|bomber|pilots?)\b", re.I)
 SHADOW_RE = re.compile(r"\b(killer|murderer|attacker|thief|thieves|robbers?|burglar|kidnapper|stranger|intruder|someone|culprit|whoever)\b", re.I)
 
 
@@ -108,12 +108,12 @@ Rules:
 - 1 or 2 actors per beat (3 at most). They DO something: walk, knock, dig, phone, read, point, look_around. Avoid "stand". Keep the same role for the same person all the way through. Give people their real job: a sergeant or constable is police, not soldier.
 - At least every second sentence has one clue beat, for an object the sentence talks about. tag = 1-3 words copied EXACTLY from the sentence (a date, name, number or place).
 - "word" is copied from that sentence. Beats are in spoken order.
-- NEVER show violence, weapons, injuries, blood or bodies. Victims appear only alive in everyday moments. Never draw children: show a clue instead.
+- NEVER show violence, weapons, injuries, blood or bodies. Victims appear only alive in everyday moments. Never draw children: show a clue instead. From the moment a sentence says the victim is dead or has been found, the victim is not in the picture: show the finder, the police, or a clue.
 - shadow = an unidentified culprit, or someone a court has convicted. convict = someone convicted, after the script says so.
 - Anyone only suspected, questioned, arrested, charged, tried, released or cleared is an ordinary man or woman, neutral or worried. Never shadow, convict, sly, angry or sneaking."""
 
 
-def _llm(title, sentences, places):
+def _llm(title, sentences, places, feedback=""):
     """The bot's own free LLM chain (Groq primary -> Groq siblings -> Gemini)."""
     from story_generator import _groq_call  # lazy: the renderer stays importable on its own
     from config import GROQ_API_KEY, GROQ_MODEL
@@ -121,6 +121,8 @@ def _llm(title, sentences, places):
     system = SYSTEM % {"places": ", ".join(places), "roles": ", ".join(ROLES), "actions": ", ".join(ACTIONS),
                        "moods": ", ".join(MOODS), "clues": ", ".join(CLUES)}
     user = f"Case: {title}\n\n" + "\n".join(f"{i + 1}. {s}" for i, s in enumerate(sentences))
+    if feedback:
+        user += f"\n\nA reviewer refused the last storyboard. Fix this: {feedback}"
     resp = _groq_call(Groq(api_key=GROQ_API_KEY), model=GROQ_MODEL, temperature=0.5, max_tokens=4000,
                       messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
     m = re.search(r"\{.*\}", resp.choices[0].message.content or "", re.S)
@@ -307,9 +309,30 @@ def _pieces(t0, t1, times, a, b):
     return list(zip(cuts, cuts[1:] + [t1]))
 
 
-def plan(script, word_timings, duration, title="", use_llm=True, log=print, posts=None):
+def make_storyboard(script, title="", feedback="", log=print, posts=None):
+    """The LLM's raw storyboard, {sentence index: scene}. {} when the LLM fails, and plan() then
+    uses its rules. Needs no voice, so story_gate.py can check it before anything is made."""
+    toks, spans = split_sentences(script)
+    sentences = [" ".join(toks[a:b]) for a, b in spans]
+    free = catalogue.free(catalogue.load() if posts is None else posts)
+    raw = {}
+    try:
+        extra = {"feedback": feedback} if feedback else {}
+        for k, r in enumerate(_llm(title, sentences, sorted(free), **extra)):
+            if isinstance(r, dict):
+                s = r.get("s")
+                raw[int(s) - 1 if str(s).isdigit() else k] = r
+        log(f"[Scene3D] LLM storyboard: {len(raw)} scenes for {len(sentences)} sentences")
+    except Exception as e:      # any LLM failure -> the rule storyboard, never a lost video
+        log(f"[Scene3D] LLM storyboard failed ({str(e)[:140]}) - using the rule storyboard")
+        raw = {}
+    return raw
+
+
+def plan(script, word_timings, duration, title="", use_llm=True, log=print, posts=None, storyboard=None):
     """{"scenes" (one per sentence), "shots", "places", "cast", ...}. posts = the location
-    memory (default: recent_locations.json)."""
+    memory (default: recent_locations.json). storyboard = one made earlier by make_storyboard():
+    the same storyboard, title and memory always give the same pictures, whatever the timings."""
     posts = catalogue.load() if posts is None else posts
     free = catalogue.free(posts)
     toks, spans = split_sentences(script)
@@ -319,18 +342,9 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
     seed = f"{title or script[:40]}#{len(posts)}"
     rnd = random.Random(zlib.crc32(seed.encode()))
 
-    raw = {}
-    if use_llm:
-        try:
-            offer = sorted(free)
-            for k, r in enumerate(_llm(title, sentences, offer)):
-                if isinstance(r, dict):
-                    s = r.get("s")
-                    raw[int(s) - 1 if str(s).isdigit() else k] = r
-            log(f"[Scene3D] LLM storyboard: {len(raw)} scenes for {len(sentences)} sentences")
-        except Exception as e:      # any LLM failure -> the rule storyboard, never a lost video
-            log(f"[Scene3D] LLM storyboard failed ({str(e)[:140]}) - using the rule storyboard")
-            raw = {}
+    raw = storyboard if storyboard is not None else {}
+    if use_llm and storyboard is None:
+        raw = make_storyboard(script, title, log=log, posts=posts)
 
     neutral = [n for n in catalogue.NEUTRAL if n in free]
     rnd.shuffle(neutral)

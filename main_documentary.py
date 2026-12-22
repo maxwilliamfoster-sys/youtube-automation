@@ -112,6 +112,38 @@ def _loop_values():
         return {}, {}
 
 
+# Set by run_cloud_deliver: when the story search must stop so the video can still be made and
+# posted (time.monotonic). None = the old fixed number of attempts (local runs).
+SEARCH_UNTIL = None
+_MAKE_STARTED = None       # when the current video's story was settled: making time excludes the search
+
+
+def _keep_searching() -> bool:
+    import story_generator
+    return time.monotonic() < SEARCH_UNTIL and story_generator.writer_preflight().ok
+
+
+def _find_story(style: str) -> dict:
+    """A story that would pass TikTok's gate, found BEFORE the voice or animation is made.
+    A queued series part goes out first; otherwise keep searching until a case passes."""
+    import series_queue
+    import story_gate
+    from story_generator import generate_true_crime_story
+
+    def accept(s):
+        return story_gate.check(s, style, _visual_context(style), ledger=story_gate.ledger_path())
+
+    story = series_queue.next_part()
+    if story:
+        print(f"[Series] Posting queued part {story.get('series_part')}/"
+              f"{story.get('series_total')} of {story.get('case_name')}")
+        if accept(story)["ok"]:
+            return story
+        series_queue.mark_blocked(story)
+    return generate_true_crime_story(max_attempts=8, accept=accept,
+                                     keep_going=_keep_searching if SEARCH_UNTIL is not None else None)
+
+
 def _generate_one() -> tuple:
     """
     Research → script → voice → captions → images → compose ONE video.
@@ -123,7 +155,6 @@ def _generate_one() -> tuple:
         AUDIO_DIR, NUM_SCENE_IMAGES, SCENE_IMAGES_DIR,
         TTS_DOCUMENTARY_VOICE, TTS_DOCUMENTARY_SPEED, UK_LOCATION_IMAGES,
     )
-    from story_generator import generate_true_crime_story
     from tts_generator import generate_tts
     from caption_generator import get_captions
     from image_generator import generate_story_images
@@ -148,15 +179,12 @@ def _generate_one() -> tuple:
     # graphic murders that land AGE_RESTRICTED or worse. A run that drew several dark
     # cases in a row could exhaust 5 attempts and produce nothing (as one 10am slot
     # did). 8 gives comfortable headroom; each rejected attempt is cheap.
-    # A queued part of a multi-part series always goes out before any new case.
-    # It was fully written and passed every gate when Part 1 was made.
-    import series_queue
-    story = series_queue.next_part()
-    if story:
-        print(f"[Series] Posting queued part {story.get('series_part')}/"
-              f"{story.get('series_total')} of {story.get('case_name')}")
-    else:
-        story = generate_true_crime_story(max_attempts=8)
+    # 2026-12-22: every story also goes through story_gate (script + planned pictures) before
+    # anything is made, and in the cloud the search goes on until one passes or time runs out.
+    import config as _C
+    global _MAKE_STARTED
+    story = _find_story((loop_vals.get("style") or _C.SCENE_STYLE) if _C.VISUAL_STYLE == "cartoon" else "")
+    _MAKE_STARTED = time.monotonic()
     print(f"  Case:     {story['case_name']}")
     print(f"  Title:    {story['title']}")
     print(f"  Hook:     {story.get('hook','')}")
@@ -215,7 +243,6 @@ def _generate_one() -> tuple:
     cta_text = (story.get("cta") or None) if loop_vals.get("cta_card", True) else ""
 
     # ── 4a. Cartoon visuals (default since 2026-11-19) ────────────────────────
-    import config as _C
     cartoon_bg = plan = None
     if _C.VISUAL_STYLE == "cartoon":
         print("\n--- STEP 4: Animating Cartoon Scenes ---")
@@ -231,7 +258,8 @@ def _generate_one() -> tuple:
             if story["style"] == "scene3d":
                 import scene3d
                 video_composer.TEXT_LAYOUT = scene3d.composer_layout()
-                cartoon_bg, plan = scene3d.make_background(story["script"], heard, tts["duration"], bg_file, **args)
+                cartoon_bg, plan = scene3d.make_background(story["script"], heard, tts["duration"], bg_file,
+                                                           storyboard=story.get("storyboard"), **args)
                 story["places"] = plan["places"]      # saved by _remember_places once really posted
             else:
                 import cartoon
@@ -656,7 +684,8 @@ def _visual_context(style="") -> str:
                 "such as a harbour, a pub, a library or a courtroom, filmed from many angles, with close-ups of "
                 "single objects beside a numbered yellow evidence marker and sometimes a short paper tag. "
                 "Real people are never drawn realistically; an unidentified or convicted culprit is a faceless "
-                "shadow figure. No violence is ever shown. A hook card opens the video and a closing card asks "
+                "shadow figure. No violence is ever shown, and nobody is ever drawn dead or hurt: a victim appears only "
+                "in everyday moments from before the crime. A hook card opens the video and a closing card asks "
                 "viewers what they think. The post has no separate title. Every place is an invented generic "
                 "drawing, never a real one: a drawn street or room is not a real private home, and shop signs, "
                 "platform numbers and departure boards are set dressing, not claims. "
@@ -864,6 +893,8 @@ def run_cloud_deliver(count: int = 2, sample: bool = False) -> None:
             break
         print(f"\n[Cloud] ===== Video {i} (need {count - delivered} more) =====")
         t0 = time.monotonic()
+        global SEARCH_UNTIL, _MAKE_STARTED
+        _MAKE_STARTED, SEARCH_UNTIL = None, started + CLOUD_BUDGET_S - POST_RESERVE_S - slowest
         try:
             story, video_path = _generate_one()
 
@@ -1017,7 +1048,7 @@ def run_cloud_deliver(count: int = 2, sample: bool = False) -> None:
                 print(f"[Cloud] BLOCKED by the upload gate (Telegram: video "
                       f"{'not sent (one per run)' if v_ok is None else 'sent' if v_ok else 'FAILED'}, "
                       f"reasons {'sent' if a_ok else 'FAILED'}).")
-                slowest = max(slowest, time.monotonic() - t0)
+                slowest = max(slowest, time.monotonic() - (_MAKE_STARTED or t0))
                 if quota_out:
                     # Every new video would hit the same wall.
                     print("[Cloud] AI review quota used up - stopping.")
@@ -1051,7 +1082,9 @@ def run_cloud_deliver(count: int = 2, sample: bool = False) -> None:
             video_caption = (
                 (f"🧪 <b>SAMPLE — not posted</b>\n" if sample else "")
                 + f"🎬 <b>{esc(story['title'])}</b>  •  {dur}s  •  9:16\n"
-                f"✅ TikTok guidelines: passed\n{esc(upload_gate.summary(gate_v))}\n\n"
+                f"✅ TikTok guidelines: passed\n{esc(upload_gate.summary(gate_v))}\n"
+                + (f"🔎 Checked before animating; {story['cases_looked_at']} case(s) looked at\n"
+                   if story.get("cases_looked_at") else "") + "\n"
                 + ("🤖 Posting to TikTok automatically — nothing to do.\n"
                    if auto else ("" if sample else "Tap the caption to copy it 👇\n"))
                 + f"<pre>{esc(caption)}</pre>"
@@ -1120,7 +1153,8 @@ def run_cloud_deliver(count: int = 2, sample: bool = False) -> None:
                 broken = True
                 break
             time.sleep(60)                       # LLM/API outages: don't hammer them
-        slowest = max(slowest, time.monotonic() - t0)
+        if _MAKE_STARTED:                        # a search that found nothing says nothing about making
+            slowest = max(slowest, time.monotonic() - _MAKE_STARTED)
 
     # Tells documentary.yml whether a catch-up run is worth starting.
     _github_output("catchup", "true" if (delivered < count and not quota_out and not broken

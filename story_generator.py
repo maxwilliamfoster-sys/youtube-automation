@@ -2377,7 +2377,11 @@ def _rejection_stage(result: dict) -> tuple:
     return "quality", f"accuracy {result.get('accuracy_score')}/10"
 
 
-def generate_true_crime_story(max_attempts: int = 5) -> dict:
+MAX_NO_SOURCE = 15          # empty picks in a row: the case pool or Wikipedia is down
+MAX_REVIEW_ERRORS = 5       # reviews in a row that never answered: the LLMs are down
+
+
+def generate_true_crime_story(max_attempts: int = 5, accept=None, keep_going=None) -> dict:
     """
     Research, write, and fact-check a true crime documentary script.
 
@@ -2385,7 +2389,12 @@ def generate_true_crime_story(max_attempts: int = 5) -> dict:
       1. Research: Groq picks a real, compelling case
       2. Write:    Groq scripts it in documentary style
       3. Check:    Groq fact-checks accuracy + interest + coherence
-      4. Approve or retry with a different case
+      4. Accept:   accept(story) -> {"ok", "problem", "reasons"} is asked about every story
+                   that passed (story_gate: would the finished video pass TikTok's gate?)
+      5. Approve or retry with a different case
+
+    The search goes on past max_attempts while keep_going() is true and no usable story has been
+    found (Max, 2026-12-22: "search until it finds a story it can use").
 
     Returns dict with: script, title, case_name, hashtags,
                        accuracy_score, interest_score
@@ -2396,26 +2405,56 @@ def generate_true_crime_story(max_attempts: int = 5) -> dict:
     # (posts_log.csv), so a posted case never comes back once it leaves the recent list.
     _seed_used_cases()
 
-    last_result = None
-    best_safe = None          # best candidate that PASSED the guidelines gate
-    best_safe_score = -1
+    safe_pool = []            # (score, story): PASSED the guidelines gate, below the quality bar
+
+    def _accepted(result) -> bool:
+        if accept is None:
+            return True
+        gate = accept(result)
+        if gate["ok"]:
+            return True
+        # Soft strike: the case itself may be fine with another script or storyboard.
+        case_screen.record_rejection(result.get("case_name"), "story_gate", gate.get("problem", ""))
+        return False
 
     # A pre-screen skip costs one short call, not a whole attempt, so it does not use
     # one up — but it is capped so a run can never loop forever.
     attempt, prescreen_skips, full_text_skips = 0, 0, 0
-    while attempt < max_attempts:
+    no_source = review_errors = looked_at = 0
+    while True:
+        if keep_going is not None and not keep_going():
+            print(f"[TrueCrime] Search stopped: no time or AI allowance left ({looked_at} case(s) looked at).")
+            break
+        if attempt >= max_attempts:
+            # Enough tries for a great story: settle for the best good-enough one, if any.
+            while safe_pool:
+                safe_pool.sort(key=lambda x: x[0])
+                best_safe = safe_pool.pop()[1]
+                if _accepted(best_safe):
+                    print(f"[TrueCrime] Using best guidelines-safe result after {attempt} attempts.")
+                    _save_recent_case(best_safe.get("case_name"))
+                    return best_safe
+            if keep_going is None:
+                break
+        if no_source >= MAX_NO_SOURCE or review_errors >= MAX_REVIEW_ERRORS:
+            print("[TrueCrime] Search stopped: " + ("no fresh cases could be fetched." if no_source >= MAX_NO_SOURCE
+                                                    else "the AI reviewers are not answering."))
+            break
         attempt += 1
-        print(f"\n[TrueCrime] Attempt {attempt}/{max_attempts} — researching case...")
+        print(f"\n[TrueCrime] Attempt {attempt}{'' if keep_going else f'/{max_attempts}'} — researching case...")
 
         # ── Step 1: Source a real, unused case, then research it ──────────────
         sourced = _pick_fresh_case()
         if not sourced:
             print("[TrueCrime] Could not source a fresh case from Wikipedia — retrying.")
+            no_source += 1
             continue
+        no_source = 0
+        looked_at += 1
 
         # ── Step 1a: free full-article screen (see case_screen.screen_full_text) ─
         risk = case_screen.screen_full_text(sourced.get("full_text") or sourced.get("extract", ""))
-        if risk and full_text_skips < MAX_FULL_TEXT_SKIPS:
+        if risk and (keep_going or full_text_skips < MAX_FULL_TEXT_SKIPS):
             full_text_skips += 1
             attempt -= 1
             print(f"[Screen] SKIP '{sourced['title']}' — {risk} (full article).")
@@ -2424,7 +2463,7 @@ def generate_true_crime_story(max_attempts: int = 5) -> dict:
             continue
 
         # ── Step 1b: Pre-screen BEFORE spending calls on research and a script ─
-        if prescreen_skips < MAX_PRESCREEN_SKIPS:
+        if keep_going or prescreen_skips < MAX_PRESCREEN_SKIPS:
             screen = _prescreen_case(client, sourced)
             if not screen["go"]:
                 prescreen_skips += 1
@@ -2455,8 +2494,9 @@ def generate_true_crime_story(max_attempts: int = 5) -> dict:
 
         # ── Series: an occasional long, rich case is told in 2-3 parts ────────
         series = None if (SHORT_SCRIPT or LONG_SCRIPT) else _try_series(client, case, case_name)
-        if series:
+        if series and _accepted(series):
             _save_recent_case(case_name)
+            series["cases_looked_at"] = looked_at
             return series
 
         # ── Step 2: Write script ──────────────────────────────────────────────
@@ -2471,34 +2511,36 @@ def generate_true_crime_story(max_attempts: int = 5) -> dict:
         result, status = _finalise(client, case, case_name, script)
         if status == "approved":
             _USED_CASES.append(case_name)
+            review_errors = 0
+            if not _accepted(result):
+                continue
             _save_recent_case(case_name)
+            result["cases_looked_at"] = looked_at
             print(f"[TrueCrime] APPROVED: '{result['title']}'")
             return result
-        if result:
-            last_result = result
         # Safe but below the quality bar. Keep the best one as a fallback so a run still
         # ships something rather than nothing — but only ever from safe, factually
         # sound candidates (see _finalise).
         if status == "safe_lowq":
-            score = result["accuracy_score"] + result["interest_score"]
-            if score > best_safe_score:
-                best_safe, best_safe_score = result, score
+            result["cases_looked_at"] = looked_at
+            safe_pool.append((result["accuracy_score"] + result["interest_score"], result))
+            review_errors = 0
         else:
             stage, why = _rejection_stage(result)
+            review_errors = review_errors + 1 if stage == "review_error" else 0
             case_screen.record_rejection(case_name, stage, why)
         _USED_CASES.append(case_name)  # avoid repeating it
 
-    # Fall back only to a candidate that PASSED the guidelines gate. This previously
-    # returned last_result — the final attempt, whatever it was — so a script the
-    # reviewer had just rejected for a guidelines violation got published anyway. The
-    # safety check ran, failed, and was then ignored.
-    if best_safe:
-        print(f"[TrueCrime] Using best guidelines-safe result after {max_attempts} attempts.")
-        _save_recent_case(best_safe.get("case_name"))
-        return best_safe
+    # Fall back only to a candidate that PASSED the guidelines gate (never the last attempt,
+    # whatever it was: a rejected script was once published that way).
+    for _, best_safe in sorted(safe_pool, key=lambda x: x[0], reverse=True):
+        if _accepted(best_safe):
+            print(f"[TrueCrime] Using best guidelines-safe result after {attempt} attempts.")
+            _save_recent_case(best_safe.get("case_name"))
+            return best_safe
 
     # Nothing both safe and accurate. No video is the correct outcome.
     raise NoSafeCaseError(
-        f"No guidelines-safe case found in {max_attempts} attempts. No video produced — "
+        f"No guidelines-safe case found in {attempt} attempts. No video produced — "
         f"refusing to post content that failed the TikTok Community Guidelines review."
     )
