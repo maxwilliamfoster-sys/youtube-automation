@@ -104,7 +104,7 @@ function hair(st, R, hatOn) {
   const g = new T.Group(), c = st.hair;
   if (st.hairStyle === 'bald') { if (!hatOn) for (const s of [-1, 1]) g.add(ball(0.09, c, { x: s * 0.27, y: 0.02, z: -0.06, line: 0.7 })); return g; }
   g.add(cap(c, -0.62, 0.012, hatOn ? 1.5 : 1.42));
-  if (st.hairStyle === 'long') { const b = ball(0.33, c, { y: -0.12, z: -0.13, sy: 1.25, sz: 0.62, sx: 1.05 }); g.add(b); for (const s of [-1, 1]) g.add(ball(0.09, c, { x: s * 0.29, y: -0.14, z: 0.03, sy: 2.5, line: 0.8 })); }
+  if (st.hairStyle === 'long') { const b = ball(0.33, c, { y: -0.08, z: -0.2, sy: 1.12, sz: 0.5, sx: 1.02 }); g.add(b); for (const s of [-1, 1]) g.add(ball(0.09, c, { x: s * 0.29, y: -0.14, z: 0.03, sy: 2.5, line: 0.8 })); }
   if (st.hairStyle === 'bob') for (const s of [-1, 1]) g.add(ball(0.12, c, { x: s * 0.26, y: -0.06, z: -0.02, sy: 1.6, line: 0.8 }));
   if (st.hairStyle === 'bun') g.add(ball(0.13, c, { y: 0.32, z: -0.14 }));
   if (st.hairStyle === 'pony') g.add(ball(0.11, c, { y: 0.02, z: -0.4, sy: 2.1 }));

@@ -207,7 +207,7 @@ export class Stage {
     const punch = 1 + 0.035 * Math.pow(1 - clamp((t - sh.t0) / 0.28), 3);
     const dist = o.dist * (mv === 'in' ? lerp(1.07, 0.9, e) : mv === 'out' ? lerp(0.92, 1.08, e) : lerp(1.025, 0.985, k)) * punch;
     const yaw = o.yaw + (mv === 'orbit' ? lerp(-0.16, 0.16, e) : lerp(-0.025, 0.025, k)) * o.side;
-    const tx = o.at.x + (o.track && sh.cast[0] ? sh.cast[0].q.root.position.x * o.track : 0) + (mv === 'pan' ? lerp(-0.3, 0.3, e) * o.side : 0);
+    const tx = o.at.x + (o.track && sh.cast[0] ? sh.cast[0].q.root.position.x * o.track : 0) + (mv === 'pan' ? lerp(-0.3, 0.3, e) * o.side * (o.track ? 0.35 : 1) : 0);
     cam.fov = sh.fov;
     cam.position.set(tx + Math.sin(yaw) * dist + Math.sin(t * 1.7) * 0.006, L.floorY + o.y + Math.sin(t * 1.3 + 1) * 0.006, o.at.z + Math.cos(yaw) * dist);
     if (L.inside) { const lim = L.w / 2 - 0.22; cam.position.x = clamp(cam.position.x, -lim, lim); if (sh.kind !== 'top') cam.position.y = Math.min(cam.position.y, L.h - 0.2); }
@@ -215,7 +215,7 @@ export class Stage {
     cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
   }
   solve(sh, L, R) {
-    const side = R.chance(0.5) ? 1 : -1, C = sh.cast, kind = sh.kind;
+    let side = R.chance(0.5) ? 1 : -1; const C = sh.cast, kind = sh.kind;
     this.poseAll(sh, sh.t0 + sh.dur * 0.5, L);
     if (kind === 'insert') {
       const flat = sh.objH < 0.1, y0 = sh.set.position.y - L.floorY;
@@ -226,13 +226,15 @@ export class Stage {
     }
     const foc = C[Math.min(sh.focus || 0, Math.max(0, C.length - 1))], walking = C.length && MOVING.includes(C[0].a.action);
     const sel = !C.length ? [] : ['close', 'medium', 'ots'].includes(kind) ? [foc] : C;
+    const going = sel.length === 1 && MOVING.includes(foc.a.action) ? foc.q.root.rotation.y : 0;   // one person on the move: film from ahead of them, and pan with them
+    const facing = going || (sel.length === 1 && foc.s[2]) || 0; if (facing) side = Math.sign(facing);
     const xs = sel.length ? sel.map((c) => c.q.root.position.x) : [0], lo = Math.min(...xs), hi = Math.max(...xs), cx = walking && C.length === 1 ? 0 : (lo + hi) / 2;
     const z = sel.length ? sel.reduce((s, c) => s + c.q.root.position.z, 0) / sel.length : 0;
     const need = ((hi - lo) / 2 + (kind === 'close' ? 0.42 : 0.52)) / (Math.tan(sh.fov * RAD / 2) * this.W / this.H);
     const D = { close: 2.45, medium: 3.2, wide: 5.6, low: 3.3, high: 5.2, top: 1.4, ots: 2.6 }[kind] || 4;
     const y = { close: R.f(1.3, 1.55), medium: R.f(1.2, 1.7), wide: R.f(1.5, 2.3), low: R.f(0.28, 0.45), high: R.f(3.4, 4.2), top: 5.6, ots: 1.7 }[kind] || 1.6;
-    const base = { side, y, at: v3(cx, kind === 'top' ? 0.6 : 1.2, kind === 'top' ? z - 0.4 : z), track: walking && C.length === 1 ? 0.72 : 0, roll: kind === 'low' ? R.f(-0.05, 0.05) : R.f(-0.012, 0.012) };
-    const round = sel.length === 1 && foc.s[2] ? clamp(foc.s[2], -1.6, 1.6) * 0.55 : 0;   // someone sitting side-on: come round to their face
+    const base = { side, y, at: v3(cx, kind === 'top' ? 0.6 : 1.2, kind === 'top' ? z - 0.4 : z), track: walking && C.length === 1 ? (C[0].a.action === 'run' ? 0.88 : 0.76) : 0, roll: kind === 'low' ? R.f(-0.05, 0.05) : R.f(-0.012, 0.012) };
+    const round = sel.length === 1 && foc.s[2] ? clamp(foc.s[2], -1.6, 1.6) * 0.55 : going * 0.22;  // someone sitting side-on: come round to their face
     const heads = () => C.filter((c) => !c.away).map((c) => [c.q.headWorld(), HEAD_R]);
     const yaws = { close: [0.3, -0.3, 0.1], wide: [0.24, -0.24, 0.08], low: [0.3, -0.3, 0.05], high: [0.32, -0.32, 0], ots: [0.5, -0.5, 0.3], medium: [0.4, -0.4, 0.15], top: [0.02, 0.2, -0.2] }[kind] || [0.25, -0.25, 0];
     const narrow = L.inside && L.w < 4.2, want = kind === 'close' ? 0.44 : kind === 'wide' || kind === 'high' ? 0.46 : 0.42; let best = null;

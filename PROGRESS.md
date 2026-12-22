@@ -46,4 +46,4 @@ where the body was, missing apostrophes, and the final reviewer blocking the wor
 Phones, hats, legs, pen, markers, flowers, lamps, night light, clouds, CCTV screens; the right paper, face and place for each sentence; no faceless figure or phone call at court. Tests: tests/test_scene_details.py (9). All 489 tests pass.
 
 ## 22 Dec 2026, late: every shot inspected
-`web/inspect.js` acts out each shot before filming; `Stage.restage()` films the first clean version; `qc.check_details()` and `qc.check_story()` block what is left. Tests: tests/test_every_shot.py. 40 new random videos (511 shots) on the final version: 0 blocked. All 494 tests pass.
+`web/inspect.js` acts out each shot before filming; `Stage.restage()` films the first clean version; `qc.check_details()` and `qc.check_story()` block what is left. Tests: tests/test_every_shot.py. 39 new random videos (487 shots) on the final version: 0 blocked. All 495 tests pass. People crossing alone or sitting side-on are filmed from the side they face; long hair stays behind the neck.

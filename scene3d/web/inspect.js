@@ -37,7 +37,7 @@ function screenBox(S, o) {
 const outside = (S, b) => 1 - share(b, [0, 0, S.W, S.H]);
 
 /** Everything measured at one moment. The scene must already be posed and the camera aimed. */
-export function measure(S, sh, L, t) {
+export function measure(S, sh, L, t, spare = 0) { // spare: how much stricter to be about cut-off faces (the inspection only looks at every 6th picture)
   const out = [], add = (what, much, limit) => { if (!(much <= limit)) out.push([what, Math.round(much * 1000) / 1000]); };
   const zones = (S.spec.zones || []).filter((z) => t >= z.t0 && t < z.t1), ray = S.ray || (S.ray = new T.Raycaster()); ray.camera = S.cam;
   const hits = (from, to, objs, spare = 0) => { const d = to.clone().sub(from), len = d.length(); ray.set(from, d.normalize()); ray.near = 0.03; ray.far = Math.max(0.05, len - spare); return ray.intersectObjects(objs, true).filter((h) => solid(h.object)); };
@@ -60,7 +60,11 @@ export function measure(S, sh, L, t) {
     const entering = (act === 'walk_in' && t - sh.t0 < 1.15) || (sh.cast.length + (sh.mate ? 1 : 0) > 1 && ['walk', 'run', 'sneak', 'carry'].includes(act) && k < 0.6);
     if (!c.away) {
       const b = S.ballBox(head, HR), off = outside(S, b);
-      if (!entering) add(`the ${who}'s face is cut off`, off, LIMITS.cut);
+      if (!entering) add(`the ${who}'s face is cut off`, outside(S, S.ballBox(head, HR + 0.08)), LIMITS.cut - spare);   // with room for a hat
+      if (/long|bob/.test(q.st.hairStyle)) { // long hair hangs behind the neck: in front of it, it looks like a beard
+        const at = q.head.localToWorld(V(0, -0.36, 0)), from = q.head.localToWorld(V(0, -0.36, 0.6));
+        add(`the ${who}'s hair is under their chin`, hits(from, at, [q.head]).length ? 1 : 0, 0);
+      }
       if (off < 0.5) {
         for (const z of zones) add(`text covers the ${who}'s face`, share(b, z.box), LIMITS.text);
         const right = V(1, 0, 0).applyQuaternion(S.cam.quaternion), up = V(0, 1, 0).applyQuaternion(S.cam.quaternion), others = sh.cast.filter((o) => o !== c).map((o) => o.q.root);
@@ -107,7 +111,7 @@ export function inspect(S, sh, L) {
   for (let t = sh.t0; t <= end; t += 1 / 30, k++) {
     S.poseAll(sh, t, L);
     const now = tips(sh); note(jumps(sh, last, now)); last = now;
-    if (k % 6 === 0 || t + 1 / 30 > end) { S.aim(sh, t, L, sh.o); S.showObj(sh, t); note(measure(S, sh, L, t)); sh.cast.forEach((c, i) => { if (!c.away && c.a.action !== 'head_hands') (seen[i] = seen[i] || []).push(eyes(S, sh, L, c) ? 1 : 0); }); }
+    if (k % 6 === 0 || t + 1 / 30 > end) { S.aim(sh, t, L, sh.o); S.showObj(sh, t); note(measure(S, sh, L, t, 0.05)); sh.cast.forEach((c, i) => { if (!c.away && c.a.action !== 'head_hands') (seen[i] = seen[i] || []).push(eyes(S, sh, L, c) ? 1 : 0); }); }
   }
   seen.forEach((l, i) => { const part = l.reduce((x, y) => x + y, 0) / l.length; if (part < LIMITS.eyes) found[`the ${sh.cast[i].a.role}'s eyes cannot be seen`] = Math.round(part * 100) / 100; });
   return found;

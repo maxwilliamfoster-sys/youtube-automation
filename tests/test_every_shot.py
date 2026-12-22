@@ -49,6 +49,14 @@ FILM = """([s, spoil]) => { if (window.S) { S.r.dispose(); S.r.forceContextLoss(
   return { wrong: w, left: S.left, restaged: S.restaged }; }"""
 
 
+# someone crossing alone: is the head (hat and all) always in the picture, and is the camera on the side they are heading to?
+CROSS = """s => { if (window.S) { S.r.dispose(); S.r.forceContextLoss(); } window.S = new Stage(s); S.r.setSize(270, 480, false);
+  const sh = S.shots[0]; let inside = true, front = true;
+  for (let t = 0; t < sh.t1; t += 0.2) { S.draw(t); const q = sh.cast[0].q, p = q.headWorld(), b = S.ballBox(p, 0.36);
+    if (b[0] < 0 || b[2] > S.W) inside = false; if ((S.cam.position.x - p.x) * Math.sin(q.root.rotation.y) < 0) front = false; }
+  return [inside, front]; }"""
+
+
 def one_shot(kind="medium", actors=(("man", "talk"),), clue=None, place="library"):
     acts = [{"id": r + str(i), "role": r, "action": a, "mood": "neutral", "tc": 0.2} for i, (r, a) in enumerate(actors)]
     shot = {"t0": 0, "t1": 2, "place": "p", "kind": kind, "move": "in", "actors": [] if clue else acts}
@@ -64,6 +72,7 @@ class EveryShot(unittest.TestCase):
         cls.plans = [plan(s) for s in range(4)]
         spoils = {
             "cut off": (one_shot(), "sh.o.at.x += 0.9"),
+            "hair is under their chin": (one_shot(actors=(("woman", "talk"),)), "const q = sh.cast[0].q; q.st.hairStyle = 'long'; const h = q.head.children[0].clone(); h.position.set(0, -0.36, 0.1); h.scale.multiplyScalar(0.4); q.head.add(h)"),
             "face is hidden": (one_shot(), "const b = sh.cast[0].q.headWorld(); const c = S.place(sh.place).root.children[0].clone(); c.scale.setScalar(0.2); c.position.set(b.x, b.y, b.z + 0.6); c.rotation.set(0, 0, 0); S.place(sh.place).root.add(c)"),
             "floating": (one_shot(), "S.state = ((old) => function (...a) { const s = old.apply(this, a); s.y += 0.2; return s; })(S.state)"),
             "inside each other": (one_shot("wide", (("man", "talk"), ("woman", "nod"))), "sh.cast.forEach((c) => { c.s = [0, 0.4, 0]; })"),
@@ -74,6 +83,12 @@ class EveryShot(unittest.TestCase):
         }
         with render.page() as pg:
             cls.films = [pg.evaluate(FILM, [scene3d.spec(p, scene3d.text_zones(p["duration"], "A hook line that is quite long", "Follow for more", "CASE 12")), ""]) for p in cls.plans]
+            cls.crossings = {}
+            for action in ("walk", "run", "sneak", "carry"):
+                for seed in "abc":
+                    sp = {**one_shot(actors=(("police", action),), place="map_room"), "seed": seed}
+                    sp["shots"][0]["move"] = "pan"
+                    cls.crossings[action, seed] = pg.evaluate(CROSS, sp)
             cls.spoiled = {k: (pg.evaluate(FILM, [s, ""]), pg.evaluate(FILM, [s, js])) for k, (s, js) in spoils.items()}
 
     @staticmethod
@@ -83,6 +98,10 @@ class EveryShot(unittest.TestCase):
     def test_random_videos_come_out_clean(self):
         for p, f in zip(self.plans, self.films):
             self.assertEqual((f["left"], self.gate(f), qc.check_story(p)), ([], [], []))
+
+    def test_someone_crossing_alone_is_filmed_from_ahead(self):
+        for (action, seed), (inside, front) in self.crossings.items():
+            self.assertTrue(inside and front, f"{action} {seed}: in frame {inside}, camera ahead {front}")
 
     def test_bad_shots_were_staged_again(self):
         self.assertTrue(any(f["restaged"] for f in self.films))
