@@ -149,6 +149,41 @@ class BudgetLedger(unittest.TestCase):
         self.assertTrue(m["exhausted"])
         self.assertEqual(m["org_used"], 199800)
 
+    def _throttled(self, msg, n=1):
+        """n calls against a Groq that always answers msg; returns (seconds slept, calls Groq got, fallback calls)."""
+        client, slept = mock.Mock(), []
+        client.chat.completions.create.side_effect = _rate_limit(msg)
+        with mock.patch.object(sg, "_fallback_call", return_value=_reply("fb")) as fb, \
+                mock.patch.object(sg, "_waited_s", 0.0), mock.patch.object(sg.time, "sleep", slept.append):
+            for _ in range(n):
+                self.assertEqual(sg._groq_call(client, model="openai/gpt-oss-120b", messages=[]).choices[0].message.content, "fb")
+        return sum(slept), client.chat.completions.create.call_count, fb.call_count
+
+    def test_a_daily_request_limit_goes_to_the_backup_at_once(self):
+        got = self._throttled("Rate limit reached for model `openai/gpt-oss-120b` on requests per day (RPD): "
+                              "Limit 100, Used 100, Requested 1. Please try again in 14m24s.", n=5)
+        self.assertEqual(got, (0, 1, 5))          # no waiting, and Groq is not asked again
+        m = self._ledger()["openai/gpt-oss-120b"]
+        self.assertTrue(m["exhausted"])
+        self.assertNotEqual(m.get("org_used"), 100)      # 100 requests must not be booked as 100 tokens
+
+    def test_a_long_wait_in_any_wording_is_not_waited_for(self):
+        self.assertEqual(self._throttled("Rate limit reached. Please try again in 14m24s.", n=3), (0, 1, 3))
+
+    def test_short_throttles_are_waited_for_but_never_all_run(self):
+        slept, _, _ = self._throttled("Rate limit reached on tokens per minute (TPM). Please try again in 30s.", n=60)
+        self.assertGreater(slept, 60)
+        self.assertLessEqual(slept, sg.MAX_RUN_WAIT_S)
+
+    def test_a_sibling_out_of_requests_is_dropped(self):
+        client = mock.Mock()
+        client.chat.completions.create.side_effect = _rate_limit("on requests per day (RPD): Limit 100, Used 100")
+        with mock.patch.object(sg, "Groq", return_value=client):
+            for _ in range(3):
+                with self.assertRaises(RuntimeError):
+                    sg._groq_sibling_call(model="x", messages=[])
+        self.assertEqual(client.chat.completions.create.call_count, 1)
+
     def test_a_spent_primary_is_skipped_without_a_call(self):
         sg.groq_budget().mark_exhausted("openai/gpt-oss-120b")
         client = mock.Mock()

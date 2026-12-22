@@ -44,6 +44,17 @@ GROQ_SIBLING_MODELS = [
     ("openai/gpt-oss-20b", {"reasoning_effort": "low"}),
 ]
 _dead_groq_siblings: set = set()
+MAX_THROTTLE_WAIT_S = 75        # a per-minute limit clears within this; a longer "try again in" is some daily limit
+MAX_RUN_WAIT_S = 600            # all throttle waits of one run together, then the backups take over
+_waited_s = 0.0
+
+
+def _is_daily(err) -> bool:
+    """A daily cap, on tokens (TPD) or on requests (RPD). Groq cut its free plan to 100 requests a day per model in
+    Dec 2026; only TPD was recognised here, so four runs (20-22 Dec) waited 75 s over a hundred times each and hit the
+    150-minute job limit without a video."""
+    t = str(err).lower()
+    return "per day" in t or "tpd" in t or "rpd" in t
 _last_sibling_error = None     # kept so a later call still says WHY the siblings are unusable
 
 
@@ -67,7 +78,7 @@ def _groq_sibling_call(**kwargs) -> object:
             last = "empty reply"
         except RateLimitError as e:
             last = e
-            if "tokens per day" in str(e).lower() or "tpd" in str(e).lower():
+            if _is_daily(e):
                 print(f"[LLM] Groq {model} daily cap reached too.")
                 _dead_groq_siblings.add(model)
                 _budget_daily_cap(model, e)
@@ -157,7 +168,7 @@ def _budget_daily_cap(model: str, err) -> None:
         return
     b.mark_exhausted(model)
     m = _ORG_USE_RE.search(str(err))
-    if m:
+    if m and "tokens" in str(err).lower():       # the ledger counts tokens: "Limit 100, Used 100" requests is not a token figure
         b.note_org_usage(model, used=int(m.group(2)), limit=int(m.group(1)))
     _budget_save(b)
 
@@ -248,7 +259,7 @@ def _groq_call(client: Groq, **kwargs) -> object:
     the primary for the session. A per-minute throttle is waited out and retried,
     because it clears in seconds.
     """
-    global _use_fallback
+    global _use_fallback, _waited_s
 
     if _use_fallback:
         return _fallback_call(**kwargs)
@@ -269,10 +280,9 @@ def _groq_call(client: Groq, **kwargs) -> object:
         return _create()
     except RateLimitError as e:
         msg = str(e)
-        # Hard daily token cap — switch permanently to the fallback (no wait)
-        is_daily = "tokens per day" in msg.lower() or "tpd" in msg.lower()
-        if is_daily:
-            print("[LLM] Groq daily token limit reached — switching to the sibling model.")
+        # Hard daily cap (tokens or requests) — switch permanently to the fallback (no wait)
+        if _is_daily(msg):
+            print("[LLM] Groq daily limit reached — switching to the sibling model.")
             _budget_daily_cap(primary, e)
             _use_fallback = True
             return _fallback_call(**kwargs)
@@ -284,7 +294,13 @@ def _groq_call(client: Groq, **kwargs) -> object:
         for attempt in range(3):
             m = re.search(r'try again in (?:(\d+)m\s*)?(\d+(?:\.\d+)?)s', msg)
             wait = (float(m.group(1) or 0) * 60 + float(m.group(2)) + 3) if m else 20
-            wait = min(wait, 75)
+            if wait > MAX_THROTTLE_WAIT_S or _waited_s + wait > MAX_RUN_WAIT_S:
+                # Not a blip, whatever Groq calls it: the backups answer now, waiting only burns the job's time.
+                print(f"[LLM] Groq asks for {wait:.0f}s more ({_waited_s:.0f}s waited so far) — "
+                      f"using the fallback for the rest of this run. ({msg[:160]})")
+                _use_fallback = True
+                return _fallback_call(**kwargs)
+            _waited_s += wait
             print(f"[LLM] Groq RPM limit — waiting {wait:.0f}s "
                   f"(attempt {attempt + 1}/3)...")
             time.sleep(wait)
@@ -292,7 +308,7 @@ def _groq_call(client: Groq, **kwargs) -> object:
                 return _create()
             except RateLimitError as again:
                 msg = str(again)
-                if "tokens per day" in msg.lower() or "tpd" in msg.lower():
+                if _is_daily(msg):
                     print("[LLM] Groq daily cap reached — switching to the fallback chain.")
                     _budget_daily_cap(primary, again)
                     _use_fallback = True
