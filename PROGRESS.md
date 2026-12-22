@@ -41,3 +41,6 @@ where the body was, missing apostrophes, and the final reviewer blocking the wor
 ## Known weak spots
 - The keyword fallback tells the story less well (same man in most scenes). It is only used when the LLM call fails.
 - Sample 3 uses that fallback; samples 1 and 2 use real LLM storyboards.
+
+## 22 Dec 2026, evening: small details
+Phones, hats, legs, pen, markers, flowers, lamps, night light, clouds, CCTV screens; the right paper, face and place for each sentence; no faceless figure or phone call at court. Tests: tests/test_scene_details.py (9). All 489 tests pass.

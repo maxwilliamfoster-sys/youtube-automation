@@ -11,6 +11,16 @@ const v3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const pop = (x) => { x = clamp(x, 0.01, 1); return 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); };
 /** Size of the solid parts only (glow sprites are much bigger than the thing itself). */
 const bounds = (o) => { o.updateMatrixWorld(true); const b = new T.Box3(), q = new T.Box3(); o.traverse((m) => { if (m.isMesh && !m.userData.outline && !(m.material.transparent && !m.material.color?.getHex)) { if (m.userData.pool) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); b.union(q.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld)); } }); return b; };
+/** True left and right edges, corner by corner: the box around a turned object is wider than the object. */
+const edges = (o) => {
+  o.updateMatrixWorld(true); const v = v3(), e = [1e9, -1e9];
+  o.traverse((m) => {
+    if (!m.isMesh || m.userData.outline || m.userData.pool || (m.material.transparent && !m.material.color?.getHex)) return;
+    const p = m.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld).x; e[0] = Math.min(e[0], x); e[1] = Math.max(e[1], x); }
+  });
+  return e;
+};
 const SIDEWAYS = { shoe: 1.2, boot: 1.0, torch: 1.25 };
 const MOVING = ['walk', 'run', 'sneak', 'carry'];
 const SINK_MAX = 0.01, GAP_MAX = 0.06; // metres; same limits as scene3d/qc.py
@@ -94,7 +104,7 @@ export class Stage {
     this.sun.position.set(d[0] * 1.6, d[1] * 1.6 + (inn ? 3 : 0), d[2] * 1.6 + 2); this.sun.target.position.set(0, 0.6, -1); this.sun.target.updateMatrixWorld();
     const on = L.lights.filter((x) => x.power > 0);
     this.pts.forEach((l, i) => { const q = on[i]; l.intensity = q ? q.power : 0; if (q) { l.position.set(q.x, q.y + L.floorY, q.z); l.color.set(q.color); l.distance = q.dist * 1.6; } });
-    this.scene.fog = inn ? null : new T.Fog(P0.fog, foggy ? 3.5 : wet ? 9 : 16, foggy ? 20 : wet ? 42 : 72);
+    this.scene.fog = inn ? null : new T.Fog(P0.fog, foggy ? (P0.dark ? 7 : 3.5) : wet ? 9 : 16, foggy ? (P0.dark ? 40 : 20) : wet ? 42 : 72);
     this.vig.material.uniforms.k.value = L.dark ? 0.86 : 0.62; this.vig.material.uniforms.warm.value.set(L.dark ? '#f4f0ff' : '#fffaf0');
   }
 
@@ -122,21 +132,24 @@ export class Stage {
     const o = (CLUES[c.name] || CLUES.question)(rng(this.spec.seed + c.name)); let flat = false;
     o.traverse((x) => { if (x.userData.flat) flat = true; if (x.userData.spin) sh.spin = x; });
     const s = bounds(o).getSize(v3());
-    o.scale.multiplyScalar(0.36 / Math.max(s.x, s.y * 0.95, s.z * 0.75, 0.12)); o.updateMatrixWorld(true);
-    const b = bounds(o); o.position.y -= b.min.y; o.position.x -= (b.min.x + b.max.x) / 2;
-    sh.obj = group(o); sh.obj.rotation.y = SIDEWAYS[c.name] || (flat ? 0.2 : R.f(-0.32, 0.32)); g.add(sh.obj); sh.objH = b.max.y - b.min.y;
+    o.scale.multiplyScalar(0.34 / Math.max(s.x, s.y * 0.95, s.z * 0.75, 0.12)); o.updateMatrixWorld(true);
+    sh.obj = group(o); sh.obj.rotation.y = SIDEWAYS[c.name] || (flat ? 0.2 : R.f(-0.32, 0.32));
+    const wide = bounds(sh.obj).getSize(v3()).x; if (wide > 0.36) o.scale.multiplyScalar(0.36 / wide);   // turned side-on, a long thing must still fit the picture
+    const ry = sh.obj.rotation.y; sh.obj.rotation.y = 0; const b = bounds(o); o.position.y -= b.min.y; o.position.x -= (b.min.x + b.max.x) / 2; sh.obj.rotation.y = ry; g.add(sh.obj); sh.objH = b.max.y - b.min.y;
+    const turned = bounds(sh.obj), half = (turned.max.x - turned.min.x) / 2, dx = c.num ? clamp(half - 0.09, 0, 0.075) : 0; sh.obj.position.x = dx;
+    sh.span = edges(sh.obj);
     const onTable = L.inside && !flat;   // on a table indoors, on this very place's ground outdoors
     if (onTable) { const t = P.table(rng(this.spec.seed + 'tb' + sh.place), { w: 1.5, d: 0.9 }); t.position.y = -0.74; g.add(t); }
     // the account's own signature: every clue gets the next numbered evidence marker
     if (c.num) {
       const m = group(mesh(new T.CylinderGeometry(0.004, 0.105, 0.19, 4), '#ffcf2e', { y: 0.095, ry: Math.PI / 4 }),
         sheet(0.1, 0.1, (q, W, H) => label(q, String(c.num), W / 2, H / 2 + 10, H * 0.95, INK), { y: 0.066, z: 0.052, rx: -0.36, transparent: 1, px: 128 }));
-      m.position.set(-0.2, 0, 0.15); m.rotation.y = 0.25; g.add(m);
+      m.position.set(Math.min(dx - half - 0.095, -0.17), 0, 0.09); m.rotation.y = 0.25; g.add(m); sh.markSpan = edges(m);
     }
     if (c.tag) {
       const w = clamp(0.1 + c.tag.length * 0.028, 0.24, 0.5);
       const t = group(box(w, 0.13, 0.008, '#fff6df', { mid: 1 }), sheet(w * 0.94, 0.12, (q, W, H) => label(q, c.tag, W / 2, H / 2 + 4, H * 0.62, INK, W * 0.92), { z: 0.006, transparent: 1, px: 512 }));
-      t.position.set(0, Math.max(0.36, sh.objH + 0.16), -0.1); g.add(t); sh.tag = t; sh.tagW = w;
+      t.position.set(dx, Math.max(0.36, sh.objH + 0.16), -0.1); g.add(t); sh.tag = t; sh.tagW = w;
     }
     const p = pool(0.6, '#ffe2a0', L.dark ? 0.62 : 0.34); p.position.y = 0.006; g.add(p);
     g.position.set(0, (onTable ? 0.74 : 0.02) + L.floorY, 1.7);

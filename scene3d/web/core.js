@@ -118,7 +118,7 @@ export function boxGeo(w, h, d, wonk = 0.012) {
   const amt = Math.min(wonk, Math.min(w, h, d) * 0.12);
   for (let i = 0; i < p.count; i++) {
     const k = `${Math.sign(p.getX(i))}${Math.sign(p.getY(i))}${Math.sign(p.getZ(i))}`;
-    c[k] = c[k] || [WONK.f(-1, 1) * amt, 0, WONK.f(-1, 1) * amt];
+    c[k] = c[k] || [WONK.f(-1, 1) * amt, 0, WONK.f(-1, 1) * Math.min(amt, d * 0.05)];   // so a backing never pokes through the picture on it
     p.setXYZ(i, p.getX(i) + c[k][0], p.getY(i), p.getZ(i) + c[k][2]);
   }
   g.computeVertexNormals();
@@ -222,7 +222,7 @@ export function sheet(w, h, draw, o = {}) {
   const px = o.px || 256, t = canvasTex(Math.round(px * w / Math.max(w, h)), Math.round(px * h / Math.max(w, h)), draw, false);
   const m = new T.Mesh(new T.PlaneGeometry(w, h), mapped(t, '#ffffff', { double: true, transparent: !!o.transparent, glow: o.glow }));
   m.position.set(o.x || 0, o.y || 0, o.z || 0); m.rotation.set(o.rx || 0, o.ry || 0, o.rz || 0);
-  m.receiveShadow = true;
+  m.receiveShadow = !o.glow;   // a lit screen shows no shadows
   return m;
 }
 export function label(g, s, x, y, size, color = INK, maxW = 1e9, align = 'center') {
@@ -240,7 +240,7 @@ export const TIMES = {
   dawn:     { sky: ['#5a6fc8', '#e8a0b8', '#ffe3b8'], sun: ['#ffd0a8', 2.3, [-8, 4, 5]], amb: ['#a8b0f0', '#7a6a8a', 1.5], fog: '#f0c4c8' },
   overcast: { sky: ['#8fa0b4', '#b4c0cc', '#d6dce0'], sun: ['#e4ecf6', 1.5, [3, 9, 5]], amb: ['#c4d2e6', '#8a8a90', 1.9], fog: '#c2ccd4' },
   dusk:     { sky: ['#231c5c', '#7a3f94', '#ff8a6a'], sun: ['#ff9a70', 1.7, [-8, 4, 3]], amb: ['#7a7af0', '#5a3f7a', 1.45], fog: '#8a559a' },
-  night:    { sky: ['#0c1040', '#1f2a7a', '#3a4aa8'], sun: ['#9ab4ff', 1.35, [-5, 8, 5]], amb: ['#4a5ce0', '#2a2560', 1.35], fog: '#25307e', dark: true },
+  night:    { sky: ['#0c1040', '#1f2a7a', '#3a4aa8'], sun: ['#9ab4ff', 1.35, [-5, 8, 5]], amb: ['#6d7ce8', '#3a3572', 1.6], fog: '#25307e', dark: true },
 };
 
 export function skyDome(time, R) {
@@ -254,7 +254,9 @@ export function skyDome(time, R) {
     for (let i = 0; i < n; i++) {
       const x = R.f(0, w), y = R.f(h * 0.2, h * 0.46), s = R.f(16, 46);
       c.fillStyle = P.dark ? 'rgba(90,110,210,.35)' : time === 'overcast' ? 'rgba(120,132,150,.35)' : 'rgba(255,250,244,.78)';
-      for (let k = 0; k < 6; k++) { c.beginPath(); c.ellipse(x + (k - 2.5) * s * 0.55, y - Math.abs(Math.sin(k * 1.3)) * s * 0.42, s * 0.6, s * 0.36, 0, 0, 7); c.fill(); }
+      c.beginPath();
+      for (let k = 0; k < 6; k++) { const cx = x + (k - 2.5) * s * 0.55, cy = y - Math.abs(Math.sin(k * 1.3)) * s * 0.42; c.moveTo(cx + s * 0.6, cy); c.ellipse(cx, cy, s * 0.6, s * 0.36, 0, 0, Math.PI * 2); }
+      c.fill();   // one fill, so the puffs do not show through each other
     }
   }, false);
   const dome = new T.Mesh(new T.SphereGeometry(70, 32, 20), new T.MeshBasicMaterial({ map: t, side: T.BackSide, fog: false }));

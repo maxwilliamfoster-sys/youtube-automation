@@ -77,7 +77,7 @@ const HR = 0.3; // head radius
 function hat(kind, color) {
   const g = new T.Group();
   if (kind === 'cap') {
-    g.add(cyl(0.335, 0.29, 0.13, '#1c2744', { y: 0.1 }), cyl(0.3, 0.3, 0.075, '#e8e4da', { y: 0.06, seg: 24 }), cyl(0.345, 0.335, 0.03, '#24355e', { y: 0.215 }));
+    g.add(cyl(0.355, 0.335, 0.12, '#1c2744', { y: 0.12, seg: 24 }), cyl(0.334, 0.336, 0.075, '#e8e4da', { y: 0.055, seg: 24 }), cyl(0.35, 0.36, 0.03, '#24355e', { y: 0.235, seg: 24 }));
     const peak = cyl(0.27, 0.3, 0.025, '#12101e', { y: 0.05, z: 0.13 }); peak.rotation.x = 0.22; g.add(peak);
     g.add(ball(0.042, '#f0c040', { y: 0.16, z: 0.31, line: 0.6 }));
   } else if (kind === 'trilby') {
@@ -85,10 +85,14 @@ function hat(kind, color) {
   } else if (kind === 'wig') {
     for (const s of [-1, 1]) for (let i = 0; i < 4; i++) g.add(cyl(0.07, 0.07, 0.13, '#efe9dc', { x: s * 0.275, y: 0.06 - i * 0.12, z: -0.04, rx: Math.PI / 2, mid: 1, line: 0.7 }));
     g.add(ball(0.33, '#efe9dc', { y: 0.02, z: -0.05, sy: 0.92 }));
-  } else if (kind === 'hard') { const b = ball(0.325, '#f5c518', { y: 0.04, sy: 0.95 }); g.add(b, cyl(0.4, 0.4, 0.03, '#f5c518', { y: 0.08, seg: 24 })); }
-  else if (kind === 'flat') { const b = ball(0.33, '#6a6250', { y: 0.12, sy: 0.55, z: 0.02 }); g.add(b); const pk = cyl(0.2, 0.24, 0.03, '#575042', { y: 0.09, z: 0.2 }); g.add(pk); }
-  else if (kind === 'beret') { const b = ball(0.32, '#3a4a30', { y: 0.16, x: 0.05, sy: 0.42 }); b.rotation.z = -0.22; g.add(b, ball(0.035, '#f0c040', { x: -0.13, y: 0.17, z: 0.27, line: 0.5 })); }
-  else if (kind === 'beanie') g.add(ball(0.325, color || '#b0483a', { y: 0.05, sy: 0.98 }), cyl(0.325, 0.325, 0.09, mix(color || '#b0483a', INK, 0.25), { y: 0.06, seg: 24 }));
+  } else if (kind === 'hard') { const b = mesh(new T.SphereGeometry(0.352, 24, 12, 0, 6.2832, 0, Math.PI / 2), '#f5c518', { y: 0.08, double: true }); b.scale.y = 0.84; // a dome: a whole ball hung over the eyes
+    g.add(b, cyl(0.42, 0.42, 0.03, '#f5c518', { y: 0.08, seg: 24 })); }
+  else if (kind === 'flat') { const b = ball(0.36, '#6a6250', { y: 0.175, sy: 0.5, z: 0.0 }); g.add(b); const pk = cyl(0.2, 0.24, 0.03, '#575042', { y: 0.115, z: 0.22 }); g.add(pk); }
+  else if (kind === 'beret') { const b = ball(0.35, '#3a4a30', { y: 0.16, x: 0.04, sy: 0.45 }); b.rotation.z = -0.22; g.add(b, ball(0.035, '#f0c040', { x: -0.13, y: 0.17, z: 0.27, line: 0.5 })); }
+  else if (kind === 'beanie') { // a dome from the fold upwards, so nothing hangs over the eyes
+    const dome = mesh(new T.SphereGeometry(0.345, 24, 12, 0, 6.2832, 0, Math.PI / 2), color || '#b0483a', { y: 0.07, double: true }); dome.scale.y = 0.86;
+    g.add(dome, cyl(0.35, 0.352, 0.09, mix(color || '#b0483a', INK, 0.25), { y: 0.05, seg: 24 }));
+  }
   return g;
 }
 function cap(color, tilt, lift, len = 1.75) { // hair shell over the skull
@@ -115,7 +119,7 @@ class Limb {
   constructor(parent, r, l1, l2, c1, c2, end) {
     this.l1 = l1; this.l2 = l2;
     this.a = mesh(UNIT, c1, { line: 0.75 }); this.b = mesh(UNIT, c2, { line: 0.75 });
-    this.j = ball(r * 1.02, c2, { line: 0.7, seg: 10, seg2: 8 }); this.r = r; this.end = end;
+    this.j = ball(r * 1.16, c1, { line: 0.7, seg: 10, seg2: 8 }); this.r = r; this.end = end;
     parent.add(this.a, this.b, this.j, end);
   }
   bone(m, p, q) {
@@ -181,9 +185,10 @@ export class Person {
     const shoe = () => { const s = ball(0.075, st.shadow ? '#17142a' : '#2a2230', { sz: 1.5, sy: 0.62, line: 0.8, seg: 12, seg2: 8 }); const g = new T.Group(); s.position.set(0, 0.015, 0.035); g.add(s); return g; };
     const sleeve = st.shadow ? limbC : shirt;
     this.arms = [-1, 1].map(() => new Limb(this.root, 0.034, 0.27, 0.27, sleeve, d.coat || d.robe ? sleeve : limbC, hand()));
-    this.legs = [-1, 1].map(() => new Limb(this.root, 0.034, 0.27, 0.27, st.shadow || d.robe ? limbC : legs, limbC, shoe()));
+    this.legs = [-1, 1].map(() => new Limb(this.root, 0.034, 0.27, 0.27, st.shadow || d.robe ? limbC : legs, st.shadow || d.robe ? limbC : legs, shoe()));
     this.grip = new T.Group(); this.root.add(this.grip);
     if (d.mic) this.mic = group(cyl(0.02, 0.025, 0.16, '#2a2a34', { line: 0.6 }), ball(0.05, '#5a5a68', { y: 0.19, line: 0.7 }));
+    this.pen = group(cyl(0.011, 0.011, 0.13, '#2f5fc0', { line: 0.5, seg: 8 }), cyl(0.011, 0.002, 0.03, INK, { y: -0.03, line: 0, seg: 8 })); this.pen.rotation.set(0.5, 0, -0.45); this.pen.visible = false; this.root.add(this.pen);
     this.root.traverse((o) => { o.frustumCulled = false; });
   }
 
@@ -236,6 +241,13 @@ export class Person {
     else if (act === 'dig') { g.quaternion.setFromUnitVectors(V(0, 1, 0), hands[0].clone().sub(hands[1]).normalize()); g.position.copy(hands[1]); } // the handle runs through both hands
     else { g.position.copy(hands[arm]); g.position.y += HANGS.has(this.heldName) ? 0.02 - tall : 0.05; } // think: the other hand is at the chin; bags hang from their handle
     const from = g.position.clone();
+    if (act === 'phone' && (this.heldName === 'phone' || this.heldName === 'handset')) {
+      const deep = (bx.max.z - bx.min.z) / 2, side = /long|bob/.test(this.st.hairStyle) ? 0.385 : this.role === 'judge' || this.role === 'lawyer' ? 0.355 : 0.33;
+      const ear = this.root.worldToLocal(this.head.localToWorld(V(-(side + deep), -0.05 - (bx.min.y + bx.max.y) / 2, 0.03)));
+      const turn = this.root.quaternion.clone().invert().multiply(this.head.getWorldQuaternion(new T.Quaternion())).multiply(new T.Quaternion().setFromAxisAngle(V(0, 1, 0), Math.PI / 2));
+      g.position.lerp(ear, on); g.quaternion.slerp(turn, on); g.position.add(this.clear());
+      hands[0].copy(V(0, bx.min.y + tall * 0.3, -deep - 0.02).applyQuaternion(g.quaternion).add(g.position)); return;
+    }
     if (LOW.has(act)) g.position.y = Math.min(g.position.y, 0.99 + hipY - bx.max.y);                   // below the chin, so it never covers the mouth
     g.position.add(this.clear());
     const by = g.position.clone().sub(from);
@@ -303,6 +315,7 @@ export class Person {
     if (this.held) this.take(act, hands, grip, on, hipY);
     for (const i of [0, 1]) { const s = i ? 1 : -1; this.arms[i].solve(loc(V(s * 0.155, 0.44, 0.01)), hands[i], V(s * 0.8, -0.7, -0.35)); }
     this.reach = this.held && this.held.visible ? Math.max(...[0, 1].filter((i) => this.both || i === (act === 'think' ? 0 : grip)).map((i) => this.arms[i].tip.distanceTo(hands[i]))) : 0; // hand left behind by the object
+    this.pen.visible = act === 'write' && !!this.held; this.pen.position.copy(this.arms[1].tip); this.pen.position.y -= 0.02;
     if (this.mic) { if (!this.mic.parent) root.add(this.mic); this.mic.position.copy(this.arms[1].tip); this.mic.position.y -= 0.02; this.mic.visible = !this.held; }
     // face
     const blink = ((t + ph * 1.7) % 3.4) < 0.12, tk = (a.talk || 0) * talk;

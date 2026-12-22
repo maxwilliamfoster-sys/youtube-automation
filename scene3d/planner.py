@@ -72,7 +72,7 @@ CLUES = {
 CLUES["bone_box"] = r"box(?:es)?|remains|stored"
 CUFFS_RE = re.compile(r"\b(arrest\w*|custody|handcuff\w*)\b", re.I)   # not "captured": a flash captures a face
 
-MOOD_RULES = [(r"shock\w*|stunn\w*|realis\w*|twist|suddenly|horrif\w*", "shocked"), (r"died|death|killed|murder\w*|grie\w*|mourn\w*|funeral|tragic|lost", "sad"),
+MOOD_RULES = [(r"unsolved|(?:never|not|nobody|no one)(?: been)? (?:solved|explained)", "thinking"), (r"shock\w*|stunn\w*|realis\w*|twist|suddenly|horrif\w*", "shocked"), (r"died|death|killed|murder\w*|grie\w*|mourn\w*|funeral|tragic|lost", "sad"),
               (r"missing|vanish\w*|disappear\w*|worr\w*|fear\w*|search\w*|alarm\w*|never came", "worried"),
               (r"solved|celebrat\w*|finally|breakthrough|happy|loved|smil\w*", "happy"), (r"why|how|mystery|unknown|theor\w*|puzzl\w*|unexplained|\?", "thinking")]
 ACTION_RULES = [(r"called|calls?|rang|phoned?", "phone"), (r"wrote|writ\w*|signed", "write"), (r"walk\w*|left|set off|headed", "walk"), (r"ran|fled|escap\w*|chas\w*", "run"),
@@ -158,6 +158,14 @@ def before_mobiles(script, sentence):
     return bool(years) and years[0] < 1998
 
 
+PAPERS = ("newspaper", "letter", "diary", "book", "map", "photo", "document", "report")
+CARRIED = {"bag": "bag", "handbag": "bag", "purse": "bag", "briefcase": "suitcase", "backpack": "backpack", "rucksack": "backpack", "suitcase": "suitcase",
+           "parcel": "parcel", "package": "parcel", "torch": "torch", "camera": "camera", "book": "book", "map": "map", "letter": "letter", "flowers": "flowers"}
+CARRIES_RE = re.compile(r"\b(?:with|carr(?:y|ied|ying)|holding|held|took|packed|grabbed)\s+(?:his|her|their|a|an|the|some)\s+(?:\w+\s+)?(" + "|".join(CARRIED) + r")\b", re.I)
+# nobody smiles on a line like this
+GRIM_RE = re.compile(r"\b(died|dead|death|killed|murder\w*|missing|vanish\w*|disappear\w*|body|remains|buried|victims?|funeral|grie\w*|mystery|unsolved|robb\w*|stolen"
+                     r"|(?:never|not|nobody|no one)\b[^.]{0,30}\b(?:solved|found|seen|saw|caught|heard from|explain\w*|came|knew|knows))\b", re.I)
+
 # what fits in a hand; anything bigger (a car, a safe, a fire) is only ever shown on its own
 HOLDABLE = {"phone", "handset", "letter", "document", "report", "newspaper", "book", "diary", "map", "photo", "key", "watch", "bag", "backpack", "suitcase",
             "money", "ring", "jewels", "camera", "radio", "floppy", "cassette", "vial", "torch", "magnifier", "parcel", "ticket", "cup", "badge", "bottle",
@@ -191,11 +199,41 @@ def clean_actor(ad, sentence, script, convicted):
         hold = "handset" if before_mobiles(script, sentence) else "phone"
     elif action == "dig":
         hold = "shovel"
-    elif action == "read" and hold not in ("letter", "newspaper", "report", "document", "book", "diary", "map", "photo"):
-        hold = "report"
+    elif action in ("read", "write") and hold not in PAPERS:      # the paper the sentence names, else a plain one
+        hold = next((p for p in PAPERS if re.search(rf"\b{p}s?\b", sentence, re.I)), "report" if action == "read" else "document")
+    elif hold is None and action in ("walk", "walk_in", "walk_away", "run", "carry", "hold", "stand"):
+        m = CARRIES_RE.search(sentence)
+        hold = CARRIED.get(m.group(1).lower()) if m else None
+    if mood == "happy" and GRIM_RE.search(sentence):
+        mood = "sad" if role in CIVILIANS else "neutral"
     if hold == "parcel" and action in ("crouch", "sneak"):    # bent double, the arms cannot reach round a box
         hold = None
     return {"id": role + n, "role": role, "action": action, "mood": mood, "hold": hold}
+
+
+COURT = ("courtroom", "court_steps", "jury_room")
+
+
+def suit_the_place(beat):
+    """Nobody digs indoors or phones in court, and the faceless figure is never drawn at court: it would point at whoever is on trial."""
+    court = beat["place"] in COURT
+    for ac in beat["actors"]:
+        if ac["action"] == "dig" and beat["place"] in catalogue.INDOOR:
+            ac.update(action="look_around", hold=None)
+        if court and ac["role"] == "shadow":
+            ac.update(role="judge" if any(o["role"] == "lawyer" for o in beat["actors"]) else "lawyer", action="talk", hold=None, mood="neutral")
+        if court and ac["action"] == "phone":
+            ac.update(action="talk", hold=None)
+
+
+def fallback_place(wanted, sentence, state):
+    """The video has all the places it may use: go back to the one that fits best, outdoors for an outdoor line."""
+    inside = wanted in catalogue.INDOOR
+    alike = [n for n in reversed(state["places"]) if (n in catalogue.INDOOR) == inside and n not in COURT]
+    named = best_place(sentence, state["places"])
+    if named and (named in catalogue.INDOOR) == inside:
+        return named
+    return next(iter(alike), None) or named or state["place"]
 
 
 def clean_beats(raw, sentence, toks, span, script, convicted, free):
@@ -237,9 +275,15 @@ def _first(rules, text, default=None):
 
 def best_place(sentence, free, used=()):
     """The free location this sentence's words point to most, or None."""
-    scored = [(catalogue.says(catalogue.PLACES[n], sentence) - 0.4 * (n in used), -i, n) for i, n in enumerate(free)]
+    # "Police searched the woods" is in the woods: a police building only wins when nothing else is named
+    scored = [(catalogue.says(catalogue.PLACES[n], sentence) - 0.4 * (n in used) - 0.05 * n.startswith("police_"), -i, n) for i, n in enumerate(free)]
     top = max(scored, default=(0, 0, None))
     return top[2] if top[0] > 0.5 else None
+
+
+WORKPLACE = {"judge": ("courtroom", "court_steps", "jury_room"), "lawyer": ("courtroom", "court_steps", "jury_room"), "scientist": ("forensic_lab",),
+             "nurse": ("hospital_ward",), "farmer": ("farmyard", "hay_field", "barn_inside", "country_lane"), "sailor": ("harbour", "ship_cabin", "seaside_prom")}
+DIG_SITES = ("search_field", "churchyard", "woodland", "hay_field", "moor", "allotment", "farmyard", "building_site", "quarry")
 
 
 def rule_beats(i, sentence, toks, span, script, convicted, free, state, rnd):
@@ -254,9 +298,14 @@ def rule_beats(i, sentence, toks, span, script, convicted, free, state, rnd):
         place = state["place"]
     mood = _first(MOOD_RULES, sentence, "neutral")
     role = _first(WHO_RULES, sentence, state["who"])
+    act = _first(ACTION_RULES, sentence, rnd.choice(["talk", "think", "look_around", "walk"]))
+    home = DIG_SITES if act == "dig" else WORKPLACE.get(role, ())
+    if home and place not in home and (act == "dig" or role in ("judge", "lawyer") or not named):
+        known = [n for n in home if n in state["places"]]
+        room = len(state["places"]) < catalogue.MAX_PLACES
+        place = next(iter(known), None) or next((n for n in home if room and n in free), None) or place
     if SHADOW_RE.search(sentence) and not risky_sentence(sentence, script, convicted):
         role = "shadow"
-    act = _first(ACTION_RULES, sentence, rnd.choice(["talk", "think", "look_around", "walk"]))
     main = clean_actor({"role": role, "action": act, "mood": mood}, sentence, script, convicted)
     actors = [main]
     if role in ("detective", "police", "reporter", "lawyer", "judge") and rnd.random() < 0.6:
@@ -368,6 +417,9 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
     neutral = [n for n in catalogue.NEUTRAL if n in free]
     rnd.shuffle(neutral)
     state = {"place": None, "stay": 0, "places": [], "who": _first(WHO_RULES[-2:], script, "man"), "clues": [], "neutral": neutral}
+    # keep one place free for the court when the story gets there: a judge must not end up standing in a field
+    court = any(_first(WHO_RULES, s) in ("judge", "lawyer") for s in sentences) and any(n in free for n in WORKPLACE["judge"])
+    limit = lambda place: catalogue.MAX_PLACES - (court and place not in WORKPLACE["judge"] and not set(state["places"]) & set(WORKPLACE["judge"]))
     scenes, n_llm = [], 0
     for i, (span, sent) in enumerate(zip(spans, sentences)):
         beats = clean_beats(raw.get(i), sent, toks, span, script, convicted, set(free))
@@ -383,10 +435,11 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
             if bt["place"] is None:
                 bt["place"] = (best_place(sent, free) if bt is beats[0] and bt["actors"] else None) or state["place"] \
                     or best_place(script, free) or free[0]
-            if bt["place"] not in state["places"] and len(state["places"]) >= catalogue.MAX_PLACES:
-                bt["place"] = best_place(sent, state["places"]) or state["place"]
+            if bt["place"] not in state["places"] and len(state["places"]) >= limit(bt["place"]):
+                bt["place"] = fallback_place(bt["place"], sent, state)
             state["stay"] = state["stay"] + 1 if bt["place"] == state["place"] and bt is beats[0] else 0 if bt["place"] != state["place"] else state["stay"]
             state["place"] = bt["place"]
+            suit_the_place(bt)
             if bt["place"] not in state["places"]:
                 state["places"].append(bt["place"])
             if bt["clue"] and src == "llm" and bt["clue"] not in state["clues"][-1:]:
