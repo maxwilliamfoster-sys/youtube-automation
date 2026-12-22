@@ -36,16 +36,17 @@ MAX_LIKENESS = 1.25                 # the approved tracks themselves measure 0.6
 MAX_SHARP = -2.8                    # the approved tracks sit at -3.5 to -4.9
 MAX_SWELL_DB = 7.0                  # the loudest moment against the part's average
 MAX_WORDS = 6                       # more than this heard = singing (Whisper mishears a word or two in pure piano)
+TREND_W = 1.0                       # of the sounds that fit, the ones highest on the charts now win (Space's trend(), 0..1)
 UNDER_DB = -22.0                    # the sound's level against the narration: what the old mix measured on average
 VOLUME = (2, 40)                    # TikTok's 0-100 slider, taken as a plain multiplier
 FEATURES = {"bright": 1.0, "bass": 0.5, "sharp": 1.0, "busy": 1.5, "punch": 1.0, "move": 0.5}
-CALM = re.compile(r"EASY_LISTENING|NEW_AGE|CLASSICAL|AMBIENT|FOLK", re.I)
+CALM = re.compile(r"EASY_LISTENING|NEW_AGE|CLASSICAL|AMBIENT|FOLK|^ALL$", re.I)       # ALL = TikTok gave it no genre: the measurements decide
 TITLE_OFF = re.compile(
     r"horror|suspen[sc]e|scary|haunt|creepy|military|\bwar\b|battle|\bnews\b|psalm|hymn|worship|gospel|\bgod\b|\blord\b|jesus|christ\b|"
     r"allah|islam|quran|ramadan|\beid\b|pray|christmas|xmas|santa|jingle|\bnatal\b|halloween|death|suicid|murder|\bkill|\bgun|drug|\bsex|"
     r"fuck|bitch|nigg|\bsh[!i]t|\*\*|phonk|montagem|"
     r"joy|happy|happi|playful|quirky|funny|comedy|cute|party|celebrat|danc|fairy|elves|magic|wedding|birthday|baby|lullaby|"
-    r"love|kiss|sexy|summer|beach|holiday|vacation|sunny|cozy|cosy|coffee|cooking|good morning|smile|adore|snooze|bright|glorify|beautiful day|sunshine", re.I)
+    r"love|kiss|sexy|summer|beach|holiday|vacation|sunny|cozy|cosy|coffee|cooking|good morning|smile|adore|snooze|bright|glorify|beautiful day|sunshine|suspicious|help me|louvor", re.I)
 GROQ_STT = "https://api.groq.com/openai/v1/audio/transcriptions"
 
 
@@ -133,7 +134,7 @@ def ranked(sounds, length, ref, skip=(), now=None):
         far, at = likeness(m, ref), best_start(m, length)
         if far > MAX_LIKENESS or at is None:
             continue
-        out.append((-far + 0.5 * at[1], at[0], s))
+        out.append((-far + 0.5 * at[1] + TREND_W * s.get("trend", 0), at[0], s))
     return sorted(out, key=lambda x: (-x[0], x[2]["id"]))
 
 

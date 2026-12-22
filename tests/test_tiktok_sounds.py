@@ -48,6 +48,10 @@ class Choice(unittest.TestCase):
         self.assertFalse(fits(sound(seen=NOW - timedelta(days=4))))
         self.assertFalse(fits(sound(env=([0.1] * 9 + [1.0]) * 12)))
 
+    def test_the_higher_charting_sound_wins_but_only_if_it_fits(self):
+        S = {"1": {**sound("1"), "trend": 0.1}, "2": {**sound("2"), "trend": 0.9}, "3": {**sound("3", sharp=-1.0), "trend": 1.0}}
+        self.assertEqual([x[2]["id"] for x in ts.ranked(S, 35, REF, now=NOW)], ["2", "1"])
+
     def test_the_even_part_is_chosen(self):
         start, _ = ts.best_start(sound(env=[0.2, 1.0] * 20 + [0.5] * 80)["m"], 35)
         self.assertGreaterEqual(start, 20)
