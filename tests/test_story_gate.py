@@ -187,6 +187,32 @@ class Search(unittest.TestCase):
         self.assertEqual(self.n, 4)
 
 
+class TimeSavers(unittest.TestCase):
+    def test_a_gesture_may_sit_in_the_pause_before_its_sentence_only(self):
+        from cartoon import qc
+        text = "A man left. Guests saw him near the lake that night."
+        toks = text.split()
+        heard = [{"word": w, "start": i * 0.5 + (1.5 if i > 2 else 0), "end": 0} for i, w in enumerate(toks)]
+
+        def fails(cue, early):
+            t = heard[cue]["start"] - early
+            plan = {"tokens": toks, "scenes": [
+                {"span": [0, 3], "t0": 0, "t1": 2.3, "props": [], "actors": []},
+                {"span": [3, len(toks)], "t0": 2.3, "t1": 9, "props": [], "actors": [{"role": "man", "action": "point", "cue": cue, "t": t}]}]}
+            return qc.check_sync(plan, heard)[0]
+        self.assertEqual(fails(3, 0.7), [])
+        self.assertTrue(fails(3, 1.4))
+        self.assertTrue(fails(3, -0.7))
+        self.assertTrue(fails(5, 0.7))
+
+    def test_retakes_stop_only_when_the_checker_hears_the_same_again(self):
+        from chatterbox_narrator import _same_mishearing as same
+        self.assertTrue(same([0.65], 0.65))
+        self.assertFalse(same([], 0.65))
+        self.assertFalse(same([0.56], 0.75))
+        self.assertFalse(same([0.3], 0.3))
+
+
 class Wiring(unittest.TestCase):
     def test_a_refused_series_part_is_marked_and_a_new_case_found(self):
         blocked = []

@@ -741,7 +741,7 @@ def _gate_profile(sample=False, ai_realistic=True, style=""):
 # inside documentary.yml's timeout-minutes: 150.
 CLOUD_BUDGET_S = 130 * 60
 POST_RESERVE_S = 25 * 60
-CLOUD_FIRST_RENDER_S = 18 * 60 # assumed render time until one has been measured
+CLOUD_FIRST_RENDER_S = 38 * 60 # assumed making time until one is measured (3D on CI, 2026-12-22: 12 min voice + 20 animation + checks)
 CLOUD_MAX_ATTEMPTS = 10        # safety cap on renders per run (+count)
 # An AI-review outage blocks every new video too, so the SAME video is re-checked
 # (every 5 min, up to 1h) instead of spending a new case and writer tokens on it.

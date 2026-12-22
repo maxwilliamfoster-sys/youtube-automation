@@ -118,7 +118,9 @@ def check_sync(plan, heard_words):
             else:
                 continue
             gap = item["t"] - heard[cue]
-            if abs(gap) > CUE_SLACK:
+            # On a sentence's first word an early gesture sits in the pause before it, like an early scene
+            # (2026-12-22: a 'point' 0.7 s before 'Guests' threw away a finished 35-minute video).
+            if gap > CUE_SLACK or -gap > (EARLY_SLACK if cue == a else CUE_SLACK):
                 failures.append(f"{what} comes {abs(gap):.1f} s {'after' if gap > 0 else 'before'} "
                                 f"'{toks[cue].strip('.,!?;:')}' is said")
     stats["worst_scene_sync"] = round(worst, 2)

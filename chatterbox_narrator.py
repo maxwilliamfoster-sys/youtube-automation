@@ -166,6 +166,12 @@ def _speed_up(wav_path: str, tempo: float, duration: float) -> float:
     return duration / tempo
 
 
+def _same_mishearing(earlier, score):
+    """Two takes with exactly the same score, most of it heard: the checker is mishearing a name,
+    not the narrator failing. Another take (about a minute on CI) would score the same."""
+    return score >= 0.6 and any(abs(score - e) < 0.005 for e in earlier)
+
+
 def generate(text: str, filename_prefix: str = "doc") -> dict:
     """
     Narrate `text` and return the same shape as tts_generator.generate_tts:
@@ -196,7 +202,7 @@ def generate(text: str, filename_prefix: str = "doc") -> dict:
     gap = torch.zeros(1, int(model.sr * CHATTERBOX_SENTENCE_GAP))
     checker = _SentenceChecker()
     for i, sentence in enumerate(chunks_text, 1):
-        best, best_score = None, -1.0
+        best, best_score, scores = None, -1.0, []
         for take in range(1 + MAX_RETAKES):
             wav = model.generate(
                 sentence,
@@ -209,6 +215,9 @@ def generate(text: str, filename_prefix: str = "doc") -> dict:
                 best, best_score = wav, score
             if score >= SENTENCE_MIN_MATCH:
                 break
+            if _same_mishearing(scores, score):
+                break
+            scores.append(score)
             print(f"[Chatterbox]   sentence {i}: heard {score:.0%} of it (take {take + 1}), retaking")
         if best_score < SENTENCE_MIN_MATCH:
             print(f"[Chatterbox]   sentence {i}: best take heard {best_score:.0%}; kept, the upload gate checks the whole video")
