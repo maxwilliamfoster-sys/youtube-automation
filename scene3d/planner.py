@@ -158,6 +158,12 @@ def before_mobiles(script, sentence):
     return bool(years) and years[0] < 1998
 
 
+# what fits in a hand; anything bigger (a car, a safe, a fire) is only ever shown on its own
+HOLDABLE = {"phone", "handset", "letter", "document", "report", "newspaper", "book", "diary", "map", "photo", "key", "watch", "bag", "backpack", "suitcase",
+            "money", "ring", "jewels", "camera", "radio", "floppy", "cassette", "vial", "torch", "magnifier", "parcel", "ticket", "cup", "badge", "bottle",
+            "pills", "flowers", "fingerprint", "padlock", "passport", "wallet", "gavel", "candle", "glove"}
+
+
 def clean_actor(ad, sentence, script, convicted):
     """One actor forced into the vocabulary and the legal rules (None if unusable)."""
     if not isinstance(ad, dict):
@@ -180,13 +186,15 @@ def clean_actor(ad, sentence, script, convicted):
         if (risky and action in GUILTY_LOOKS) or action == "sneak":
             action = "stand"
     hold = str(ad.get("hold") or "")
-    hold = hold if clue_fits(hold, sentence) else None
+    hold = hold if hold in HOLDABLE and clue_fits(hold, sentence) else None
     if action == "phone":
         hold = "handset" if before_mobiles(script, sentence) else "phone"
     elif action == "dig":
         hold = "shovel"
     elif action == "read" and hold not in ("letter", "newspaper", "report", "document", "book", "diary", "map", "photo"):
         hold = "report"
+    if hold == "parcel" and action in ("crouch", "sneak"):    # bent double, the arms cannot reach round a box
+        hold = None
     return {"id": role + n, "role": role, "action": action, "mood": mood, "hold": hold}
 
 

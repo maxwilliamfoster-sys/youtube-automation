@@ -135,6 +135,7 @@ class Limb {
 
 const V = (x, y, z) => new T.Vector3(x, y, z);
 let nextStyle = 0;
+const HANGS = new Set(['bag', 'suitcase', 'backpack']), LOW = new Set(['hold', 'talk', 'think', 'nod', 'knock', 'slam', 'sneak']);
 
 export class Person {
   constructor(role, seed) {
@@ -153,7 +154,7 @@ export class Person {
     // body: one bean; coats and robes are longer beans
     const L = d.robe ? 0.95 : d.coat ? 0.74 : 0.6, pts = [];
     for (let i = 0; i <= 14; i++) { const k = i / 14, y = k * L; const flare = d.robe ? lerp(0.27, 0.17, k) : d.coat ? lerp(0.235, 0.17, k) : lerp(0.2, 0.165, k); pts.push(new T.Vector2(Math.max(0.001, flare * Math.pow(Math.sin(Math.min(1, k * 5 + 0.12) * Math.PI / 2), 0.7) * Math.pow(Math.cos(clamp((k - 0.72) / 0.28) * Math.PI / 2), 0.62)), y)); }
-    this.top = 1.12; this.bodyBase = this.top - L;
+    this.top = 1.12; this.bodyBase = this.top - L; this.wide = (d.robe ? 0.27 : d.coat ? 0.235 : 0.2) + 0.015;
     this.body = new T.Group(); this.body.position.y = 0.5; this.hips.add(this.body);
     const torso = mesh(new T.LatheGeometry(pts, 22), shirt, { y: this.bodyBase - 0.5 }); this.body.add(torso);
     if (!d.robe && !d.coat && !st.shadow) this.body.add(cyl(0.195, 0.19, 0.12, legs, { y: 0.03, seg: 22, line: 0.8 }));
@@ -186,9 +187,62 @@ export class Person {
     this.root.traverse((o) => { o.frustumCulled = false; });
   }
 
-  hold(obj, size = 0.34) {
-    this.grip.clear(); this.held = obj;
-    if (obj) { obj.scale.multiplyScalar(size / 0.34); this.grip.add(obj); }
+  hold(obj, name = '') {
+    this.grip.clear(); this.held = obj; this.heldName = name; this.pts = [];
+    if (!obj) return;
+    // points all over the object's box, in the hand's own space: none of them may be inside the body
+    this.grip.add(obj); this.grip.updateMatrixWorld(true);
+    const inv = this.grip.matrixWorld.clone().invert(), box = this.box = new T.Box3(), q = new T.Vector3();
+    obj.traverse((m) => { const p = m.isMesh && m.geometry.attributes.position; if (p) for (let i = 0; i < p.count; i++) box.expandByPoint(q.set(p.getX(i), p.getY(i), p.getZ(i)).applyMatrix4(m.matrixWorld).applyMatrix4(inv)); });
+    const at = (k, a) => lerp(box.min[a], box.max[a], k / 4);
+    for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) for (const e of [0, 4]) this.pts.push(V(at(i, 'x'), at(j, 'y'), at(e, 'z')), V(at(e, 'x'), at(i, 'y'), at(j, 'z')), V(at(i, 'x'), at(e, 'y'), at(j, 'z')));
+  }
+  /** How deep the held object is inside the body, head or legs (metres), if it were moved by `by`. */
+  sink(by = V(0, 0, 0)) {
+    if (!this.held || !this.held.visible) return 0;
+    this.root.updateMatrixWorld(true);
+    const ear = this.heldName === 'phone' || this.heldName === 'handset', toBody = this.body.matrixWorld.clone().invert().multiply(this.root.matrixWorld), toHead = this.head.matrixWorld.clone().invert().multiply(this.root.matrixWorld);
+    let deep = 0;
+    for (const p0 of this.pts) {
+      const p = p0.clone().applyQuaternion(this.grip.quaternion).add(this.grip.position).add(by), b = p.clone().applyMatrix4(toBody), h = p.clone().applyMatrix4(toHead);
+      if (b.y > this.bodyBase - 0.5 && b.y < 0.58) deep = Math.max(deep, lerp(this.wide, 0.18, clamp((b.y - this.bodyBase + 0.5) / (1.08 - this.bodyBase))) - Math.hypot(b.x, b.z));
+      if (!ear) deep = Math.max(deep, 0.315 - h.length());
+      if (p.y < this.bodyBase + this.hips.position.y) deep = Math.max(deep, 0.15 - Math.hypot(p.x, p.z));
+    }
+    return deep;
+  }
+  /** The shortest move, away from the body, that gets the held object clear of it. */
+  clear() {
+    if (this.sink() <= 0) return V(0, 0, 0);
+    const c = this.box.getCenter(V(0, 0, 0)).applyQuaternion(this.grip.quaternion).add(this.grip.position), dir = V(c.x, 0, Math.max(c.z, 0.06)).normalize();
+    let lo = 0, hi = 0.6;
+    for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; if (this.sink(dir.clone().multiplyScalar(m)) > 0) lo = m; else hi = m; }
+    return dir.multiplyScalar(hi + 0.012);
+  }
+  /** Put the held object where this action needs it, clear of the body, and bring the hands to it. */
+  take(act, hands, grip, on, hipY) {
+    if (HANGS.has(this.heldName) && !['read', 'write', 'carry', 'walk', 'walk_in', 'walk_away', 'run'].includes(act)) hands[grip].set((grip ? 1 : -1) * 0.29, 0.6 + hipY, 0.05); // a bag stays down at the side
+    if (this.heldName === 'parcel' && act !== 'dig') act = 'carry';             // a box always takes two hands
+    const arm = act === 'think' ? 0 : grip, sh = this.root.worldToLocal(this.body.localToWorld(V(arm ? 0.155 : -0.155, 0.44, 0.01)));
+    hands[arm].sub(sh).clampLength(0, 0.47).add(sh);                           // never put it where the arm cannot follow
+    const g = this.grip, bx = this.box, w = (bx.max.x - bx.min.x) / 2, tall = bx.max.y - bx.min.y;
+    this.held.visible = act !== 'head_hands' && act !== 'arms_crossed';       // both hands are busy
+    this.both = act === 'read' || act === 'write' || act === 'carry' || act === 'dig'; g.rotation.set(0, 0, 0);
+    if (act === 'read') { g.position.set(0, 0.7 + 0.1 * on + hipY, 0.33); g.rotation.x = 0.5; }              // top leans away: the pages face the reader, the cover faces us
+    else if (act === 'write') { g.position.set(0, 0.78 + 0.06 * on + hipY, 0.36); g.rotation.x = 1.15; }      // nearly flat, like on a clipboard
+    else if (act === 'carry') g.position.set(0, 0.8 + hipY, 0.34);
+    else if (act === 'dig') { g.quaternion.setFromUnitVectors(V(0, 1, 0), hands[0].clone().sub(hands[1]).normalize()); g.position.copy(hands[1]); } // the handle runs through both hands
+    else { g.position.copy(hands[arm]); g.position.y += HANGS.has(this.heldName) ? 0.02 - tall : 0.05; } // think: the other hand is at the chin; bags hang from their handle
+    const from = g.position.clone();
+    if (LOW.has(act)) g.position.y = Math.min(g.position.y, 1.06 + hipY - bx.max.y);                   // below the chin, so it never covers the mouth
+    g.position.add(this.clear());
+    const by = g.position.clone().sub(from);
+    if (act === 'dig') { hands.forEach((h) => h.add(by)); return; }
+    if (!this.both) { hands[arm].add(by); return; }
+    const side = Math.min(w + 0.02, 0.24), mid = V(0, tall * 0.42, 0).applyQuaternion(g.quaternion).add(g.position), to = [V(-side, mid.y, mid.z), V(side, mid.y, mid.z)];
+    if (act === 'write') to[1].add(hands[1].clone().sub(V(0.1, 0.9 + hipY, 0.34))).add(V(-side * 0.6, 0.05, 0.02));  // the pen hand moves over the page
+    if (act === 'carry') to.forEach((v) => { v.y = g.position.y + tall * 0.25; });
+    hands.forEach((h, i) => h.copy(to[i]));
   }
 
   /** Pose at time t. a: {action, mood, before, tc (cue time), talk (0-1), dist, seat} */
@@ -242,11 +296,11 @@ export class Person {
     for (const i of [0, 1]) {
       const s = i ? 1 : -1;
       if (act !== 'crouch' && act !== 'dig' && !a.seat) hands[i].y += hipY;
-      this.arms[i].solve(loc(V(s * 0.155, 0.44, 0.01)), hands[i], V(s * 0.8, -0.7, -0.35));
       this.legs[i].solve(V(s * 0.085, 0.52 + hipY, 0), feet[i], V(s * 0.15, 0.1, 1));
     }
-    const h = this.arms[grip]; this.grip.position.copy(h.tip); this.grip.position.y += 0.05;
-    if (act === 'read' || act === 'write' && grip === 0) { this.grip.position.set(0, 0.99 + hipY, 0.37); this.grip.rotation.set(-0.75, 0, 0); } else if (act === 'carry') { this.grip.position.set(0, 0.86 + hipY, 0.34); this.grip.rotation.set(0, 0, 0); } else if (act === 'dig') { this.grip.position.copy(this.arms[1].tip); this.grip.rotation.set(0.6, 0, 0.2); } else this.grip.rotation.set(0, 0, 0);
+    if (this.held) this.take(act, hands, grip, on, hipY);
+    for (const i of [0, 1]) { const s = i ? 1 : -1; this.arms[i].solve(loc(V(s * 0.155, 0.44, 0.01)), hands[i], V(s * 0.8, -0.7, -0.35)); }
+    this.reach = this.held && this.held.visible ? Math.max(...[0, 1].filter((i) => this.both || i === (act === 'think' ? 0 : grip)).map((i) => this.arms[i].tip.distanceTo(hands[i]))) : 0; // hand left behind by the object
     if (this.mic) { if (!this.mic.parent) root.add(this.mic); this.mic.position.copy(this.arms[1].tip); this.mic.position.y -= 0.02; this.mic.visible = !this.held; }
     // face
     const blink = ((t + ph * 1.7) % 3.4) < 0.12, tk = (a.talk || 0) * talk;

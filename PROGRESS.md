@@ -2,6 +2,8 @@
 
 Status 2026-12-22 ~20:20 UTC: **LIVE for every video** (`main`). Sample run 51144148394 passed (video 2 of 2; 12 min voice + 10-18 min animation each).
 
+Held objects (22 Dec, Max: "the book half squishes into the character"): `Person.take()`/`clear()` in `scene3d/web/people.js` push whatever is held clear of the body and head and bring the hands to it; `planner.HOLDABLE` = what may be held at all; `tests/test_held_objects.py` measures every object x action x body shape.
+
 ## Why
 Every post reused about six flat sets (blue pinboard room, teal office, lab, purple NEWS room), because `cartoon/planner.py`
 maps keywords to a handful of sets and remembers nothing between posts. Views flat at about 650-700.

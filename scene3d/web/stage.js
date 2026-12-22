@@ -249,7 +249,7 @@ export class Stage {
     for (const c of sh.cast) {
       c.q.root.visible = true; const make = CLUES[c.a.hold]; if (!make) continue;
       const o = make(rng(this.spec.seed + c.a.hold)), s = bounds(o).getSize(v3()), g = group(o);
-      g.scale.setScalar(c.a.hold === 'shovel' ? 1 : (HAND_SIZE[c.a.hold] || 0.3) / Math.max(s.x, s.y, 0.1)); c.q.hold(g);
+      g.scale.setScalar(c.a.hold === 'shovel' ? 1 : (HAND_SIZE[c.a.hold] || 0.3) / Math.max(s.x, s.y, s.z, 0.1)); c.q.hold(g, c.a.hold);
     }
   }
   draw(t) {
