@@ -61,8 +61,10 @@ def page(gpu=None):
             browser.close()
 
 
-def render(spec, out_path, fps=FPS, gpu=None, log=print):
-    """Render spec to a silent MP4. Returns face/tag boxes every 0.1 s: [(t, [[what, box]])]."""
+def render(spec, out_path, fps=FPS, gpu=None, log=print, held=None):
+    """Render spec to a silent MP4. Returns face/tag boxes every 0.1 s: [(t, [[what, box]])].
+
+    held: a list that gets every frame's held objects, (t, [[what, metres inside the body, metres from the hand]])."""
     n = int(round(spec["duration"] * fps))
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     t0, boxes, every = time.time(), [], max(1, round(fps / 10))
@@ -76,10 +78,14 @@ def render(spec, out_path, fps=FPS, gpu=None, log=print):
             for i in range(0, n, BATCH):
                 for f in pg.evaluate("([a, n, fps]) => S.frames(a, n, fps, .93)", [i, min(BATCH, n - i), fps]):
                     ff.stdin.write(base64.b64decode(f["jpg"]))
+                    if held is not None:
+                        held.append((round(f["t"], 3), f["held"]))
                     if f["i"] % every == 0:
                         boxes.append((round(f["t"], 3), f["boxes"]))
                 if i and i % 300 == 0:
                     log(f"[Scene3D] {i}/{n} frames, {time.time() - t0:.0f} s")
+            for what in pg.evaluate("S.putDown"):
+                log(f"[Scene3D] left out, it would not sit clear in the hand: {what}")
         ff.stdin.close()
         err = ff.stderr.read().decode("utf-8", "replace")
         if ff.wait() != 0:

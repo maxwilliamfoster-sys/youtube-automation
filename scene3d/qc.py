@@ -4,6 +4,7 @@
 2. every sentence's pictures are on screen while it is spoken (Whisper on the finished file)
 3. every clue and tag belongs to its sentence; nobody unconvicted is drawn as a villain
 4. no location was used in the last few posted videos
+5. nothing a character holds is inside them or away from their hand (measured on every frame)
 """
 from cartoon import qc as base
 from cartoon.layout import active, area, overlap
@@ -25,6 +26,24 @@ def check_layout(plan):
     failures = [f"the {by} covers {what} at {a:.1f}-{b:.1f} s" for (what, by), ts in clashes.items()
                 for a, b in base._runs(ts) if b - a >= base.MIN_CLASH_S]
     return failures, {"frames_checked": len(samples)}
+
+
+SINK_MAX, GAP_MAX = 0.01, 0.06     # metres (the hand is 0.055 across); same limits as web/stage.js
+
+
+def check_held(plan):
+    frames = plan.get("held") or []
+    if not frames:
+        return ["held objects were not measured, so one could be inside a character"], {"held_frames": 0}
+    bad = {}
+    for t, things in frames:
+        for what, sink, gap in things:
+            if not (isinstance(sink, (int, float)) and sink <= SINK_MAX):       # a missing number fails too
+                bad.setdefault((what, "is inside the character"), []).append(t)
+            elif not (isinstance(gap, (int, float)) and gap <= GAP_MAX):
+                bad.setdefault((what, "is away from the hand"), []).append(t)
+    return ([f"the {what} {how} at {ts[0]:.1f}-{ts[-1]:.1f} s" for (what, how), ts in bad.items()],
+            {"held_frames": sum(1 for _, things in frames if things)})
 
 
 def check_content(plan):
@@ -64,6 +83,7 @@ def check(plan, video_path=None, heard_words=None, log=print, posts=None):
     run("text-over-picture", lambda: check_layout(plan))
     # clue close-ups start on their word; cartoon.qc's cue rule reads the same fields
     run("picture-to-narration timing", lambda: base.check_sync(plan, heard_words if heard_words is not None else base.transcribe(video_path)))
+    run("held-object", lambda: check_held(plan))
     run("content", lambda: check_content(plan))
     run("no-repeat", lambda: check_places(plan, posts))
     ok = not failures

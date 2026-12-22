@@ -13,6 +13,7 @@ const pop = (x) => { x = clamp(x, 0.01, 1); return 1 + 2.2 * Math.pow(x - 1, 3) 
 const bounds = (o) => { o.updateMatrixWorld(true); const b = new T.Box3(), q = new T.Box3(); o.traverse((m) => { if (m.isMesh && !m.userData.outline && !(m.material.transparent && !m.material.color?.getHex)) { if (m.userData.pool) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); b.union(q.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld)); } }); return b; };
 const SIDEWAYS = { shoe: 1.2, boot: 1.0, torch: 1.25 };
 const MOVING = ['walk', 'run', 'sneak', 'carry'];
+const SINK_MAX = 0.01, GAP_MAX = 0.06; // metres; same limits as scene3d/qc.py
 
 export class Stage {
   static places = PLACES;
@@ -31,7 +32,7 @@ export class Stage {
     this.scene.add(this.hemi, this.sun, this.sun.target);
     this.pts = [0, 1, 2].map(() => { const l = new T.PointLight('#fff', 0, 6, 1.7); this.scene.add(l); return l; });
     this.world = new T.Group(); this.scene.add(this.world);
-    this.places = {}; this.cast = {};
+    this.places = {}; this.cast = {}; this.putDown = [];
     this.vignette(); this.weatherKit();
     this.shots = spec.shots.map((s, i) => ({ ...s, i }));
   }
@@ -250,6 +251,17 @@ export class Stage {
       c.q.root.visible = true; const make = CLUES[c.a.hold]; if (!make) continue;
       const o = make(rng(this.spec.seed + c.a.hold)), s = bounds(o).getSize(v3()), g = group(o);
       g.scale.setScalar(c.a.hold === 'shovel' ? 1 : (HAND_SIZE[c.a.hold] || 0.3) / Math.max(s.x, s.y, s.z, 0.1)); c.q.hold(g, c.a.hold);
+      this.fits(c, sh, L);
+    }
+  }
+  /** Act the whole shot out before filming it. Whatever would sink into its holder or leave the hand is left out of the shot. */
+  fits(c, sh, L) {
+    for (let t = sh.t0; t < sh.t1; t += 0.1) {
+      this.poseAll(sh, t, L); const [what, sink, gap] = c.q.grasp();
+      if (sink <= SINK_MAX && gap <= GAP_MAX) continue;
+      this.putDown.push(`${what} (${c.a.role}, ${c.a.action})`); c.q.hold(null); c.a.hold = null;
+      if (['read', 'write'].includes(c.a.action)) c.a.action = 'think'; else if (['phone', 'dig', 'carry', 'hold'].includes(c.a.action)) c.a.action = 'stand'; // no empty-handed miming
+      return;
     }
   }
   draw(t) {
@@ -279,6 +291,6 @@ export class Stage {
     for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
     return btoa(s);
   }
-  async frames(from, n, fps, q) { const out = []; for (let i = from; i < from + n; i++) { const t = i / fps, sh = this.draw(t); out.push({ i, t, jpg: await this.jpeg(q), boxes: this.boxes(sh) }); } return out; }
+  async frames(from, n, fps, q) { const out = []; for (let i = from; i < from + n; i++) { const t = i / fps, sh = this.draw(t); out.push({ i, t, jpg: await this.jpeg(q), boxes: this.boxes(sh), held: sh.cast.filter((c) => c.q.held && c.q.held.visible).map((c) => c.q.grasp()) }); } return out; }
   async still(t, q) { const sh = this.draw(t); return { jpg: await this.jpeg(q), boxes: this.boxes(sh), bad: sh.bad || 0 }; }
 }

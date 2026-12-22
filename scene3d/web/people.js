@@ -211,6 +211,8 @@ export class Person {
     }
     return deep;
   }
+  /** [what is held, how deep it is in the body, how far the hand is from it] in metres: the gate reads this on every frame. */
+  grasp() { return [this.heldName, this.sink(), this.reach || 0]; }
   /** The shortest move, away from the body, that gets the held object clear of it. */
   clear() {
     if (this.sink() <= 0) return V(0, 0, 0);
@@ -228,13 +230,13 @@ export class Person {
     const g = this.grip, bx = this.box, w = (bx.max.x - bx.min.x) / 2, tall = bx.max.y - bx.min.y;
     this.held.visible = act !== 'head_hands' && act !== 'arms_crossed';       // both hands are busy
     this.both = act === 'read' || act === 'write' || act === 'carry' || act === 'dig'; g.rotation.set(0, 0, 0);
-    if (act === 'read') { g.position.set(0, 0.7 + 0.1 * on + hipY, 0.33); g.rotation.x = 0.5; }              // top leans away: the pages face the reader, the cover faces us
+    if (act === 'read') { g.position.set(0, 0.62 + 0.08 * on + hipY, 0.33); g.rotation.x = 0.5; }              // top leans away: the pages face the reader, the cover faces us
     else if (act === 'write') { g.position.set(0, 0.78 + 0.06 * on + hipY, 0.36); g.rotation.x = 1.15; }      // nearly flat, like on a clipboard
     else if (act === 'carry') g.position.set(0, 0.8 + hipY, 0.34);
     else if (act === 'dig') { g.quaternion.setFromUnitVectors(V(0, 1, 0), hands[0].clone().sub(hands[1]).normalize()); g.position.copy(hands[1]); } // the handle runs through both hands
     else { g.position.copy(hands[arm]); g.position.y += HANGS.has(this.heldName) ? 0.02 - tall : 0.05; } // think: the other hand is at the chin; bags hang from their handle
     const from = g.position.clone();
-    if (LOW.has(act)) g.position.y = Math.min(g.position.y, 1.06 + hipY - bx.max.y);                   // below the chin, so it never covers the mouth
+    if (LOW.has(act)) g.position.y = Math.min(g.position.y, 0.99 + hipY - bx.max.y);                   // below the chin, so it never covers the mouth
     g.position.add(this.clear());
     const by = g.position.clone().sub(from);
     if (act === 'dig') { hands.forEach((h) => h.add(by)); return; }

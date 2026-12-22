@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - "**.py"
+      - "**.js"                   # the 3D scenes are drawn in JavaScript (scene3d/web)
       - "vendored.lock"
       - ".github/workflows/tests.yml"
   schedule:

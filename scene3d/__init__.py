@@ -44,5 +44,6 @@ def make_background(script, word_timings, duration, out_path, title="", use_llm=
     pl = planner.plan(script, word_timings, duration, title=title, use_llm=use_llm, log=log, posts=posts, storyboard=storyboard)
     pl["zones"] = text_zones(duration, hook_text, cta_text, case_tag)
     fps = int(os.environ.get("SCENE3D_FPS", render.FPS))
-    pl["boxes"] = render.render(spec(pl, pl["zones"]), out_path, fps=fps, log=log)
+    pl["held"] = []
+    pl["boxes"] = render.render(spec(pl, pl["zones"]), out_path, fps=fps, log=log, held=pl["held"])
     return out_path, pl
