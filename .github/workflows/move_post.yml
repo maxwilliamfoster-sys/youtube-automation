@@ -1,0 +1,35 @@
+# By hand only: list the waiting TikTok posts, or move one to a later time (move_post.py).
+# Never deletes or publishes anything.
+name: Move a waiting post
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: 'z:... id to move; empty = only list the waiting posts'
+        default: ''
+        required: false
+      when_uk:
+        description: 'New UK time, e.g. 2026-12-30 12:30'
+        default: ''
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: List or move
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          POST_ID: ${{ inputs.post_id }}
+          WHEN_UK: ${{ inputs.when_uk }}
+        run: if [ -z "$POST_ID" ]; then python move_post.py list; else python move_post.py "$POST_ID" "$WHEN_UK"; fi
