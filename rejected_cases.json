@@ -1,118 +1,4 @@
 {
- "Best Bakery case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Disappearance of Charlene Downes": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Rachael Anderson": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Brianna Ghey": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Karyn Hearn Slover": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murders of Katherine and Sheila Lyon": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Anna McGurk": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Disappearance of Amanda Campbell": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Hae Min Lee": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Gordon Sanderson": {
-  "stage": "prescreen",
-  "code": "gore",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Bowraville murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Melbourne gangland killings": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Lindsay Buziak": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Jermaine Goupall": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Bus 300 affair": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Amber Hagerman": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Killing of Hailey Dunn": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Danielle Jones": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Dini Haryati": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-11",
-  "strikes": 1
- },
  "Disappearance of Krystal Fraser": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -3809,12 +3695,6 @@
   "date": "2026-12-20",
   "strikes": 1
  },
- "Murder of Anthony Walker": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-12-20",
-  "strikes": 1
- },
  "Murder of Elizabeth Parravicini": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4797,6 +4677,126 @@
   "stage": "prescreen",
   "code": "minor_victim",
   "date": "2026-12-21",
+  "strikes": 1
+ },
+ "Murder of Ava White": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Hunt family murders": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Murder of Lesley Molseed": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Murder of Karen Buckley": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Disappearance of Charlene Downes": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Shinjuku–Kabukicho Love Hotel murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Murder of Ann Heron": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Killing of Chris Kaba": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Murder of Sara Sharif": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Murder of Florence Little": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Murder of Olive Balchin": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Murder of Lindsay Rimer": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Killing of Melanie Carpenter": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Murders of Channon Christian and Christopher Newsom": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Murder of Charles Bennett": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Killing of Suzanne Jovin": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Murder of Lynda Farrow": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Murder of Anthony Walker": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-12-22",
+  "strikes": 2
+ },
+ "Murder of Jermaine Goupall": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-22",
+  "strikes": 1
+ },
+ "Hawker Hunter Tower Bridge incident": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-22",
   "strikes": 1
  }
 }
