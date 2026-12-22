@@ -1,46 +1,4 @@
 {
- "Murder of Mollie Tibbetts": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Turpin case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Shakira Spencer": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Disappearance of Hannah Kobayashi": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Killing of Kirsty Bentley": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Murder of Suzanne Capper": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-11",
-  "strikes": 1
- },
- "Disappearance of Etan Patz": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-11",
-  "strikes": 1
- },
  "Best Bakery case": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4796,6 +4754,48 @@
  "Murders of Helen and Margaret Lynch": {
   "stage": "prefilter",
   "code": "sexual_violence",
+  "date": "2026-12-21",
+  "strikes": 1
+ },
+ "Murder of Jill Ann Weatherwax": {
+  "stage": "quality",
+  "code": "low_accuracy",
+  "date": "2026-12-21",
+  "strikes": 1
+ },
+ "Marković affair": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-21",
+  "strikes": 1
+ },
+ "Disappearance of Crystal Rogers": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-21",
+  "strikes": 1
+ },
+ "Disappearance of Arianna Fitts": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-21",
+  "strikes": 1
+ },
+ "Murder of Ashlynne Mike": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-21",
+  "strikes": 1
+ },
+ "Death of Kuang Zhijun": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-21",
+  "strikes": 1
+ },
+ "Murder of Terry Bowers Jr.": {
+  "stage": "prescreen",
+  "code": "minor_victim",
   "date": "2026-12-21",
   "strikes": 1
  }
