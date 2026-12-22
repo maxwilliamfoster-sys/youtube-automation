@@ -36,8 +36,9 @@ def plan(seed):
         return planner.plan(SCRIPT, words, t, title=f"shots {seed}", use_llm=True, log=lambda *_: None, posts=[])
 
 
-# films every shot without saving pictures; `spoil` breaks the staging after the inspection, as a bug would
-FILM = """([s, spoil]) => { if (window.S) { S.r.dispose(); S.r.forceContextLoss(); } window.S = new Stage(s); const w = [], fps = 30;
+# films every shot without saving pictures. The canvas is small because GitHub draws without a graphics card; everything is
+# still measured on the full 1080x1920 layout. `spoil` breaks the staging after the inspection, as a bug would
+FILM = """([s, spoil]) => { if (window.S) { S.r.dispose(); S.r.forceContextLoss(); } window.S = new Stage(s); S.r.setSize(270, 480, false); const w = [], fps = 30;
   for (const sh of S.shots) { let first = true;
     for (let f = Math.ceil(sh.t0 * fps - 1e-6); f / fps < sh.t1; f++) { const t = f / fps; if (t < sh.t0) continue;
       if (first || f % 15 === 0) S.draw(t);
