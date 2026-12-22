@@ -231,10 +231,10 @@ class Wiring(unittest.TestCase):
         self.assertEqual(src.count("_remember_places(story)"), 1)
         self.assertLess(src.index("if ok:\n        print(f\"[TikTok] Posted"), src.index("        _remember_places(story)\n"))
 
-    def test_live_default_is_still_the_flat_cartoon(self):
+    def test_every_video_is_3d_by_default(self):
         import config
         if not os.getenv("SCENE_STYLE"):
-            self.assertEqual(config.SCENE_STYLE, "cartoon")
+            self.assertEqual(config.SCENE_STYLE, "scene3d")
 
     def test_plan_is_json(self):
         json.dumps(make(SCRIPTS[0]))

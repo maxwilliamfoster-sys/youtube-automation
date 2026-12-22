@@ -19,12 +19,14 @@
   {
    "lever": "style",
    "kind": "visual style",
-   "control": "cartoon",
-   "variants": [
+   "control": "scene3d",
+   "planned": true,
+   "planned_variants": [
     "doodle"
    ],
+   "variants": [],
    "primary": "views72",
-   "hypothesis": "Max's pick (2026-12-10), queued after length 'long': the same story drawn as wobbly pencil stick figures on paper at 8 drawings a second (line boil) instead of the v6 flat cartoon gets more views at 72h. Views have sat at ~650-700 for 8+ weeks whatever the hook or length; a look nobody else in UK true crime uses is a new reason to stop scrolling (report 'Animation styles for true crime shorts', 2026-12-10). Judged on views@72h like length."
+   "hypothesis": "ON HOLD since 2026-12-22: Max put the 3D look on every video, so doodle must not take half of them; to run it, move it back to variants. Max's pick (2026-12-10), queued after length 'long': the same story drawn as wobbly pencil stick figures on paper at 8 drawings a second (line boil) instead of the v6 flat cartoon gets more views at 72h. Views have sat at ~650-700 for 8+ weeks whatever the hook or length; a look nobody else in UK true crime uses is a new reason to stop scrolling (report 'Animation styles for true crime shorts', 2026-12-10). Judged on views@72h like length."
   },
   {
    "lever": "length",

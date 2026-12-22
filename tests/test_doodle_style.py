@@ -115,24 +115,27 @@ class Lever(unittest.TestCase):
 
     def test_style_is_judged_on_views(self):
         style = next(x for x in self.levers["levers"] if x["lever"] == "style")
-        self.assertEqual((style["control"], style["variants"], style.get("primary")),
-                         ("cartoon", ["doodle"], "views72"))
-        for v in [style["control"]] + style["variants"]:
+        # on hold since 2026-12-22: every video is the 3D style (Max)
+        self.assertEqual((style["control"], style["variants"], style["planned_variants"], style.get("primary")),
+                         ("scene3d", [], ["doodle"], "views72"))
+        for v in style["planned_variants"]:
             self.assertIn(v, engine.STYLES)
 
-    def test_runs_straight_after_length_long(self):
+    def test_on_hold_it_never_starts_but_can_be_queued_again(self):
         ledger = {"experiments": [
             {"id": "hook_card-1", "lever": "hook_card", "variant": False, "status": "reverted"},
             {"id": "length-1", "lever": "length", "variant": "long", "status": "reverted"}]}
+        self.assertNotEqual(el.next_candidate(ledger, self.levers, {"values": {"hook_card": True}})[0]["lever"], "style")
+        next(x for x in self.levers["levers"] if x["lever"] == "style")["variants"] = ["doodle"]
         lever, control, variant = el.next_candidate(ledger, self.levers, {"values": {"hook_card": True}})
-        self.assertEqual((lever["lever"], control, variant), ("style", "cartoon", "doodle"))
+        self.assertEqual((lever["lever"], control, variant), ("style", "scene3d", "doodle"))
         ledger["experiments"].append({"id": "style-1", "lever": "style", "variant": "doodle", "status": "reverted"})
         lever, _, variant = el.next_candidate(ledger, self.levers, {"values": {"hook_card": True}})
         self.assertEqual((lever["lever"], variant), ("length", "short"))
 
     def test_pipeline_passes_the_style_and_series_sit_out(self):
         src = open(os.path.join(ROOT, "main_documentary.py"), encoding="utf-8").read()
-        self.assertIn('story["style"] = loop_vals.get("style") or _C.SCENE_STYLE', src)   # default "cartoon"
+        self.assertIn('story["style"] = loop_vals.get("style") or _C.SCENE_STYLE', src)   # default "scene3d"
         self.assertIn('style=story["style"]', src)
         self.assertIn('loop_vals.pop("style")', src)
 
