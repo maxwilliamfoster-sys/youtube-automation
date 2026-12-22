@@ -750,8 +750,9 @@ MANDATORY STRUCTURE (in this exact order):
    slot. A quiet true script beats a thrilling false one; inventing here fails fact-check and the
    whole script is discarded.
 4. THE ENDING — last 1-2 sentences land on the haunting, still-UNRESOLVED question, then a short
-   open question plus an invitation to comment. e.g. "The case has never been solved. What do you think happened? Comment below."
-   Ask what the viewer THINKS about the unanswered question and invite a comment. Do NOT ask them to name, guess or accuse a suspect, and do not frame the death itself as a quiz — a moderator reads that as sensationalising a real tragedy. This closing line is the ONLY meta line allowed.
+   open question. e.g. "The case has never been solved. What do you think happened?"
+   Ask what the viewer THINKS about the unanswered question. Never ask for comments, likes or follows: TikTok and the
+   upload gate treat that as engagement bait and the video is blocked. Do NOT ask them to name, guess or accuse a suspect, and do not frame the death itself as a quiz — a moderator reads that as sensationalising a real tragedy. This closing line is the ONLY meta line allowed.
 
 CONTENT SAFETY (TikTok - breaking this gets the video blocked before it is ever posted):
 - The shock comes from MYSTERY (what was never found, never explained, never solved), NEVER
@@ -774,7 +775,7 @@ Style rules:
   rate drives reach: our videos under 45 seconds are watched 33%, longer ones 22%,
   and viewers on average leave at about 11 seconds. Cut every sentence that is not the hook,
   a hard fact, the turn, or the closing question.
-- NO "In this video", NO "In this short", NO channel name, NO "subscribe". The only meta line allowed is the final comment-bait CTA.
+- NO "In this video", NO "In this short", NO channel name, NO "subscribe". The only meta line allowed is the final open question.
 - Output ONLY the spoken script text. No headings, no labels, no stage directions."""
 
 
@@ -1232,9 +1233,9 @@ def _part_instruction(part: dict) -> str:
                   f"exact line 'Part {words[k + 1]} next.' No comment request, and never "
                   f"ask viewers to follow.")
     else:
-        ending = ("End on the case's still-unresolved question, then a short invitation "
-                  "to comment on what viewers think happened (never ask them to accuse a "
-                  "named person).")
+        ending = ("End on the case's still-unresolved question about what happened. "
+                  "Never ask for comments, likes or follows, and never ask viewers to accuse "
+                  "a named person.")
     return (
         f"This case is told in {n} parts. Series plan:\n{plan}\n\n"
         f"Write PART {k} of {n} ONLY - cover only: {part['beat']}. 85-100 words (never "
@@ -1296,7 +1297,7 @@ def _write_script(client: Groq, case: dict, part: dict = None) -> str:
                        "Write the 85-100 word documentary script now (never fewer than 80). Open with the cold open "
                        "(one complete sentence of 10 words or fewer on the single most shocking verifiable detail), "
                        "keep an open loop running throughout, add a retention-spike "
-                       "twist near the two-thirds mark, and end on the unresolved question with a comment-bait CTA."))
+                       "twist near the two-thirds mark, and end on the unresolved question. Never ask for comments, likes or follows."))
                 ),
             },
     ]
@@ -1819,6 +1820,9 @@ def merge_hashtags(*groups: str, limit: int = 5) -> str:
     return " ".join(out)
 
 
+ENGAGEMENT_BAIT = re.compile(r"\b(comments?|like|follow|share|tag|subscribe)\b", re.I)
+
+
 def _write_engagement_cta(client: Groq, case: dict, script: str) -> str:
     """
     The final on-screen card: what is still unresolved about the case.
@@ -1836,37 +1840,36 @@ def _write_engagement_cta(client: Groq, case: dict, script: str) -> str:
             messages=[{
                 "role": "user",
                 "content": (
-                    "Write ONE short closing line for a true crime video that asks the "
-                    "viewer to comment.\n\n"
+                    "Write ONE short closing question for a true crime video.\n\n"
                     f"Case: {case.get('case_name','')}\n"
                     f"Unresolved: {case.get('unresolved','')}\n"
                     f"Script: {script[:400]}\n\n"
                     "Rules:\n"
-                    "- Maximum 7 words. Must include the word 'comment'.\n"
+                    "- Maximum 7 words, ending in a question mark.\n"
+                    "- Never ask for comments, likes, follows or shares: that is "
+                    "engagement bait and the video gets blocked.\n"
                     "- Ask what the viewer THINKS about the unanswered question, or "
                     "whether they remember or know the case.\n"
                     "- Do NOT ask them to name, guess or accuse a suspect, and do NOT "
                     "frame it as a two-option quiz about how a real person died — a "
                     "moderator reads that as sensationalising a real death.\n"
-                    "- Examples: 'What do you think? Comment below.' "
-                    "'Comment if you remember this case.' "
-                    "'Should this case be reopened? Comment.'\n"
+                    "- Examples: 'Do you remember this case?' "
+                    "'Should this case be reopened?' "
+                    "'Why was the car never found?'\n"
                     "- No hashtags, no quotes, no emojis.\n"
                     "Output ONLY the line."
                 ),
             }],
         )
         text = _sanitize_llm_text(resp.choices[0].message.content).strip().strip('"')
-        # Must fit the card and actually ask for a comment. This check used to require
-        # the line to END in "?", which silently rejected every valid output once the
-        # prompt changed to "...? Comment below." — so every video fell back to the
-        # generic default and the case-specific card never shipped.
+        # Must fit the card and be a question. It used to have to say "comment", until the upload gate blocked
+        # "What do you think? Comment below" as engagement bait (21 Dec 2026).
         words = len(text.split())
-        if text and "comment" in text.lower() and words <= 8 and len(text) <= 42:
+        if text.endswith("?") and not ENGAGEMENT_BAIT.search(text) and words <= 8 and len(text) <= 42:
             return text
     except Exception as e:
         print(f"[TrueCrime] CTA generation failed ({e}) — using default.")
-    return "What do you think? Comment below."
+    return "Do you remember this case?"
 
 
 def _write_caption(client: Groq, case: dict, script: str) -> str:
@@ -2052,7 +2055,7 @@ def _soften_for_guidelines(client: Groq, script: str, description: str, cta: str
                 "striking, blood, the state of a body, how a death physically happened. "
                 "'Was killed' / 'was found dead' is the most detail allowed. Keep the "
                 "mystery, the open questions and the structure (hook first, unresolved "
-                "question + invitation to comment last). Do NOT add any fact, name, date or "
+                "question last, never asking for comments). Do NOT add any fact, name, date or "
                 "detail that is not already in the text. NEVER remove a court outcome "
                 "(acquitted, conviction quashed, never charged) - that context is what "
                 "keeps the video from being defamatory. Keep the script 95-120 words.\n"
