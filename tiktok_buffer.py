@@ -11,7 +11,9 @@ since 2026-09-29 with 99% For You traffic.
    serves at https://<owner>.github.io/<repo>/v/<file>.mp4. Only the last KEEP
    videos are kept, so the branch never grows.
 2. post_video(): Buffer GraphQL createPost (shareNow), then waits for TikTok to
-   accept it.
+   accept it. With ZERNIO_API_KEY set and the account connected there, the video goes
+   out through Zernio with a fitting TikTok sound instead (post_with_sound, Dec 2026);
+   any problem before that post exists and it takes this Buffer route with its own music.
 
 The Buffer account holds more than one TikTok channel (Escape Cup is there too),
 so the channel is picked by handle and NEVER by "first TikTok channel": posting a
@@ -293,10 +295,17 @@ def busy_times(chan):
                   edges { node { id dueAt } } } }""",
                         {"o": chan["org"], "c": [chan["id"]], "s": statuses})
             times += [e["node"].get("dueAt") for e in data["posts"]["edges"]]
-        return [datetime.fromisoformat(t.replace("Z", "+00:00")) for t in times if t]
+        times = [datetime.fromisoformat(t.replace("Z", "+00:00")) for t in times if t]
     except Exception as e:
         print(f"[buffer] could not read the other posts' times ({str(e)[:120]}) - spacing not checked")
-        return []
+        times = []
+    import zernio
+    if zernio.on():
+        try:
+            times += [p["at"] for p in zernio.our_posts()]
+        except Exception as e:
+            print(f"[zernio] could not read the sound posts' times ({str(e)[:120]})")
+    return times
 
 
 def post_time(now=None, busy=()):
@@ -335,12 +344,102 @@ def _create_post(query, variables):
         time.sleep(CREATE_RETRY_WAITS[attempt])
 
 
+last_sound = ""          # the TikTok sound of the last post_video() call, for the post log
+SOUND_LEAD = timedelta(minutes=3)       # a "now" post still needs a time on Zernio
+
+
+def _settle_sounds(st):
+    """How the earlier sound posts ended, so a refused sound is not used again and repeated failures switch sounds off."""
+    import tiktok_sounds
+    import zernio
+    for pid in [k for k, p in st["posts"].items() if not p.get("result")]:
+        post = zernio.get_post(pid)
+        if post:
+            tiktok_sounds.note_result(pid, post["status"], post["error"]["message"])
+    return tiktok_sounds.load_state()
+
+
+def post_with_sound(video_path, caption, due, ai_label, timeout=900):
+    """Post a gate-approved video with a fitting TikTok sound, through Zernio. Returns post_video's (ok, detail), or None
+    when the video should go through Buffer with its own music: nothing exists on Zernio then, or TikTok refused it."""
+    global last_sound
+    import tiktok_sounds
+    import upload_gate
+    import zernio
+    if not zernio.on():
+        return None
+    st = tiktok_sounds.load_state()
+    work = tempfile.mkdtemp(prefix="sound_")
+    try:
+        from video_composer import FFMPEG
+        upload_gate.require(video_path, "tiktok")       # the copy has the same pictures and narration, minus the music
+        account = zernio.target_account()
+        if not account:
+            print("[sound] this TikTok account is not connected on Zernio")
+            return None
+        st = _settle_sounds(st)
+        why = tiktok_sounds.switched_off(st)
+        if why:
+            print(f"[sound] off: {why}")
+            return None
+        copy, sound_settings, sound = tiktok_sounds.prepare(video_path, os.path.basename(video_path), work, FFMPEG, st)
+        url = zernio.upload(copy)
+    except Exception as e:                              # nothing was created yet, so Buffer can take it
+        print(f"[sound] keeping its own music ({type(e).__name__}: {str(e)[:200]})")
+        tiktok_sounds.save_state(st)                    # sounds with singing in them stay out
+        return None
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    try:
+        pid = zernio.schedule(account, url, caption, due or datetime.now(timezone.utc) + SOUND_LEAD, sound_settings, ai_label)
+    except zernio.Unsure as e:
+        try:                                            # it may exist: look before this video is posted anywhere else
+            pid = next((p["id"] for p in zernio.our_posts() if p["text"].strip() == caption.strip()), None)
+        except zernio.ZernioError:
+            return False, f"Zernio post timed out ({str(e)[:120]}) - it may still publish"
+        if not pid:
+            print(f"[sound] Zernio did not take it ({str(e)[:160]}): keeping its own music")
+            return None
+    except zernio.ZernioError as e:
+        print(f"[sound] Zernio refused it ({str(e)[:200]}): keeping its own music")
+        return None
+    st["posts"][pid] = {"sound": sound["id"], "name": sound["name"]}
+    tiktok_sounds.save_state(st)
+    last_sound = sound["name"]
+    print(f"[sound] scheduled on Zernio {pid}: {sound['name']} at {sound_settings['musicSoundInfo']['musicSoundVolume']}%")
+    if due:
+        return True, f"Scheduled for {due.astimezone(UK).strftime('%a %d %b %H:%M')} UK (the next free slot)"
+
+    deadline, step, post = time.time() + SOUND_LEAD.total_seconds() + timeout, 0, None
+    while time.time() < deadline:
+        time.sleep(POLL_SCHEDULE[min(step, len(POLL_SCHEDULE) - 1)])
+        step += 1
+        try:
+            post = zernio.get_post(pid)
+        except zernio.ZernioError as e:
+            print(f"[sound] could not check {pid}: {str(e)[:120]}")
+            continue
+        if post and post["status"] in ("sent", "error"):
+            break
+    if post and post["status"] == "sent":
+        tiktok_sounds.note_result(pid, "sent")
+        return True, post.get("externalLink") or f"Zernio post {pid}"
+    if post and post["status"] == "error":
+        tiktok_sounds.note_result(pid, "error", post["error"]["message"])
+        print(f"[sound] TikTok refused it ({post['error']['message'][:160]}): keeping its own music")
+        last_sound = ""
+        return None
+    return False, f"Zernio post {pid} timed out - it may still publish"
+
+
 def post_video(video_path, caption, timeout=900, ai_label=True):
     """
     Host the MP4 and share it to TikTok: now if it's a sensible UK hour (then wait for
     TikTok to take it), otherwise scheduled in Buffer for the next morning.
     Returns (ok, detail). Never raises.
     """
+    global last_sound
+    last_sound = ""
     try:
         import upload_gate
         try:
@@ -351,6 +450,9 @@ def post_video(video_path, caption, timeout=900, ai_label=True):
         if os.path.getsize(video_path) / 1048576 > MAX_HOST_MB:
             raise PublishError(f"video is over {MAX_HOST_MB} MB - too big to host on Pages")
         due = post_time(busy=busy_times(chan))
+        with_sound = post_with_sound(video_path, caption, due, ai_label, timeout)
+        if with_sound is not None:
+            return with_sound
         filename = os.path.basename(video_path)
         url = host_video(video_path, filename)
         inp = {

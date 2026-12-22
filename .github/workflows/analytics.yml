@@ -33,6 +33,7 @@ jobs:
         env:
           BUFFER_API_KEY:    ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
+          ZERNIO_API_KEY:    ${{ secrets.ZERNIO_API_KEY }}   # numbers of the posts with a TikTok sound
           # Bot HQ gets a warning when a Buffer quota window drops below 15% (buffer_client).
           APP_URL:           https://bot-hq.maxwilliamfoster.workers.dev
           APP_EVENTS_TOKEN:  ${{ secrets.APP_EVENTS_TOKEN }}

@@ -64,6 +64,20 @@ def buffer_posts():
         _buffer_quota_report(tb.client())
 
 
+def zernio_posts():
+    """The posts that went out through Zernio with a TikTok sound, in the same shape. [] when there are none to see."""
+    sys.path.insert(0, os.path.dirname(HERE))
+    import zernio
+    if not zernio.on():
+        return []
+    try:
+        account = zernio.target_account()
+        return zernio.sent_posts(account) if account else []
+    except zernio.ZernioError as e:
+        print(f"[analytics] Zernio lookup skipped ({str(e)[:160]})")
+        return []
+
+
 def _buffer_quota_report(c):
     left = c.remaining()
     if not c.calls:
@@ -207,7 +221,7 @@ def account_stats(session):
 
 
 def collect():
-    posts = buffer_posts()                 # one Buffer query feeds both
+    posts = (buffer_posts() or []) + zernio_posts()        # one query each feeds both
     buffer_metrics(posts)
     ids = load_ids(posts)
     now = datetime.now(timezone.utc)

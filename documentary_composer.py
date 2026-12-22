@@ -562,6 +562,28 @@ def _master_narration_only(narration_path: str, duration: float, work_dir: str) 
     return out
 
 
+def keep_voice(narration_path: str, duration: float, video_path: str) -> str:
+    """For a post with a TikTok sound: the finished narration without the music bed, beside the video and exactly as long
+    (tiktok_sounds.prepare). Only made when such a post is possible; "" on any problem, and the video keeps its own music."""
+    if not os.environ.get("ZERNIO_API_KEY"):
+        return ""
+    out, total = video_path + ".voice.m4a", duration + 0.5
+    fade = f",afade=t=out:st={total - 0.3:.3f}:d=0.3" if LOOP_END else ""       # as add_loop_end does to the mix
+    cmd = [FFMPEG, "-y", "-i", os.path.abspath(narration_path).replace("\\", "/"),
+           "-af", ("highpass=f=85,acompressor=threshold=-18dB:ratio=3:attack=5:release=120,"
+                   f"loudnorm=I={AUDIO_LUFS_TARGET}:TP=-1.5:LRA=11,apad{fade}"),
+           "-t", f"{total:.3f}", "-c:a", "aac", "-ar", str(AUDIO_SAMPLE_RATE), "-b:a", "192k", out]
+    try:
+        if subprocess.run(cmd, capture_output=True, text=True, timeout=180).returncode == 0:
+            return out
+    except (OSError, subprocess.SubprocessError):
+        pass
+    print("[DocCompose] Could not keep the narration on its own: this video keeps its own music.")
+    if os.path.exists(out):
+        os.remove(out)
+    return ""
+
+
 # ─── Audio + caption overlay ──────────────────────────────────────────────────
 
 def add_audio_and_captions(
@@ -724,6 +746,7 @@ def compose_cartoon(
                            hook_text=hook_text, cta_text=cta_text, grade_name="none")
     if LOOP_END:
         add_loop_end(output_path)
+    keep_voice(audio_path, audio_duration, output_path)
     shutil.rmtree(work_dir, ignore_errors=True)
     print(f"\n[DocCompose] Cartoon complete: {output_path} "
           f"({os.path.getsize(output_path) / (1024 * 1024):.1f} MB)")
@@ -850,6 +873,7 @@ def compose_documentary(
     )
     if LOOP_END:
         add_loop_end(output_path)
+    keep_voice(audio_path, audio_duration, output_path)
 
     # ── Cleanup ────────────────────────────────────────────────────────────────
     try:

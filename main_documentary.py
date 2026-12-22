@@ -488,6 +488,8 @@ def _log_post(detail: str, story: dict, video_path: str) -> None:
         "loop":         json.dumps(story.get("loop_arms") or {}),
         # the engine that ACTUALLY spoke (narrator_ref etc. are only Chatterbox settings)
         "voice":        story.get("voice_engine", ""),
+        # the TikTok sound under it; empty = its own calm music
+        "sound":        story.get("tiktok_sound", ""),
     }
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "analytics", "posts_log.csv")
     try:
@@ -563,6 +565,7 @@ def _autopost_tiktok(video_path: str, caption: str, story: dict, send_alert, esc
     ok, detail = tp.post_video(video_path, caption, ai_label=ai_label)
     if ok:
         print(f"[TikTok] Posted: {detail}")
+        story["tiktok_sound"] = getattr(tp, "last_sound", "")
         _log_post(detail, story, video_path)
         _app("posted", "info", f"BuriedCasefiles posted: {story.get('title', '?')}", str(detail),
              buffer_id=str(detail))
