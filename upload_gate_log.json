@@ -1,114 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-22T14:33:24+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "6695d0125395aad145bfff0896144faf65d44aa176988e18db5db8851f686373",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 50.8,
-    "lufs": -14.9,
-    "speech_match": 0.88,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
-   "checked_at": "2026-10-22T14:38:41+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "6695d0125395aad145bfff0896144faf65d44aa176988e18db5db8851f686373",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 50.8,
-    "lufs": -14.9,
-    "speech_match": 0.88,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
-   "checked_at": "2026-10-22T14:43:57+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "6695d0125395aad145bfff0896144faf65d44aa176988e18db5db8851f686373",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 50.8,
-    "lufs": -14.9,
-    "speech_match": 0.88,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-22T14:49:14+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12154,6 +12046,138 @@
      "limit": 7000,
      "requested": 7227,
      "predicted_tokens": 5151,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-22T17:26:01+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "a72358cefe13562bd6ffb92fd2aeedb58f6d953028af01899a82eff1eca7efaf",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.75,
+   "report": {
+    "seconds": 76.27,
+    "lufs": -15.1,
+    "speech_match": 0.95,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 2,
+    "quality": 3,
+    "tokens": 3953,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7328,
+     "predicted_tokens": 5190,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-22T17:49:28+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "a9802c6fe03a167188f2acff170557c49424668181cfee796174753a08fcb017",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.656,
+   "report": {
+    "seconds": 72.63,
+    "lufs": -15.0,
+    "speech_match": 0.92,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 5,
+    "tokens": 3868,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7344,
+     "predicted_tokens": 5203,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-22T18:10:05+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "6c214f83959589f457f116aa657f493ea88615568fc141177d14c92ff7ca2d61",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.702,
+   "report": {
+    "seconds": 68.33,
+    "lufs": -15.0,
+    "speech_match": 0.98,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 5,
+    "tokens": 3897,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7313,
+     "predicted_tokens": 5177,
      "stage": "fewer frames"
     }
    }
