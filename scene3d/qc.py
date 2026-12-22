@@ -5,6 +5,9 @@
 3. every clue and tag belongs to its sentence; nobody unconvicted is drawn as a villain
 4. no location was used in the last few posted videos
 5. nothing a character holds is inside them or away from their hand (measured on every frame)
+6. the small details: no face or object cut off, hidden, covered or too dark, nobody inside furniture or each other,
+   floating or jerking (web/inspect.js re-stages such shots; this blocks whatever is left)
+7. the pictures suit the words: no smile on a grim line, nobody faceless at court, no digging indoors, no empty-handed reading
 """
 from cartoon import qc as base
 from cartoon.layout import active, area, overlap
@@ -46,6 +49,43 @@ def check_held(plan):
             {"held_frames": sum(1 for _, things in frames if things)})
 
 
+def check_details(plan):
+    """What web/inspect.js measured on the filmed frames. A one-sample graze is not visible; a jerk or a dark picture counts at once."""
+    frames, fps = plan.get("wrong") or [], plan.get("fps") or 30
+    want = int(plan.get("duration", 0) * fps)
+    if not frames or len(frames) < want:
+        return [f"the small details were measured on {len(frames)} of {want} frames"], {"detail_frames": len(frames)}
+    seen = {}
+    for t, things in frames:
+        for what, much in things:
+            seen.setdefault(what, []).append((t, much))
+    failures = []
+    for what, hits in seen.items():
+        at_once = " jerks " in what or "too dark" in what or "blank" in what
+        ts = [t for t, _ in hits]
+        if at_once or any(b - a <= 0.15 for a, b in zip(ts, ts[1:])):
+            failures.append(f"{what} at {ts[0]:.1f}-{ts[-1]:.1f} s ({hits[0][1]})")
+    return failures, {"detail_frames": len(frames)}
+
+
+def check_story(plan):
+    """The planner already follows these rules; this makes sure no video slips past them."""
+    failures = []
+    for k, sc in enumerate(plan["scenes"]):
+        for bt in sc.get("beats") or []:
+            for a in bt["actors"]:
+                who = f"scene {k + 1}: the {a['role']}"
+                if a["mood"] == "happy" and planner.GRIM_RE.search(sc["text"]):
+                    failures.append(f"{who} smiles on '{sc['text'][:60]}'")
+                if bt["place"] in planner.COURT and (a["role"] == "shadow" or a["action"] == "phone"):
+                    failures.append(f"{who} ({a['action']}) does not belong at court")
+                if a["action"] == "dig" and bt["place"] in catalogue.INDOOR:
+                    failures.append(f"{who} digs indoors")
+                if a["action"] in ("read", "write", "phone") and not a.get("hold"):
+                    failures.append(f"{who} has nothing in hand to {a['action']}")
+    return failures
+
+
 def check_content(plan):
     script, failures = " ".join(plan["tokens"]), []
     for k, sc in enumerate(plan["scenes"]):
@@ -84,6 +124,8 @@ def check(plan, video_path=None, heard_words=None, log=print, posts=None):
     # clue close-ups start on their word; cartoon.qc's cue rule reads the same fields
     run("picture-to-narration timing", lambda: base.check_sync(plan, heard_words if heard_words is not None else base.transcribe(video_path)))
     run("held-object", lambda: check_held(plan))
+    run("small-detail", lambda: check_details(plan))
+    run("story", lambda: check_story(plan))
     run("content", lambda: check_content(plan))
     run("no-repeat", lambda: check_places(plan, posts))
     ok = not failures

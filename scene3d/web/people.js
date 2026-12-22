@@ -271,8 +271,9 @@ export class Person {
     const walking = (sp = 1) => { const w = t * 8.2 * sp; hipY = Math.abs(Math.cos(w)) * 0.035; for (const i of [0, 1]) { const s = Math.sin(w + i * Math.PI); feet[i].z = s * 0.24 * sp; feet[i].y = 0.03 + Math.max(0, Math.cos(w + i * Math.PI)) * 0.1; hands[i].set((i ? 1 : -1) * 0.25, 0.66 + Math.abs(s) * 0.05, -s * 0.22 * sp); } tilt = 0.09 * sp; headY = 0; lean = Math.sin(w) * 0.035; };
     let grip = 1; // which hand carries the prop
     switch (act) {
-      case 'walk': case 'walk_in': case 'walk_away': walking(1); break;
-      case 'run': walking(1.45); tilt = 0.24; break;
+      case 'walk': case 'walk_away': walking(1); break;
+      case 'walk_in': { const s = a.still || 0, y = headY, l = lean; walking(1); hands.forEach((h, i) => h.lerp(rest(i ? 1 : -1), s)); feet.forEach((f, i) => f.lerp(V(i ? 0.1 : -0.1, 0.03, 0), s)); hipY *= 1 - s; tilt *= 1 - s; lean = lerp(lean, l, s); headY = y * s; break; }
+      case 'run': walking(1.45); hipY -= 0.07; tilt = 0.24; break;
       case 'sneak': walking(0.55); hipY -= 0.12; tilt = 0.32; hands[0].set(-0.2, 0.86, 0.3); hands[1].set(0.2, 0.9, 0.34); headX = -0.2; headY = Math.sin(t * 2.4) * 0.5; break;
       case 'point': goal(1, V(0.34, 1.04 + W * 0.004, 0.5)); headY = -0.1; talk = 0.5; break;
       case 'shrug': goal(0, V(-0.42, 0.98, 0.18)); goal(1, V(0.42, 0.98, 0.18)); headZ = on * 0.16; hipY = -0.01 * on; break;
@@ -290,7 +291,7 @@ export class Person {
       case 'knock': goal(1, V(0.16, 1.22, 0.42 + Math.max(0, Math.sin(t * 16)) * 0.08)); break;
       case 'wave': goal(1, V(0.36 + Math.sin(t * 10) * 0.09, 1.5, 0.12)); if (mood === 'neutral') mood = 'happy'; break;
       case 'cheer': { const j = Math.abs(Math.sin(t * 6)); hipY = j * 0.12 * on; feet[0].y = feet[1].y = 0.03 + j * 0.1 * on; goal(0, V(-0.32, 1.55, 0.1)); goal(1, V(0.32, 1.55, 0.1)); break; }
-      case 'slam': { const k = since < 0 ? 0 : smooth(since / 0.12) * (1 - smooth((since - 0.5) / 0.5)); hands[1].set(0.24, 1.35 - 0.55 * k, 0.4); tilt = 0.12 * k; break; }
+      case 'slam': { const k = since < 0 ? 0 : smooth(since / 0.24) * (1 - smooth((since - 0.6) / 0.5)); hands[1].set(0.24, 1.35 - 0.55 * k, 0.4); tilt = 0.12 * k; break; }
       case 'hands_up': goal(0, V(-0.33, 1.42, 0.14)); goal(1, V(0.33, 1.42, 0.14)); break;
       case 'arms_crossed': goal(0, V(0.1, 0.9, 0.25)); goal(1, V(-0.1, 0.94, 0.27)); break;
       case 'head_hands': goal(0, V(-0.2, 1.33, 0.25)); goal(1, V(0.2, 1.33, 0.25)); headX = 0.32 * on; break;

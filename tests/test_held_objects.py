@@ -56,7 +56,7 @@ class EveryVideoIsChecked(unittest.TestCase):
             self.assertTrue(qc.check_held(plan)[0], plan)
         with mock.patch.object(qc, "check_layout", return_value=([], {})), mock.patch.object(qc.base, "check_sync", return_value=([], {})), \
                 mock.patch.object(qc, "check_content", return_value=[]), mock.patch.object(qc, "check_places", return_value=[]):
-            plan = {"places": {}, "shots": []}
+            plan = {"places": {}, "shots": [], "scenes": [], "duration": 1, "fps": 30, "wrong": [(i / 30, []) for i in range(30)]}
             self.assertFalse(qc.check(plan, heard_words=[], log=lambda *_: None)["ok"])
             self.assertTrue(qc.check({**plan, "held": self.good["held"]}, heard_words=[], log=lambda *_: None)["ok"])
 

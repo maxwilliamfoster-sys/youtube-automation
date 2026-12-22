@@ -61,10 +61,11 @@ def page(gpu=None):
             browser.close()
 
 
-def render(spec, out_path, fps=FPS, gpu=None, log=print, held=None):
+def render(spec, out_path, fps=FPS, gpu=None, log=print, held=None, wrong=None):
     """Render spec to a silent MP4. Returns face/tag boxes every 0.1 s: [(t, [[what, box]])].
 
-    held: a list that gets every frame's held objects, (t, [[what, metres inside the body, metres from the hand]])."""
+    held: a list that gets every frame's held objects, (t, [[what, metres inside the body, metres from the hand]]).
+    wrong: a list that gets what web/inspect.js found wrong with every frame, (t, [[what, how much]])."""
     n = int(round(spec["duration"] * fps))
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     t0, boxes, every = time.time(), [], max(1, round(fps / 10))
@@ -80,10 +81,16 @@ def render(spec, out_path, fps=FPS, gpu=None, log=print, held=None):
                     ff.stdin.write(base64.b64decode(f["jpg"]))
                     if held is not None:
                         held.append((round(f["t"], 3), f["held"]))
+                    if wrong is not None:
+                        wrong.append((round(f["t"], 3), f["wrong"]))
                     if f["i"] % every == 0:
                         boxes.append((round(f["t"], 3), f["boxes"]))
                 if i and i % 300 == 0:
                     log(f"[Scene3D] {i}/{n} frames, {time.time() - t0:.0f} s")
+            for what in pg.evaluate("S.restaged"):
+                log(f"[Scene3D] staged again: {what}")
+            for what in pg.evaluate("S.left"):
+                log(f"[Scene3D] still wrong after every try: {what}")
             for what in pg.evaluate("S.putDown"):
                 log(f"[Scene3D] left out, it would not sit clear in the hand: {what}")
         ff.stdin.close()

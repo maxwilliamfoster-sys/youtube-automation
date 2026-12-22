@@ -5,6 +5,7 @@ import { T, INK, TIMES, rng, clamp, smooth, lerp, mesh, box, group, sheet, label
 import { Person } from './people.js';
 import { P, CLUES, HAND_SIZE } from './props.js';
 import { buildPlace, PLACES } from './places.js';
+import { inspect, measure, picture, tips, jumps } from './inspect.js';
 
 const HEAD_R = 0.33, RAD = Math.PI / 180;
 const v3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
@@ -25,6 +26,7 @@ const SIDEWAYS = { shoe: 1.2, boot: 1.0, torch: 1.25 };
 const MOVING = ['walk', 'run', 'sneak', 'carry'];
 const SINK_MAX = 0.01, GAP_MAX = 0.06; // metres; same limits as scene3d/qc.py
 
+export { inspect, measure, picture };
 export class Stage {
   static places = PLACES;
   static clues = Object.keys(CLUES);
@@ -42,7 +44,7 @@ export class Stage {
     this.scene.add(this.hemi, this.sun, this.sun.target);
     this.pts = [0, 1, 2].map(() => { const l = new T.PointLight('#fff', 0, 6, 1.7); this.scene.add(l); return l; });
     this.world = new T.Group(); this.scene.add(this.world);
-    this.places = {}; this.cast = {}; this.putDown = [];
+    this.places = {}; this.cast = {}; this.putDown = []; this.restaged = []; this.left = [];
     this.vignette(); this.weatherKit();
     this.shots = spec.shots.map((s, i) => ({ ...s, i }));
   }
@@ -99,6 +101,7 @@ export class Stage {
     const P0 = TIMES[L.time], inn = L.inside, d = P0.sun[2], wet = L.weather === 'rain', foggy = L.weather === 'fog';
     this.hemi.color.set(P0.amb[0]); this.hemi.groundColor.set(P0.amb[1]); this.hemi.intensity = P0.amb[2] * (inn ? 1.12 : L.dark ? 1.3 : 1.05);
     if (inn && L.dark) { this.hemi.color.set(mix(P0.amb[0], '#ffd9a8', 0.55)); this.hemi.groundColor.set(mix(P0.amb[1], '#8a5a4a', 0.5)); this.hemi.intensity = 1.75; }
+    this.hemi.intensity *= (this.cur && this.cur.fill) || 1;
     this.sun.color.set(inn && !L.dark ? mix(P0.sun[0], '#ffe0b0', 0.4) : P0.sun[0]);
     this.sun.intensity = P0.sun[1] * (inn ? 0.72 : wet ? 0.6 : 1);
     this.sun.position.set(d[0] * 1.6, d[1] * 1.6 + (inn ? 3 : 0), d[2] * 1.6 + 2); this.sun.target.position.set(0, 0.6, -1); this.sun.target.updateMatrixWorld();
@@ -111,10 +114,19 @@ export class Stage {
   // ---- setting up a shot ----
   prepare(sh) {
     if (sh.ready) return; sh.ready = true;
-    const L = this.place(sh.place), R = rng(this.spec.seed + 'shot' + sh.i), order = ['a', 'b', 'c', 'd', 'e'], used = new Set();
-    sh.dur = Math.max(0.3, sh.t1 - sh.t0);
-    if (sh.clue) this.clueSet(sh, L, R);
-    sh.cast = (sh.actors || []).map((a) => {
+    sh.plan = { kind: sh.kind, actors: sh.actors || [], focus: sh.focus || 0 }; this.setup(sh);
+  }
+  /** opt: kind (another angle), salt (another roll of the dice), solo (only the one who matters), calm (nobody walks) */
+  setup(sh, opt = {}) {
+    const L = this.place(sh.place), R = rng(this.spec.seed + 'shot' + sh.i + (opt.salt || '')), order = ['a', 'b', 'c', 'd', 'e'], used = new Set();
+    sh.dur = Math.max(0.3, sh.t1 - sh.t0); sh.kind = opt.kind || sh.plan.kind; sh.mate = null; sh.wide = opt.wide || 1;
+    let who = sh.plan.actors.map((a) => ({ ...a })); sh.focus = sh.plan.focus;
+    if (opt.two && who.length > 2) { const f = who[Math.min(sh.focus, who.length - 1)]; who = [f, who.find((a) => a !== f)]; sh.focus = 0; }
+    if (opt.solo && who.length > 1) { who = [who[Math.min(sh.focus, who.length - 1)]]; sh.focus = 0; }
+    if (opt.calm) for (const a of who) if (MOVING.includes(a.action) || a.action.startsWith('walk')) a.action = 'look_around';
+    if (opt.still) for (const a of who) a.action = 'talk';
+    if (sh.clue) { if (sh.set) sh.set.removeFromParent(); this.clueSet(sh, L, R); }
+    sh.cast = who.map((a) => {
       let key = a.spot && L.spots[a.spot] && !used.has(a.spot) ? a.spot : order.find((x) => !used.has(x)); used.add(key);
       return { a, q: this.person(a.id), key, s: L.spots[key], up: key === 'bench' ? L.benchY || 0.7 : 0 };
     });
@@ -123,10 +135,24 @@ export class Stage {
     if (sh.cast.length > 1 && ['close', 'medium', 'ots'].includes(sh.kind)) {   // a single: the others are just out of frame
       const f = sh.cast[Math.min(sh.focus || 0, sh.cast.length - 1)]; sh.mate = sh.cast.find((c) => c !== f); sh.cast = [f];
     }
+    for (const c of sh.cast) if (c.a.action === 'walk_away') { c.far = this.reach(c, L); if (c.far > -0.3) c.a.action = 'look_around'; }
     sh.fov = { close: 36, insert: 34, wide: 44, low: 48, high: 42, top: 44 }[sh.kind] || 40;
     this.solve(sh, L, R);
   }
 
+  /** How far back someone can walk before they meet furniture, a step or an edge. */
+  reach(c, L) {
+    const ray = new T.Raycaster(), solid = (o) => !o.userData.outline && !o.userData.pool && !o.material.transparent && o.material.side !== T.BackSide, was = L.root.visible; let far = 0.6;
+    L.root.visible = true; L.root.updateMatrixWorld(true);
+    const first = (from, d, len) => { ray.set(from, d); ray.near = 0; ray.far = len; return ray.intersectObject(L.root, true).find((h) => solid(h.object)); };
+    for (let z = 0.6; z >= -1.7; z -= 0.1) {
+      const x = c.s[0] * 0.4, y = L.floorY;
+      const ok = [[0, 0], [0.18, 0], [-0.18, 0], [0, -0.22]].every(([dx, dz]) => { const g = first(v3(x + dx, y + 1.5, z + dz), v3(0, -1, 0), 3); return g && Math.abs(g.point.y - y) < 0.05; })
+        && [0.3, 0.8, 1.4].every((h) => !first(v3(x, y + h, z), v3(0, 0, -1), 0.4));
+      if (!ok) break; far = z;
+    }
+    L.root.visible = was; return far;
+  }
   clueSet(sh, L, R) {
     const g = sh.set = new T.Group(), c = sh.clue; g.visible = false; this.scene.add(g);
     const o = (CLUES[c.name] || CLUES.question)(rng(this.spec.seed + c.name)); let flat = false;
@@ -144,7 +170,7 @@ export class Stage {
     if (c.num) {
       const m = group(mesh(new T.CylinderGeometry(0.004, 0.105, 0.19, 4), '#ffcf2e', { y: 0.095, ry: Math.PI / 4 }),
         sheet(0.1, 0.1, (q, W, H) => label(q, String(c.num), W / 2, H / 2 + 10, H * 0.95, INK), { y: 0.066, z: 0.052, rx: -0.36, transparent: 1, px: 128 }));
-      m.position.set(Math.min(dx - half - 0.095, -0.17), 0, 0.09); m.rotation.y = 0.25; g.add(m); sh.markSpan = edges(m);
+      m.position.set(Math.min(dx - half - 0.095, -0.17), 0, 0.09); m.rotation.y = 0.25; g.add(m); sh.mark = m; sh.markSpan = edges(m);
     }
     if (c.tag) {
       const w = clamp(0.1 + c.tag.length * 0.028, 0.24, 0.5);
@@ -166,9 +192,9 @@ export class Stage {
       if (other) { const d = Math.sign(other.s[0] - x) || dir; x -= d * Math.min(len, 1.1) * (1 - k); ry = d * 1.05; } else { x = dir * lerp(-len / 2, len / 2, k); ry = dir * 1.05; }
       z = Math.max(z, 0.35);
     } else if (a.action === 'walk_in') {
-      const p = smooth((t - sh.t0) / Math.max(0.5, Math.min(1.1, sh.dur * 0.55))), from = Math.sign(x || dir) * 1.5;
-      x = lerp(x + from, x, p); if (p < 0.97) ry = -Math.sign(from) * 1.1 * (1 - p * p); else pose.action = 'stand';
-    } else if (a.action === 'walk_away') { z = lerp(0.6, -1.7, k); x *= 0.4; ry = Math.PI - 0.25 * dir; }
+      const T0 = Math.max(0.5, Math.min(1.1, sh.dur * 0.55)), p = smooth((t - sh.t0) / T0), from = Math.sign(x || dir) * Math.min(1.5, T0 * 1.4, L.inside ? Math.max(0.3, L.w / 2 - 0.5 - Math.abs(x)) : 9), still = smooth((p - 0.6) / 0.4);   // never through a wall
+      x = lerp(x + from, x, p); ry = lerp(-Math.sign(from) * 1.1, ry, still); pose.still = still;
+    } else if (a.action === 'walk_away') { z = lerp(0.6, c.far ?? -1.7, k); x *= 0.4; ry = Math.PI - 0.25 * dir; }
     if (L.sway) x += Math.sin(t * 1.3) * 0.012 * L.sway;
     if (a.face === 'away') ry = Math.PI - 0.5 * dir;
     return { x, y: L.floorY + c.up, z, ry, pose };
@@ -193,9 +219,10 @@ export class Stage {
     this.poseAll(sh, sh.t0 + sh.dur * 0.5, L);
     if (kind === 'insert') {
       const flat = sh.objH < 0.1, y0 = sh.set.position.y - L.floorY;
-      sh.o = { side, yaw: R.f(-0.22, 0.22), dist: flat ? 1.5 : 1.9, y: y0 + (flat ? 1.25 : R.f(0.5, 0.8)), at: v3(0, y0 + 0.12, 1.7), tilt: 0, roll: R.f(-0.03, 0.03) };
+      sh.o = { side, yaw: R.f(-0.22, 0.22), dist: (flat ? 1.5 : 1.9) * sh.wide, y: y0 + (flat ? 1.25 : R.f(0.5, 0.8)), at: v3(0, y0 + 0.12, 1.7), tilt: 0, roll: R.f(-0.03, 0.03) };
       const h = sh.tag ? sh.tag.position.y : 0.2;
-      this.tilt(sh, L, () => [[v3(0, sh.set.position.y + h, 1.6), sh.tag ? 0.07 : 0.02]], sh.tag ? 0.25 : 0.42); return;
+      const mid = sh.set.position.y + sh.objH / 2, r = Math.max(0.1, sh.objH / 2) + 0.03;   // the label and the whole object stay clear of the captions
+      this.tilt(sh, L, () => [...(sh.tag ? [[v3(0, sh.set.position.y + h, 1.6), 0.07]] : []), [v3(0, mid, 1.75), r]], sh.tag ? 0.36 : 0.44); return;
     }
     const foc = C[Math.min(sh.focus || 0, Math.max(0, C.length - 1))], walking = C.length && MOVING.includes(C[0].a.action);
     const sel = !C.length ? [] : ['close', 'medium', 'ots'].includes(kind) ? [foc] : C;
@@ -205,11 +232,12 @@ export class Stage {
     const D = { close: 2.45, medium: 3.2, wide: 5.6, low: 3.3, high: 5.2, top: 1.4, ots: 2.6 }[kind] || 4;
     const y = { close: R.f(1.3, 1.55), medium: R.f(1.2, 1.7), wide: R.f(1.5, 2.3), low: R.f(0.28, 0.45), high: R.f(3.4, 4.2), top: 5.6, ots: 1.7 }[kind] || 1.6;
     const base = { side, y, at: v3(cx, kind === 'top' ? 0.6 : 1.2, kind === 'top' ? z - 0.4 : z), track: walking && C.length === 1 ? 0.72 : 0, roll: kind === 'low' ? R.f(-0.05, 0.05) : R.f(-0.012, 0.012) };
+    const round = sel.length === 1 && foc.s[2] ? clamp(foc.s[2], -1.6, 1.6) * 0.55 : 0;   // someone sitting side-on: come round to their face
     const heads = () => C.filter((c) => !c.away).map((c) => [c.q.headWorld(), HEAD_R]);
     const yaws = { close: [0.3, -0.3, 0.1], wide: [0.24, -0.24, 0.08], low: [0.3, -0.3, 0.05], high: [0.32, -0.32, 0], ots: [0.5, -0.5, 0.3], medium: [0.4, -0.4, 0.15], top: [0.02, 0.2, -0.2] }[kind] || [0.25, -0.25, 0];
     const narrow = L.inside && L.w < 4.2, want = kind === 'close' ? 0.44 : kind === 'wide' || kind === 'high' ? 0.46 : 0.42; let best = null;
     search: for (const yw of yaws) for (const m of [1, 1.18, 1.4]) {
-      sh.o = { ...base, yaw: yw * side * (narrow ? 0.35 : 1) + R.f(-0.04, 0.04), dist: Math.max(D, kind === 'top' ? 0 : need) * m };
+      sh.o = { ...base, yaw: yw * side * (narrow ? 0.35 : 1) + R.f(-0.04, 0.04) + round, dist: Math.max(D, kind === 'top' ? 0 : need) * m };
       const bad = this.tilt(sh, L, heads, want) + this.blocked(sh, L, C) * 3;
       if (!best || bad < best.bad) best = { bad, o: sh.o };
       if (bad <= 0) break search;
@@ -259,7 +287,38 @@ export class Stage {
   cut(sh, L) {
     const old = this.cur; if (old) { if (old.set) old.set.visible = false; this.place(old.place).root.visible = false; }
     Object.values(this.cast).forEach((q) => { q.root.visible = false; q.hold(null); });
-    this.cur = sh; L.root.visible = true; if (sh.set) sh.set.visible = true; this.light(L);
+    this.cur = sh; L.root.visible = true; this.light(L);
+    if (sh.checked) this.dress(sh, L); else { sh.checked = true; this.restage(sh, L); }
+  }
+  /** Every shot is acted out and inspected before it is filmed. A shot with anything wrong is staged another way: first another
+   *  angle, then fewer people, then less walking. The first clean version is filmed. */
+  restage(sh, L) {
+    const k0 = sh.plan.kind, other = ['medium', 'wide', 'close', 'high'].filter((k) => k !== k0), n = sh.plan.actors.length;
+    const tries = sh.clue ? [{}, { salt: 1 }, { salt: 2, wide: 1.15 }, { salt: 3, wide: 1.15 }, { salt: 4, wide: 1.3 }, { salt: 5, wide: 1.3 }, { salt: 6, wide: 1.5 }]
+      : [{}, { salt: 1 }, { salt: 2 }, ...other.slice(0, 3).map((kind) => ({ kind })), ...(n > 2 ? [{ two: 1 }, ...other.map((kind) => ({ two: 1, kind }))] : []), ...(n > 1 ? [{ solo: 1 }, { solo: 1, kind: 'medium', salt: 3 }] : []),
+        { calm: 1 }, { calm: 1, kind: 'medium' }, { calm: 1, solo: 1 }, { calm: 1, solo: 1, kind: 'medium', salt: 4 }, { still: 1, solo: 1, kind: 'medium', salt: 5 }, { still: 1, solo: 1, kind: 'wide', salt: 6 }, { still: 1, solo: 1, kind: 'close', salt: 7 }];
+    let best = null;
+    for (const opt of tries) {
+      if (opt !== tries[0]) this.setup(sh, opt);
+      this.dress(sh, L); const found = this.inspect(sh, L), bad = Object.keys(found).length;
+      if (!best || bad < best.bad) best = { bad, opt, found };
+      if (opt === tries[0] && bad) sh.first = found;
+      if (!bad) break;
+    }
+    if (best.opt !== tries[0]) this.restaged.push(`shot ${sh.i}: ${Object.keys(sh.first).join(', ')} -> ${JSON.stringify(best.opt)}`);
+    if (best.bad) { this.setup(sh, best.opt); this.dress(sh, L); this.left.push(`shot ${sh.i}: ${Object.keys(best.found).join(', ')}`); }
+  }
+  inspect(sh, L) {
+    const found = inspect(this, sh, L); if (Object.keys(found).length) return found;
+    for (sh.fill = 1; ; sh.fill += 0.25) {   // one real frame: bright enough, with a little to spare? if not, more light
+      const t = sh.t0 + sh.dur * 0.6; this.light(L); this.poseAll(sh, t, L); this.aim(sh, t, L, sh.o); this.showObj(sh, t); this.r.render(this.scene, this.cam);
+      const dark = picture(this, sh, 10).out; if (!dark.length || sh.fill >= 2) return Object.fromEntries(dark);
+    }
+  }
+  /** Show the cast and give them what they hold. */
+  dress(sh, L) {
+    Object.values(this.cast).forEach((q) => { q.root.visible = false; q.hold(null); });
+    if (sh.set) sh.set.visible = true;
     for (const c of sh.cast) {
       c.q.root.visible = true; const make = CLUES[c.a.hold]; if (!make) continue;
       const o = make(rng(this.spec.seed + c.a.hold)), s = bounds(o).getSize(v3()), g = group(o);
@@ -285,13 +344,16 @@ export class Stage {
     L.flames.forEach((f) => f.scale.set(1 + Math.sin(t * 13) * 0.08, 1 + Math.sin(t * 17 + 1) * 0.16, 1));
     L.sirens.forEach((s) => { s.visible = Math.floor(t * 4) % 2 === 0; });
     this.weather(L.weather, t, L); this.poseAll(sh, t, L); this.aim(sh, t, L, sh.o);
-    if (sh.obj) {
-      const u = t - sh.t0; sh.obj.scale.setScalar(pop(u / 0.3 + 0.55)); sh.obj.position.y = Math.max(0, 1 - u / 0.22) * 0.12;
-      if (sh.spin) sh.spin.rotation.y = t * 1.6;
-      if (sh.tag) { sh.tag.scale.setScalar(clamp(u / 0.2, 0.01, 1)); sh.tag.quaternion.copy(this.cam.quaternion); }
-    }
+    this.showObj(sh, t);
     this.r.render(this.scene, this.cam);
     return sh;
+  }
+  /** A close-up's object drops into place and its label pops up. */
+  showObj(sh, t) {
+    if (!sh.obj) return;
+    const u = t - sh.t0; sh.obj.scale.setScalar(pop(u / 0.3 + 0.55)); sh.obj.position.y = Math.max(0, 1 - u / 0.22) * 0.05;
+    if (sh.spin) sh.spin.rotation.y = t * 1.6;
+    if (sh.tag) { sh.tag.scale.setScalar(clamp(u / 0.2, 0.01, 1)); sh.tag.quaternion.copy(this.cam.quaternion); }
   }
   boxes(sh) {
     const out = [];
@@ -304,6 +366,13 @@ export class Stage {
     for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
     return btoa(s);
   }
-  async frames(from, n, fps, q) { const out = []; for (let i = from; i < from + n; i++) { const t = i / fps, sh = this.draw(t); out.push({ i, t, jpg: await this.jpeg(q), boxes: this.boxes(sh), held: sh.cast.filter((c) => c.q.held && c.q.held.visible).map((c) => c.q.grasp()) }); } return out; }
+  /** What is wrong with the frame just drawn: the gate reads this. Framing every 0.1 s, brightness every 0.5 s, jerks on every frame. */
+  wrong(sh, t, i, fps) {
+    const now = tips(sh), out = this.was && this.was.sh === sh ? jumps(sh, this.was.now, now, 1 / fps) : []; this.was = { sh, now };
+    if (i % Math.max(1, Math.round(fps / 10)) === 0) out.push(...measure(this, sh, this.place(sh.place), t));
+    if (i % Math.max(1, Math.round(fps / 2)) === 0) out.push(...picture(this, sh).out);
+    return out;
+  }
+  async frames(from, n, fps, q) { const out = []; for (let i = from; i < from + n; i++) { const t = i / fps, sh = this.draw(t); out.push({ i, t, jpg: await this.jpeg(q), wrong: this.wrong(sh, t, i, fps), boxes: this.boxes(sh), held: sh.cast.filter((c) => c.q.held && c.q.held.visible).map((c) => c.q.grasp()) }); } return out; }
   async still(t, q) { const sh = this.draw(t); return { jpg: await this.jpeg(q), boxes: this.boxes(sh), bad: sh.bad || 0 }; }
 }
