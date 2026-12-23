@@ -24,8 +24,8 @@ from cartoon.planner import (CLEARED_RE, CONVICTED_RE, ICON_EXTRA, ICON_RULES, L
 from . import catalogue
 
 ROLES = ("man", "woman", "elder_man", "elder_woman", "police", "policewoman", "detective", "judge", "lawyer", "scientist",
-         "reporter", "shopkeeper", "worker", "farmer", "nurse", "soldier", "sailor", "clerk", "shadow", "convict")
-CIVILIANS = {"man", "woman", "elder_man", "elder_woman", "shopkeeper", "worker", "farmer", "nurse", "soldier", "sailor", "clerk"}
+         "reporter", "shopkeeper", "worker", "farmer", "nurse", "soldier", "sailor", "clerk", "priest", "shadow", "convict")
+CIVILIANS = {"man", "woman", "elder_man", "elder_woman", "shopkeeper", "worker", "farmer", "nurse", "soldier", "sailor", "clerk", "priest"}
 ACTIONS = ("stand", "walk", "walk_in", "walk_away", "run", "sneak", "point", "shrug", "talk", "phone", "read", "hold", "carry",
            "write", "think", "look_around", "look_up", "crouch", "dig", "knock", "wave", "cheer", "slam", "hands_up",
            "arms_crossed", "head_hands", "nod")
@@ -62,7 +62,7 @@ CLUES = {
     "pills": r"pills?|drugs?|tablets?|medic\w*|poison\w*|overdose|prescri\w*|dose", "cup": r"cups?|tea|coffee|mug|breakfast|drink", "cigarette": r"cigarettes?|smok\w*|cigar",
     "food": r"food|meals?|dinner|lunch|supper|ate|eating|restaurant|breakfast|kitchen", "parcel": r"parcels?|packages?|box(?:es)?|delivered|delivery|sent", "crate": r"crates?|box(?:es)?|cargo|storage|stored",
     "ticket": r"tickets?|train|bus|flight|travell\w*|journey|trip", "passport": r"passports?|abroad|fled|country|identity|citizen|border", "wallet": r"wallet|purse|cards?|bank|cash|identity|id",
-    "stamp": r"stamp\w*|approved|official|post office", "car": r"cars?|drove|driv\w*|vehicle|parked|taxi", "police_car": r"police|patrol|officers?|squad", "van": r"vans?|lorry|truck|delivery",
+    "stamp": r"stamp\w*|approved|official|post office", "car": r"cars?|drove|driv\w*|vehicle|parked|taxi", "police_car": r"police|patrol|officers?|squad", "van": r"vans?|lorry|truck|delivery", "bus": r"bus(?:es)?|minibus",
     "bike": r"bikes?|bicycle|cycl\w*", "boat": r"boats?|ship|sail\w*|yacht|ferry|fish\w*", "plane": r"planes?|flight|flew|aircraft|airport|pilot|jet", "train": r"trains?|railway|station|carriage",
     "house": r"homes?|houses?|flat|lived|neighbou?r\w*", "tent": r"tents?|camp\w*", "tree": r"trees?|woods?|forest|woodland", "fire": r"fires?|burn\w*|blaze|smoke|flames|arson",
     "flowers": r"flowers?|tribute\w*|funeral|grave|memory|mourn\w*|remember\w*|garden", "candle": r"candles?|vigil|memory|remember\w*|pray\w*|died|mourn\w*",
@@ -79,7 +79,7 @@ ACTION_RULES = [(r"called|calls?|rang|phoned?", "phone"), (r"wrote|writ\w*|signe
                 (r"dug|digging|buried", "dig"), (r"knock\w*|door", "knock"), (r"search\w*|looked", "look_around"), (r"found|discover\w*", "crouch"),
                 (r"read|letters?|reports?|files?", "read"), (r"why|how|mystery|unknown|theor\w*", "think"), (r"point\w*|suspect\w*|identif\w*", "point"),
                 (r"said|told|claimed|insisted|explained|asked|announced|appeal\w*", "talk"), (r"nobody|no one|never|nothing", "shrug")]
-WHO_RULES = [(r"judge|sentenced|ruled", "judge"), (r"lawyers?|barrister|prosecut\w*|defen[cs]e|jury|trial|court", "lawyer"), (r"scientists?|forensic\w*|dna|lab\w*|autopsy", "scientist"),
+WHO_RULES = [(r"judge|sentenced|ruled", "judge"), (r"priest|vicar|reverend|clergyman", "priest"), (r"lawyers?|barrister|prosecut\w*|defen[cs]e|jury|trial|court", "lawyer"), (r"scientists?|forensic\w*|dna|lab\w*|autopsy", "scientist"),
              (r"reporters?|journalists?|news\w*|headlines?|media|press", "reporter"), (r"detectives?|investigat\w*|inspector|case", "detective"), (r"police|officers?|arrest\w*|sergeant|constable|patrol", "police"),
              (r"farmer", "farmer"), (r"doctors?|nurse\w*|hospital", "nurse"), (r"soldiers?|army|military|troops", "soldier"), (r"sailors?|captain|fisherm[ae]n|crew", "sailor"),
              (r"shopkeeper|landlord|owner|cashier", "shopkeeper"), (r"postmaster|clerk|teller|receptionist", "clerk"), (r"builders?|workm[ae]n|workers?|driver|mechanic", "worker"),
@@ -88,6 +88,7 @@ WHO_RULES = [(r"judge|sentenced|ruled", "judge"), (r"lawyers?|barrister|prosecut
 COMPANY_RE = re.compile(r"\b(met|with|told|asked|friends?|troop|group|family|colleagues?|neighbou?rs?|witness\w*|couple|together|they)\b", re.I)
 WEAK_CLUES = {"house", "bone_box", "map", "calendar", "report", "question", "clock", "coat", "hat", "watch", "torch"}
 ARMY_RE = re.compile(r"\b(soldiers?|army|military|troops|regiment|barracks|war|marines?|navy|veteran|airm[ae]n|air force|raf|squadron|bomber|pilots?)\b", re.I)
+PRIEST_RE = re.compile(r"\b(?:[Pp]riest|[Vv]icar|[Rr]everend|[Cc]lergym[ae]n|Father (?!Christmas)[A-Z][a-z]+)\b")   # "Father Francis", not "her father"
 SHADOW_RE = re.compile(r"\b(killer|murderer|attacker|thief|thieves|robbers?|burglar|kidnapper|stranger|intruder|someone|culprit|whoever)\b", re.I)
 
 
@@ -185,6 +186,8 @@ def clean_actor(ad, sentence, script, convicted):
         role, mood, action = "man", "neutral", "stand"
     if role == "soldier" and not ARMY_RE.search(script):      # an "acting sergeant" is a police officer
         role = "police" if re.search(r"\b(police|officers?|sergeant|constable|pc)\b", script, re.I) else "man"
+    if role == "priest" and not PRIEST_RE.search(script):
+        role = "man"
     if role == "shadow" and not convicted and not SHADOW_RE.search(script):
         # no culprit in this story (an accident, a disappearance): a lurking figure would invent one
         role, n, mood, action = "detective", "", "thinking", "think"
@@ -450,6 +453,7 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
         s["t1"] = nxt["t0"]
     scenes[-1]["t1"] = duration + 0.6
 
+    _dress_priest(scenes)
     _split_villains(scenes)
     places = _looks(state["places"], sentences, scenes, posts, seed, rnd)
     shots, cast = _shots(scenes, times, rnd)
@@ -457,6 +461,16 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
         f"{len(places)} places: {', '.join(places)}; {len(catalogue.locked(posts))} locked by the no-repeat rule")
     return {"scenes": scenes, "shots": shots, "places": places, "cast": cast, "duration": duration, "convicted": convicted,
             "tokens": toks, "seed": seed}
+
+
+def _dress_priest(scenes):
+    """The man in a sentence about a priest is that priest, in his collar, all the way through: the
+    first live 3D video showed Father Francis in a striped jumper (2026-12-23)."""
+    if any(x["role"] == "priest" for sc in scenes for bt in sc["beats"] for x in bt["actors"]):
+        return
+    who = next((x["id"] for sc in scenes if PRIEST_RE.search(sc["text"]) for bt in sc["beats"] for x in bt["actors"] if x["role"] in ("man", "elder_man")), None)
+    for x in (x for sc in scenes for bt in sc["beats"] for x in bt["actors"] if who and x["id"] == who):
+        x.update(id="priest", role="priest")
 
 
 def _split_villains(scenes):
