@@ -126,7 +126,7 @@ mood: %(moods)s
 clue (a close-up of one object; ONLY one of these words, never other text): %(clues)s
 
 Rules:
-- Use 5 to 7 different places over the whole video. Stay 1-3 sentences in a place, then move. Choose the place where that part really happened; when it is not in the list, choose the closest one that is. Start somewhere striking.
+- Use 5 to 7 different places over the whole video. Stay 1-3 sentences in a place, then move. Choose the place where that part really happened; when it is not in the list, choose the closest one that is. Never use a building site, farm, harbour, warehouse or other particular place the narration never mentions: stay where you are instead. Start somewhere striking.
 - 1 or 2 actors per beat (3 at most). They DO something: walk, knock, dig, phone, read, point, look_around. Avoid "stand". Keep the same role for the same person all the way through, and never give two people the same role: a husband and a kidnapper are man and man2. Give people their real job: a sergeant or constable is police, not soldier.
 - At least every second sentence has one clue beat, for an object the sentence talks about. tag = 1-3 words copied EXACTLY from the sentence (a date, name, number or place).
 - "word" is copied from that sentence. Beats are in spoken order.
@@ -529,9 +529,11 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
         room = lambda p: p in free and (p in state["places"] or len(state["places"]) < limit(p))
         lead = next((x["role"] for bt in beats for x in bt["actors"][:1] if x["role"] in CIVILIANS), None)
         for bt in beats:
+            if bt["place"] and not catalogue.in_story(bt["place"], script):      # car park witnesses on a building site (sample, 2026-12-23)
+                bt["place"] = state["place"]
             if bt["place"] is None:
                 bt["place"] = (best_place(sent, free) if bt is beats[0] and bt["actors"] else None) or state["place"] \
-                    or best_place(script, free) or free[0]
+                    or best_place(script, free) or next(iter(neutral), free[0])
             if bt["place"] not in state["places"] and len(state["places"]) >= limit(bt["place"]):
                 bt["place"] = fallback_place(bt["place"], sent, state)
             dress(bt, sent, said, script, convicted, state, room)
