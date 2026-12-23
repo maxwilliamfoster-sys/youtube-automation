@@ -293,6 +293,9 @@ async def _generate_audio_edge(text: str, output_path: str,
 
 # ─── Whisper word timing ──────────────────────────────────────────────────────
 
+UNHEARD_WORD_S = 0.4      # how long a word lasts when Whisper missed it
+
+
 def _correct_against_script(word_timings: list, script: str) -> list:
     """
     Replace Whisper's transcribed words with the words we actually wrote.
@@ -363,8 +366,20 @@ def _correct_against_script(word_timings: list, script: str) -> list:
         t0 = times[k - 1][1] if k > 0 else 0.0
         t1 = times[end_k][0] if end_k < len(times) else total
         n = end_k - k
-        for m in range(n):
-            times[k + m] = (t0 + (t1 - t0) * m / n, t0 + (t1 - t0) * (m + 1) / n)
+        # A sentence starts after its pause, not in it: words missed at the start of a sentence are timed
+        # back from the next heard word. Spread over the pause they put the picture and the captions up to
+        # 1.4 s early, and the gate threw away a finished video (2026-12-23, "More than 250 police officers").
+        ends = lambda i: bool(re.search(r"[.!?][\"'\u201d\u2019)]*$", real_words[i]))
+        brk = next((m for m in range(n) if k + m > 0 and ends(k + m - 1)), None) if end_k < len(times) else None
+        if brk is None:
+            for m in range(n):
+                times[k + m] = (t0 + (t1 - t0) * m / n, t0 + (t1 - t0) * (m + 1) / n)
+        else:
+            step = min((t1 - t0) / n, UNHEARD_WORD_S)
+            for m in range(brk):
+                times[k + m] = (t0 + step * m, t0 + step * (m + 1))
+            for m in range(brk, n):
+                times[k + m] = (t1 - step * (n - m), t1 - step * (n - m - 1))
         filled += n
         k = end_k
     corrected = [{"word": w, "start": round(a, 3), "end": round(max(b, a + 0.05), 3),
