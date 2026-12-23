@@ -1,42 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-22T15:10:20+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "6695d0125395aad145bfff0896144faf65d44aa176988e18db5db8851f686373",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 50.8,
-    "lufs": -14.9,
-    "speech_match": 0.88,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-22T15:15:36+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12204,6 +12168,48 @@
      "limit": 7000,
      "requested": 7427,
      "predicted_tokens": 5292,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-23T19:08:53+00:00",
+   "platform": "tiktok",
+   "file": "Hidden_under_the_floorboards_for_17_days_20261223_190715.mp4",
+   "sha256": "2cec014ee055fef0f8873c06bf3c20a0b0abb17a50c17956888ac3efa633849c",
+   "head": "Rachel McLean case. | UK crime story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.708,
+   "report": {
+    "seconds": 78.9,
+    "lufs": -15.1,
+    "speech_match": 0.95,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3826,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7429,
+     "predicted_tokens": 5281,
      "stage": "fewer frames"
     }
    }

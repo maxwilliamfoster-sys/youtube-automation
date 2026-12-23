@@ -1,46 +1,4 @@
 {
- "Murder of Rachel McLean": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Randy Sellers": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Sarah Everard": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Lyn Bryant": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Michelle O'Keefe": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Lisa Marie Young": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Cédrika Provencher": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
  "Suitland murders": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4794,6 +4752,48 @@
   "strikes": 1
  },
  "World's End Murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Disappearance of Immaculate Basil": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Templeton Woods murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Kidnapping and killing of Anson Que": {
+  "stage": "prefilter",
+  "code": "active_proceedings",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Killing of Lyhanna Rameau Bernard": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Killing of Shani Louk": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Death of Esther Dingley": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Sarah Everard": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-12-23",

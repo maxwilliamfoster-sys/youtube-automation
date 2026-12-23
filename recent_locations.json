@@ -81,6 +81,47 @@
      "seed": "Left her dog behind, then vanished forever.#1/bank"
     }
    ]
+  },
+  {
+   "title": "Hidden under the floorboards for 17 days.",
+   "date": "2026-12-23",
+   "places": [
+    {
+     "name": "school_hall",
+     "time": "overcast",
+     "seed": "Hidden under the floorboards for 17 days.#2/school_hall"
+    },
+    {
+     "name": "warehouse",
+     "time": "day",
+     "seed": "Hidden under the floorboards for 17 days.#2/warehouse"
+    },
+    {
+     "name": "city_street",
+     "time": "dusk",
+     "seed": "Hidden under the floorboards for 17 days.#2/city_street"
+    },
+    {
+     "name": "rail_platform",
+     "time": "night",
+     "seed": "Hidden under the floorboards for 17 days.#2/rail_platform"
+    },
+    {
+     "name": "cafe",
+     "time": "dawn",
+     "seed": "Hidden under the floorboards for 17 days.#2/cafe"
+    },
+    {
+     "name": "police_desk",
+     "time": "golden",
+     "seed": "Hidden under the floorboards for 17 days.#2/police_desk"
+    },
+    {
+     "name": "back_alley",
+     "time": "overcast",
+     "seed": "Hidden under the floorboards for 17 days.#2/back_alley"
+    }
+   ]
   }
  ]
 }
