@@ -215,12 +215,18 @@ def clean_actor(ad, sentence, script, convicted):
 
 
 COURT = ("courtroom", "court_steps", "jury_room")
+STAFF_ONLY = ("evidence_store", "forensic_lab")
+OUTSIDERS = {"worker", "farmer", "shopkeeper", "sailor", "nurse", "priest"}
 
 
 def suit_the_place(beat):
     """Nobody digs indoors or phones in court, and the faceless figure is never drawn at court: it would point at whoever is on trial."""
     court = beat["place"] in COURT
     for ac in beat["actors"]:
+        if beat["place"] in STAFF_ONLY and ac["role"] in OUTSIDERS:      # a hard hat among the evidence shelves (live video, 2026-12-23)
+            used = {x["id"] for x in beat["actors"]}
+            role = next(r for r in ("police", "detective", "scientist", "policewoman") if r not in used)
+            ac.update(id=role, role=role)
         if ac["action"] == "dig" and beat["place"] in catalogue.INDOOR:
             ac.update(action="look_around", hold=None)
         if court and ac["role"] == "shadow":

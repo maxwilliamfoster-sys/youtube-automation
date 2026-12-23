@@ -183,6 +183,11 @@ class Legal(unittest.TestCase):
         a = self.one(s, {"role": "priest", "action": "sneak", "mood": "sly"})
         self.assertEqual((a["role"], a["action"], a["mood"]), ("priest", "stand", "neutral"))
 
+    def test_no_hard_hats_among_the_evidence(self):
+        bt = {"place": "evidence_store", "actors": [{"id": r, "role": r, "action": "shrug", "mood": "sad", "hold": None} for r in ("worker", "police", "man")]}
+        planner.suit_the_place(bt)
+        self.assertEqual([x["role"] for x in bt["actors"]], ["detective", "police", "man"])
+
     def test_a_story_about_buses_can_show_one(self):
         self.assertTrue(planner.clue_fits("bus", "Soldiers placed them on army buses that vanished without trace."))
         self.assertFalse(planner.clue_fits("bus", "His business was busy all year."))

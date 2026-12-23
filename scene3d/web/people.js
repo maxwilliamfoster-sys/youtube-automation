@@ -110,7 +110,8 @@ function hair(st, R, hatOn) {
   if (st.hairStyle === 'bob') for (const s of [-1, 1]) g.add(ball(0.12, c, { x: s * 0.26, y: -0.06, z: -0.02, sy: 1.6, line: 0.8 }));
   if (st.hairStyle === 'bun') g.add(ball(0.13, c, { y: 0.32, z: -0.14 }));
   if (st.hairStyle === 'pony') g.add(ball(0.11, c, { y: 0.02, z: -0.4, sy: 2.1 }));
-  if (st.hairStyle === 'tuft' && !hatOn) for (let i = 0; i < 4; i++) { const s = cyl(0.005, 0.06, 0.17, c, { x: -0.1 + i * 0.065, y: 0.27, z: 0.08, seg: 8, line: 0.7 }); s.rotation.z = 0.5 - i * 0.3; s.rotation.x = 0.35; g.add(s); }
+  // swept locks, all leaning one way: a fan of spikes on a blond head looked like a crown
+  if (st.hairStyle === 'tuft' && !hatOn) for (let i = 0; i < 4; i++) { const s = ball(0.085, c, { x: -0.13 + i * 0.085, y: 0.265 - Math.abs(i - 1.2) * 0.018, z: 0.1, seg: 12, seg2: 8, line: 0.7 }); s.scale.set(0.62, 1.15, 0.8); s.rotation.set(0.5, 0, -0.75); g.add(s); }
   if (st.hairStyle === 'side' && !hatOn) { const s = ball(0.16, c, { x: 0.07, y: 0.25, z: 0.13, sy: 0.55, sx: 1.5 }); s.rotation.z = -0.25; g.add(s); }
   return g;
 }
