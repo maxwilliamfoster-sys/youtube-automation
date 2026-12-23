@@ -127,6 +127,9 @@ class Catalogue(unittest.TestCase):
         for a in planner.ACTIONS:
             self.assertIn(a, people)
 
+    def test_sleeves_reach_the_hands(self):
+        self.assertIn("0.27, 0.27, sleeve, sleeve, hand()", self.read("people.js"))   # black forearms looked like a fault
+
     def test_patterns_compile(self):
         for p in list(catalogue.PLACES.values()) + list(planner.CLUES.values()):
             re.compile(p)
@@ -165,6 +168,31 @@ class Legal(unittest.TestCase):
         s = "An airman walked out to his plane in 1943. Police searched for him."
         ac = planner.clean_actor({"role": "soldier", "action": "walk", "mood": "neutral"}, s, s, False)
         self.assertEqual(ac["role"], "soldier")
+
+    def test_a_priest_is_dressed_as_one_all_the_way_through(self):
+        # the first live 3D video drew Father Francis in a striped jumper (2026-12-23)
+        def llm(title, sentences, places):
+            return [{"s": i + 1, "beats": [{"word": x.split()[0], "place": places[0], "actors": [{"role": r, "action": "talk"} for r in ("man", "woman")]}]} for i, x in enumerate(sentences)]
+        s = "Father Francis was a priest in the old town. He wrote a letter to the Vatican in May."
+        roles = [[x["role"] for x in bt["actors"]] for sc in make(s, llm=llm)["scenes"] for bt in sc["beats"] if bt["actors"]]
+        self.assertTrue(roles and all(r == ["priest", "woman"] for r in roles), roles)
+        s = "Her father walked home along the old road. He was never seen again after that night."
+        self.assertEqual({x["role"] for sc in make(s, llm=llm)["scenes"] for bt in sc["beats"] for x in bt["actors"]}, {"man", "woman"})
+        self.assertEqual(self.one(s, {"role": "priest", "action": "walk"})["role"], "man")
+
+    def test_an_accused_priest_never_looks_guilty(self):
+        s = "Police questioned the priest but released him without charge. The case remains unsolved to this day."
+        a = self.one(s, {"role": "priest", "action": "sneak", "mood": "sly"})
+        self.assertEqual((a["role"], a["action"], a["mood"]), ("priest", "stand", "neutral"))
+
+    def test_no_hard_hats_among_the_evidence(self):
+        bt = {"place": "evidence_store", "actors": [{"id": r, "role": r, "action": "shrug", "mood": "sad", "hold": None} for r in ("worker", "police", "man")]}
+        planner.suit_the_place(bt)
+        self.assertEqual([x["role"] for x in bt["actors"]], ["detective", "police", "man"])
+
+    def test_a_story_about_buses_can_show_one(self):
+        self.assertTrue(planner.clue_fits("bus", "Soldiers placed them on army buses that vanished without trace."))
+        self.assertFalse(planner.clue_fits("bus", "His business was busy all year."))
 
     def test_no_shadow_when_the_story_has_no_culprit(self):
         s = "She probably died in the bushland near the coast that night. The coroner recorded an open finding in May."

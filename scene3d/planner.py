@@ -62,7 +62,7 @@ CLUES = {
     "pills": r"pills?|drugs?|tablets?|medic\w*|poison\w*|overdose|prescri\w*|dose", "cup": r"cups?|tea|coffee|mug|breakfast|drink", "cigarette": r"cigarettes?|smok\w*|cigar",
     "food": r"food|meals?|dinner|lunch|supper|ate|eating|restaurant|breakfast|kitchen", "parcel": r"parcels?|packages?|box(?:es)?|delivered|delivery|sent", "crate": r"crates?|box(?:es)?|cargo|storage|stored",
     "ticket": r"tickets?|train|bus|flight|travell\w*|journey|trip", "passport": r"passports?|abroad|fled|country|identity|citizen|border", "wallet": r"wallet|purse|cards?|bank|cash|identity|id",
-    "stamp": r"stamp\w*|approved|official|post office", "car": r"cars?|drove|driv\w*|vehicle|parked|taxi", "police_car": r"police|patrol|officers?|squad", "van": r"vans?|lorry|truck|delivery",
+    "stamp": r"stamp\w*|approved|official|post office", "car": r"cars?|drove|driv\w*|vehicle|parked|taxi", "police_car": r"police|patrol|officers?|squad", "van": r"vans?|lorry|truck|delivery", "bus": r"bus(?:es)?|minibus",
     "bike": r"bikes?|bicycle|cycl\w*", "boat": r"boats?|ship|sail\w*|yacht|ferry|fish\w*", "plane": r"planes?|flight|flew|aircraft|airport|pilot|jet", "train": r"trains?|railway|station|carriage",
     "house": r"homes?|houses?|flat|lived|neighbou?r\w*", "tent": r"tents?|camp\w*", "tree": r"trees?|woods?|forest|woodland", "fire": r"fires?|burn\w*|blaze|smoke|flames|arson",
     "flowers": r"flowers?|tribute\w*|funeral|grave|memory|mourn\w*|remember\w*|garden", "candle": r"candles?|vigil|memory|remember\w*|pray\w*|died|mourn\w*",
@@ -79,9 +79,9 @@ ACTION_RULES = [(r"called|calls?|rang|phoned?", "phone"), (r"wrote|writ\w*|signe
                 (r"dug|digging|buried", "dig"), (r"knock\w*|door", "knock"), (r"search\w*|looked", "look_around"), (r"found|discover\w*", "crouch"),
                 (r"read|letters?|reports?|files?", "read"), (r"why|how|mystery|unknown|theor\w*", "think"), (r"point\w*|suspect\w*|identif\w*", "point"),
                 (r"said|told|claimed|insisted|explained|asked|announced|appeal\w*", "talk"), (r"nobody|no one|never|nothing", "shrug")]
-WHO_RULES = [(r"judge|sentenced|ruled", "judge"), (r"lawyers?|barrister|prosecut\w*|defen[cs]e|jury|trial|court", "lawyer"), (r"scientists?|forensic\w*|dna|lab\w*|autopsy", "scientist"),
+WHO_RULES = [(r"judge|sentenced|ruled", "judge"), (r"priest|vicar|reverend|clergyman|pastor|bishop", "priest"), (r"lawyers?|barrister|prosecut\w*|defen[cs]e|jury|trial|court", "lawyer"), (r"scientists?|forensic\w*|dna|lab\w*|autopsy", "scientist"),
              (r"reporters?|journalists?|news\w*|headlines?|media|press", "reporter"), (r"detectives?|investigat\w*|inspector|case", "detective"), (r"police|officers?|arrest\w*|sergeant|constable|patrol", "police"),
-             (r"priest|vicar|reverend|clergyman|pastor|bishop", "priest"), (r"farmer", "farmer"), (r"doctors?|nurse\w*|hospital", "nurse"), (r"soldiers?|army|military|troops", "soldier"), (r"sailors?|captain|fisherm[ae]n|crew", "sailor"),
+             (r"farmer", "farmer"), (r"doctors?|nurse\w*|hospital", "nurse"), (r"soldiers?|army|military|troops", "soldier"), (r"sailors?|captain|fisherm[ae]n|crew", "sailor"),
              (r"shopkeeper|landlord|owner|cashier", "shopkeeper"), (r"postmaster|clerk|teller|receptionist", "clerk"), (r"builders?|workm[ae]n|workers?|driver|mechanic", "worker"),
              (r"grandmother|elderly woman|old woman", "elder_woman"), (r"grandfather|elderly|old man|pensioner", "elder_man"),
              (r"she|her|woman|girl|mother|wife|daughter|sister|girlfriend|mum", "woman"), (r"he|his|him|man|boy|father|husband|son|brother|boyfriend|dad", "man")]
@@ -106,7 +106,7 @@ JOBS = {
 JOBS_RE = {role: re.compile(rf"\b(?:{p})\b", re.I) for role, p in JOBS.items()}
 COURT_RE = re.compile(r"\b(?:court\w*|trials?|tried|judges?|jury|jurors?|verdict|sentenc\w*|guilty|acquit\w*|plead\w*|pled|convict\w*|appeal\w*|lawyers?|barristers?|prosecut\w*|defen[cs]e"
                       r"|inquest|coroner\w*|ruled|magistrates?|life in prison|jailed|testif\w*|charge[ds]?)\b", re.I)
-PRIEST_RE = re.compile(r"\b(?i:priest|vicar|reverend|clergyman|pastor|bishop)\b|\bFather (?=[A-Z])")
+PRIEST_RE = re.compile(r"\b(?:[Pp]riest|[Vv]icar|[Rr]everend|[Cc]lergym[ae]n|pastor|bishop|Father (?!Christmas)[A-Z][a-z]+)\b")   # "Father Francis", not "her father"
 DEAD_RE = re.compile(r"\b(?:died|dead|death|killed|murder\w*|body|remains|strangled|stabbed|shot)\b", re.I)
 POLICE_ROOMS = {"evidence_store", "records_archive", "map_room", "detectives_office", "control_room"}
 SUBJECT_RE = re.compile(r"(?:He|She)\b(?!\s+(?:was|were|is|had been|has been|remains?)\b)")
@@ -210,6 +210,8 @@ def clean_actor(ad, sentence, script, convicted):
         role, mood, action = "man", "neutral", "stand"
     if role == "soldier" and not ARMY_RE.search(script):      # an "acting sergeant" is a police officer
         role = "police" if re.search(r"\b(police|officers?|sergeant|constable|pc)\b", script, re.I) else "man"
+    if role == "priest" and not PRIEST_RE.search(script):
+        role = "man"
     if role == "shadow" and not convicted and not SHADOW_RE.search(script):
         # no culprit in this story (an accident, a disappearance): a lurking figure would invent one
         role, n, mood, action = "detective", "", "thinking", "think"
@@ -237,16 +239,23 @@ def clean_actor(ad, sentence, script, convicted):
 
 
 COURT = ("courtroom", "court_steps", "jury_room")
+STAFF_ONLY = ("evidence_store", "forensic_lab")
+OUTSIDERS = {"worker", "farmer", "shopkeeper", "sailor", "nurse", "priest"}
 
 
-def suit_the_place(beat):
+def suit_the_place(beat, sentence=""):
     """Nobody digs indoors or phones in court, and the faceless figure is never drawn at court: it would point at whoever is on trial."""
     court = beat["place"] in COURT
     for ac in beat["actors"]:
+        if beat["place"] in STAFF_ONLY and ac["role"] in OUTSIDERS:      # a hard hat among the evidence shelves (live video, 2026-12-23)
+            used = {x["id"] for x in beat["actors"]}
+            role = next(r for r in ("police", "detective", "policewoman", "scientist") if r not in used)
+            ac.update(id=role, role=role)
         if ac["action"] == "dig" and beat["place"] in catalogue.INDOOR:
             ac.update(action="look_around", hold=None)
         if court and ac["role"] == "shadow":
-            ac.update(role="judge" if any(o["role"] == "lawyer" for o in beat["actors"]) else "lawyer", action="talk", hold=None, mood="neutral")
+            stand_in = ("lawyer", "judge") if not sentence or COURT_RE.search(sentence) else ("detective", "police")      # robes only on a line about the court
+            ac.update(role=stand_in[any(o["role"] == stand_in[0] for o in beat["actors"])], action="talk", hold=None, mood="neutral")
         if court and ac["action"] == "phone":
             ac.update(action="talk", hold=None)
 
@@ -528,7 +537,7 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
             dress(bt, sent, said, script, convicted, state, room)
             state["stay"] = state["stay"] + 1 if bt["place"] == state["place"] and bt is beats[0] else 0 if bt["place"] != state["place"] else state["stay"]
             state["place"] = bt["place"]
-            suit_the_place(bt)
+            suit_the_place(bt, sent)
             if bt["place"] not in state["places"]:
                 state["places"].append(bt["place"])
             if bt["clue"] and src == "llm" and bt["clue"] not in state["clues"][-1:]:

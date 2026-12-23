@@ -22,7 +22,7 @@ export const ROLES = {
   nurse: { f: 1, shirt: '#4aa0c0', legs: '#4aa0c0' },
   soldier: { shirt: '#6a7348', legs: '#565c3c', hat: 'beret' },
   sailor: { shirt: '#27406e', legs: '#e8e8e8', hat: 'beanie' },
-  priest: { shirt: '#23222e', coat: 1, legs: '#1c1a26', collar: 1 },
+  priest: { shirt: '#2e2b3a', legs: '#2a2734', collar: 1 },
   clerk: { shirt: '#e8e0d0', tie: '#2f5f8a', legs: '#3a3a4a', glasses: 1 },
   shadow: { shirt: '#17142a', legs: '#17142a', head: '#17142a', shadow: 1, hat: 'trilby', hatColor: '#0f0d1e' },
   convict: { shirt: '#e8742a', legs: '#e8742a' },
@@ -59,8 +59,9 @@ function faceTex(style, mood, mouth, blink, look) {
     }
     if (style.glasses) { g.lineWidth = 6; g.beginPath(); g.moveTo(110 + lx, ey - 4); g.lineTo(146 + lx, ey - 4); g.stroke(); }
     if (style.shadow) return;
-    if (style.beard) { g.fillStyle = style.hair; g.beginPath(); g.moveTo(44, 150); g.quadraticCurveTo(128, 142, 212, 150); g.quadraticCurveTo(206, 256, 128, 256); g.quadraticCurveTo(50, 256, 44, 150); g.fill(); g.fillStyle = CREAM; g.beginPath(); g.ellipse(128 + lx, 182, 36, 22, 0, 0, 7); g.fill(); g.fillStyle = ink; }
-    if (style.tash) { g.fillStyle = style.hair; g.beginPath(); g.ellipse(108 + lx, 160, 26, 10, -0.18, 0, 7); g.ellipse(148 + lx, 160, 26, 10, 0.18, 0, 7); g.fill(); g.fillStyle = ink; }
+    // a full beard round the mouth looked like one huge open grin: a moustache and a chin tuft never can
+    if (style.beard) { g.fillStyle = style.hair; g.beginPath(); g.moveTo(94 + lx, 214); g.quadraticCurveTo(128 + lx, 206, 162 + lx, 214); g.quadraticCurveTo(156 + lx, 248, 128 + lx, 250); g.quadraticCurveTo(100 + lx, 248, 94 + lx, 214); g.fill(); g.fillStyle = ink; }
+    if (style.tash || style.beard) { g.fillStyle = style.hair; g.beginPath(); g.ellipse(108 + lx, 160, 26, 10, -0.18, 0, 7); g.ellipse(148 + lx, 160, 26, 10, 0.18, 0, 7); g.fill(); g.fillStyle = ink; }
     if (mood === 'happy' || mood === 'worried' && style.f) { g.fillStyle = 'rgba(240,120,110,.35)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(128 + s * 74 + lx, 156, 15, 9, 0, 0, 7); g.fill(); } g.fillStyle = ink; }
     const mx = 128 + lx, my = 182;
     g.lineWidth = 9;
@@ -115,8 +116,8 @@ function hair(st, R, hatOn) {
   if (st.hairStyle === 'bob') for (const s of [-1, 1]) g.add(ball(0.12, c, { x: s * 0.26, y: -0.06, z: -0.02, sy: 1.6, line: 0.8 }));
   if (st.hairStyle === 'bun') g.add(ball(0.13, c, { y: 0.32, z: -0.14 }));
   if (st.hairStyle === 'pony') g.add(ball(0.11, c, { y: 0.02, z: -0.4, sy: 2.1 }));
-  // swept-back tufts, round and lying on the head: upright spikes looked like a crown
-  if (st.hairStyle === 'tuft' && !hatOn) for (let i = 0; i < 3; i++) { const s = ball(0.13, c, { x: -0.1 + i * 0.1, y: 0.255 - Math.abs(i - 1) * 0.015, z: 0.1 - i * 0.03, sx: 0.9, sy: 0.5, sz: 1.25, line: 0.7 }); s.rotation.z = 0.3 - i * 0.3; s.rotation.x = 0.35; g.add(s); }
+  // swept locks, all leaning one way: a fan of spikes on a blond head looked like a crown
+  if (st.hairStyle === 'tuft' && !hatOn) for (let i = 0; i < 4; i++) { const s = ball(0.085, c, { x: -0.13 + i * 0.085, y: 0.265 - Math.abs(i - 1.2) * 0.018, z: 0.1, seg: 12, seg2: 8, line: 0.7 }); s.scale.set(0.62, 1.15, 0.8); s.rotation.set(0.5, 0, -0.75); g.add(s); }
   if (st.hairStyle === 'side' && !hatOn) { const s = ball(0.16, c, { x: 0.07, y: 0.25, z: 0.13, sy: 0.55, sx: 1.5 }); s.rotation.z = -0.25; g.add(s); }
   return g;
 }
@@ -156,7 +157,7 @@ export class Person {
     const st = this.st = {
       id: nextStyle++, f: !!d.f, old: !!d.old, shadow: !!d.shadow, glasses: d.glasses || R.chance(d.old ? 0.6 : 0.16),
       hair: d.old ? R.pick(['#d9d6d0', '#b8b4b0', '#eeeae2']) : R.pick(region === 'warm' ? DARK_HAIRS : HAIRS),
-      hairStyle: d.f ? (d.old ? R.pick(['bun', 'bob']) : R.pick(['long', 'bob', 'bun', 'pony'])) : d.old ? R.pick(['bald', 'side']) : R.pick(['tuft', 'side', 'side', 'tuft']),
+      hairStyle: d.f ? (d.old ? R.pick(['bun', 'bob']) : R.pick(['long', 'bob', 'bun', 'pony'])) : d.old ? R.pick(['bald', 'side']) : d.collar ? 'side' : R.pick(['tuft', 'side', 'side', 'tuft']),
     };
     if (!st.f && !st.shadow && role !== 'judge') { const k = R(); st.beard = k < 0.16; st.tash = !st.beard && k < (d.old ? 0.6 : 0.34); }
     if (st.shadow) st.glasses = false;
@@ -174,7 +175,7 @@ export class Person {
     if (d.badge) this.body.add(ball(0.035, '#f0c040', { x: 0.085, y: 0.4, z: 0.165, line: 0.5 }), box(0.05, 0.09, 0.03, INK, { x: -0.09, y: 0.33, z: 0.17, line: 0.4 }), cyl(0.2, 0.2, 0.05, '#12101e', { y: 0.12, seg: 22, line: 0.4 }));
     if (d.tie) { const t = box(0.05, 0.24, 0.02, d.tie, { y: 0.24, z: fz - 0.03, line: 0.5 }); t.rotation.x = -0.12; this.body.add(t); }
     if (d.coat) { for (const s of [-1, 1]) { const l = box(0.075, 0.2, 0.02, mix(shirt, '#ffffff', 0.18), { x: s * 0.06, y: 0.34, z: fz - 0.045, line: 0.4 }); l.rotation.z = s * -0.32; l.rotation.x = -0.15; this.body.add(l); } for (let i = 0; i < 2; i++) this.body.add(ball(0.018, INK, { x: 0.03, y: 0.18 - i * 0.12, z: fz + 0.005 + i * 0.008, line: 0 })); }
-    if (d.collar) this.body.add(cyl(0.118, 0.135, 0.055, '#fffdf6', { y: 0.535, seg: 22, line: 0.5 }), box(0.07, 0.05, 0.02, '#fffdf6', { y: 0.47, z: 0.135, line: 0.5 }));
+    if (d.collar) this.body.add(cyl(0.128, 0.14, 0.05, '#2e2b3a', { y: 0.525, seg: 22, line: 0.6 }), box(0.075, 0.06, 0.02, '#ffffff', { y: 0.505, z: 0.158, line: 0.4 }));
     if (d.apron) this.body.add(box(0.25, 0.36, 0.03, d.apron, { y: 0.02, z: 0.18, line: 0.6 }));
     if (d.vest) for (const y of [0.2, 0.33]) this.body.add(cyl(0.205, 0.205, 0.035, '#f4f4d0', { y, seg: 22, line: 0, glow: 0.25 }));
     if (!d.shirt && R.chance(0.35)) for (let i = 0; i < 2; i++) this.body.add(cyl(0.196 - i * 0.006, 0.197 - i * 0.006, 0.05, mix(shirt, '#ffffff', 0.55), { y: 0.2 + i * 0.13, seg: 22, line: 0 }));
@@ -193,7 +194,7 @@ export class Person {
     const limbC = st.shadow ? '#17142a' : INK, hand = () => ball(0.055, st.shadow ? '#17142a' : CREAM, { line: 0.8, seg: 12, seg2: 8 });
     const shoe = () => { const s = ball(0.075, st.shadow ? '#17142a' : '#2a2230', { sz: 1.5, sy: 0.62, line: 0.8, seg: 12, seg2: 8 }); const g = new T.Group(); s.position.set(0, 0.015, 0.035); g.add(s); return g; };
     const sleeve = st.shadow ? limbC : shirt;
-    this.arms = [-1, 1].map(() => new Limb(this.root, 0.034, 0.27, 0.27, sleeve, d.coat || d.robe ? sleeve : limbC, hand()));
+    this.arms = [-1, 1].map(() => new Limb(this.root, 0.034, 0.27, 0.27, sleeve, sleeve, hand()));
     this.legs = [-1, 1].map(() => new Limb(this.root, 0.034, 0.27, 0.27, st.shadow || d.robe ? limbC : legs, st.shadow || d.robe ? limbC : legs, shoe()));
     this.grip = new T.Group(); this.root.add(this.grip);
     if (d.mic) this.mic = group(cyl(0.02, 0.025, 0.16, '#2a2a34', { line: 0.6 }), ball(0.05, '#5a5a68', { y: 0.19, line: 0.7 }));

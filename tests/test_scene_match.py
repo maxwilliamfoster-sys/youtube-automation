@@ -109,6 +109,12 @@ class TheCostume(unittest.TestCase):
             if "judge" in [a["role"] for a in b["actors"]]:
                 self.assertIn(b["place"], planner.COURT)
 
+    def test_the_shadow_in_court_becomes_a_lawyer_only_on_a_line_about_the_court(self):
+        s = "The robbers had tunnelled in from the shop next door. A jury found both of the robbers guilty."
+        pl = plan(s, "Leeds", {0: beat("court_steps", "shadow"), 1: beat("court_steps", "shadow")})
+        self.assertEqual((roles(pl, 0)[0], roles(pl, 1)[0]), ("detective", "lawyer"))
+        self.assertEqual(qc.check_match(pl), [])
+
     def test_the_dead_are_not_brought_back(self):
         pl = plan("Her body was found by the river in 1984. She loved the old town and its market.", "Leeds",
                   {0: beat("river_bridge", "woman"), 1: beat("detectives_office", "detective")})
