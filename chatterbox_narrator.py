@@ -136,7 +136,8 @@ def is_available() -> bool:
 
 def _sentences(text: str) -> list:
     """Split into sentences, merging fragments too short to generate cleanly."""
-    parts = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    text = re.sub(r"\b(St|Mr|Mrs|Ms|Dr|Fr|Rev|Sgt|Det|Insp|Prof|Lt|Capt)\.\s+(?=[A-Z])", "\\1.\u00a0", text)     # "St. Patrick" is one name, not the end of a sentence
+    parts = [s.strip().replace("\u00a0", " ") for s in re.split(r"(?<=[.!?])[ \t\r\n]+", text) if s.strip()]
     merged, buf = [], ""
     for p in parts:
         buf = f"{buf} {p}".strip() if buf else p

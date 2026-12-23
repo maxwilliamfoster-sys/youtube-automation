@@ -7,13 +7,14 @@
 5. nothing a character holds is inside them or away from their hand (measured on every frame)
 6. the small details: no face or object cut off, hidden, covered or too dark, nobody inside furniture or each other,
    floating or jerking (web/inspect.js re-stages such shots; this blocks whatever is left)
+8. the places and costumes suit the country and the story (check_match)
 7. the pictures suit the words: no smile on a grim line, nobody faceless at court, no digging indoors, no empty-handed reading
 """
 from cartoon import qc as base
 from cartoon.layout import active, area, overlap
 from cartoon.planner import _flat, risky_sentence
 
-from . import catalogue, planner
+from . import catalogue, planner, setting
 
 
 def check_layout(plan):
@@ -86,6 +87,21 @@ def check_story(plan):
     return failures
 
 
+def check_match(plan):
+    """The places belong to the country and every costume to the story. The planner sees to both; this blocks what slips past."""
+    region = plan.get("region")
+    if region not in setting.REGIONS:
+        return ["the country of the case is not known to the scenes, so the places could not be checked"]
+    failures = [f"the {n.replace('_', ' ')} does not belong in the country of this case" for n in sorted(set(plan["places"]) & setting.banned(region))]
+    failures += [f"the {n.replace('_', ' ')} is drawn for the wrong country" for n, p in plan["places"].items() if p.get("region") != region]
+    failures += [f"the {n.replace('_', ' ')} is dressed for the wrong country" for n, c in plan["cast"].items() if c.get("region") != region]
+    for k, sc in enumerate(plan["scenes"]):
+        said = " ".join(plan["tokens"][:sc["span"][1]])
+        failures += [f"scene {k + 1}: a {a['role']} in the {bt['place'].replace('_', ' ')} does not suit '{sc['text'][:60]}'"
+                     for bt in sc["beats"] for a in bt["actors"] if not planner.belongs(a["role"], bt["place"], sc["text"], said)]
+    return failures
+
+
 def check_content(plan):
     script, failures = " ".join(plan["tokens"]), []
     for k, sc in enumerate(plan["scenes"]):
@@ -127,6 +143,7 @@ def check(plan, video_path=None, heard_words=None, log=print, posts=None):
     run("small-detail", lambda: check_details(plan))
     run("story", lambda: check_story(plan))
     run("content", lambda: check_content(plan))
+    run("country and costume", lambda: check_match(plan))
     run("no-repeat", lambda: check_places(plan, posts))
     ok = not failures
     log(f"[Scene3DQC] {'PASS' if ok else 'FAIL'}: {stats}" + "".join(f"\n    ! {x}" for x in failures[:8]))

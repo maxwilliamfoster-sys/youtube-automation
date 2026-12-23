@@ -88,12 +88,15 @@ def tokens_of(script):
 
 
 # ---------- 1. sentences ----------
+TITLE_RE = re.compile(r"^[\"'“‘(]*(?:St|Mr|Mrs|Ms|Dr|Fr|Rev|Sgt|Det|Insp|Prof|Lt|Capt)\.$")      # "St. Patrick" is not two sentences
+
+
 def split_sentences(script, min_words=5, max_scenes=18):
     """Sentences as (first_token, last_token_exclusive) over tokens_of(script)."""
     toks = tokens_of(script)
     spans, start = [], 0
     for i, w in enumerate(toks):
-        if re.search(r"[.!?…]['\"”’)]*$", w) or i == len(toks) - 1:
+        if re.search(r"[.!?…]['\"”’)]*$", w) and not (TITLE_RE.match(w) and toks[i + 1:i + 2] and toks[i + 1][:1].isupper()) or i == len(toks) - 1:
             spans.append([start, i + 1])
             start = i + 1
     merged = []

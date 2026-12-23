@@ -1,4 +1,4 @@
-"""Contact sheets for checking the art:  py -m scene3d.sheet places|clues out.png [a,b,c] [seed]"""
+"""Contact sheets for checking the art:  py -m scene3d.sheet places|clues out.png [a,b,c] [seed] [uk|warm|west]"""
 import base64
 import io
 import sys
@@ -26,11 +26,12 @@ def main():
     what, out = sys.argv[1], sys.argv[2]
     only = sys.argv[3].split(",") if len(sys.argv) > 3 and sys.argv[3] != "all" else None
     seed = sys.argv[4] if len(sys.argv) > 4 else "1"
+    region = sys.argv[5] if len(sys.argv) > 5 else "uk"
     items = []
     with render.page() as pg:
         names = [n for n in pg.evaluate("Stage." + what) if not only or n in only]
         for i, n in enumerate(names):
-            place = {"name": n if what == "places" else "detectives_office", "seed": seed, "time": TIMES[(i + int(seed)) % 6], "weather": "clear"}
+            place = {"name": n if what == "places" else "detectives_office", "seed": seed, "time": TIMES[(i + int(seed)) % 6], "weather": "clear", "region": region}
             shot = {"t0": 0, "t1": 3, "place": "p"}
             if what == "clues":
                 shot.update(kind="insert", actors=[], clue={"name": n, "num": 3, "tag": "1994"})

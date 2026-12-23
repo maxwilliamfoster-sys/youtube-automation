@@ -21,11 +21,11 @@ import zlib
 from cartoon.planner import (CLEARED_RE, CONVICTED_RE, ICON_EXTRA, ICON_RULES, LABEL_RE, _cue_index, _flat, align_times,
                              is_convicted, norm, risky_sentence, split_sentences)
 
-from . import catalogue
+from . import catalogue, setting
 
 ROLES = ("man", "woman", "elder_man", "elder_woman", "police", "policewoman", "detective", "judge", "lawyer", "scientist",
-         "reporter", "shopkeeper", "worker", "farmer", "nurse", "soldier", "sailor", "clerk", "shadow", "convict")
-CIVILIANS = {"man", "woman", "elder_man", "elder_woman", "shopkeeper", "worker", "farmer", "nurse", "soldier", "sailor", "clerk"}
+         "reporter", "shopkeeper", "worker", "farmer", "nurse", "soldier", "sailor", "clerk", "priest", "shadow", "convict")
+CIVILIANS = {"man", "woman", "elder_man", "elder_woman", "shopkeeper", "worker", "farmer", "nurse", "soldier", "sailor", "clerk", "priest"}
 ACTIONS = ("stand", "walk", "walk_in", "walk_away", "run", "sneak", "point", "shrug", "talk", "phone", "read", "hold", "carry",
            "write", "think", "look_around", "look_up", "crouch", "dig", "knock", "wave", "cheer", "slam", "hands_up",
            "arms_crossed", "head_hands", "nod")
@@ -81,13 +81,35 @@ ACTION_RULES = [(r"called|calls?|rang|phoned?", "phone"), (r"wrote|writ\w*|signe
                 (r"said|told|claimed|insisted|explained|asked|announced|appeal\w*", "talk"), (r"nobody|no one|never|nothing", "shrug")]
 WHO_RULES = [(r"judge|sentenced|ruled", "judge"), (r"lawyers?|barrister|prosecut\w*|defen[cs]e|jury|trial|court", "lawyer"), (r"scientists?|forensic\w*|dna|lab\w*|autopsy", "scientist"),
              (r"reporters?|journalists?|news\w*|headlines?|media|press", "reporter"), (r"detectives?|investigat\w*|inspector|case", "detective"), (r"police|officers?|arrest\w*|sergeant|constable|patrol", "police"),
-             (r"farmer", "farmer"), (r"doctors?|nurse\w*|hospital", "nurse"), (r"soldiers?|army|military|troops", "soldier"), (r"sailors?|captain|fisherm[ae]n|crew", "sailor"),
+             (r"priest|vicar|reverend|clergyman|pastor|bishop", "priest"), (r"farmer", "farmer"), (r"doctors?|nurse\w*|hospital", "nurse"), (r"soldiers?|army|military|troops", "soldier"), (r"sailors?|captain|fisherm[ae]n|crew", "sailor"),
              (r"shopkeeper|landlord|owner|cashier", "shopkeeper"), (r"postmaster|clerk|teller|receptionist", "clerk"), (r"builders?|workm[ae]n|workers?|driver|mechanic", "worker"),
              (r"grandmother|elderly woman|old woman", "elder_woman"), (r"grandfather|elderly|old man|pensioner", "elder_man"),
              (r"she|her|woman|girl|mother|wife|daughter|sister|girlfriend|mum", "woman"), (r"he|his|him|man|boy|father|husband|son|brother|boyfriend|dad", "man")]
 COMPANY_RE = re.compile(r"\b(met|with|told|asked|friends?|troop|group|family|colleagues?|neighbou?rs?|witness\w*|couple|together|they)\b", re.I)
 WEAK_CLUES = {"house", "bone_box", "map", "calendar", "report", "question", "clock", "coat", "hat", "watch", "torch"}
 ARMY_RE = re.compile(r"\b(soldiers?|army|military|troops|regiment|barracks|war|marines?|navy|veteran|airm[ae]n|air force|raf|squadron|bomber|pilots?)\b", re.I)
+# a costume is a job: it is only worn once the story has said a word that calls for it
+JOBS = {
+    "worker": r"builders?|workm[ae]n|workers?|labourers?|construction|drivers?|mechanics?|engineers?|miners?|demoli\w*|factory|roadworks?|excavat\w*|dug|digging|dredg\w*"
+              r"|repair\w*|lorry|truck\w*|electrician|plumber|carpenter|roofer|renovat\w*|foundations",
+    "farmer": r"farm\w*|shepherd|rancher|crops?|cattle|livestock",
+    "nurse": r"nurses?|hospital\w*|doctors?|midwi\w+|medic\w*|clinic|ambulance|paramedics?|patients?|surge\w*|poison\w*|carer",
+    "sailor": r"sail\w*|ships?|boats?|captain|crew|fisherm\w*|harbou?r|navy|yacht|ferry|coastguard|lifeboat|trawler",
+    "shopkeeper": r"shop\w*|stores?|landlord|landlady|owners?|cashier|bar(?:man|maid|tender)|pubs?|cafe|waiters?|waitress|market|restaurant|till|sold|bought|business",
+    "clerk": r"clerk|teller|reception\w*|banks?|post ?(?:office|master|mistress)|office\w*|secretary|accountant|officials?|registrar|librarian|hotel|manager|records?|files?"
+             r"|company|solicitor|teacher|school|letters?|council|passport|airport",
+    "scientist": r"forensic\w*|dna|lab\w*|tests?|tested|scien\w*|autops\w*|post-mortem|samples?|experts?|patholog\w*|evidence|examin\w*|analys\w*|profile|research\w*"
+                 r"|fingerprint\w*|toxicolog\w*|genetic\w*|genealog\w*|professor",
+    "reporter": r"news\w*|press|media|report\w*|journal\w*|headlines?|tv|television|broadcast\w*|radio|appeal\w*|public\w*|nation\w*|labell?ed|announced|declared"
+                r"|famous|infamous|notorious|world|interview\w*|documentar\w*|podcast\w*|dubbed|known as",
+}
+JOBS_RE = {role: re.compile(rf"\b(?:{p})\b", re.I) for role, p in JOBS.items()}
+COURT_RE = re.compile(r"\b(?:court\w*|trials?|tried|judges?|jury|jurors?|verdict|sentenc\w*|guilty|acquit\w*|plead\w*|pled|convict\w*|appeal\w*|lawyers?|barristers?|prosecut\w*|defen[cs]e"
+                      r"|inquest|coroner\w*|ruled|magistrates?|life in prison|jailed|testif\w*|charge[ds]?)\b", re.I)
+PRIEST_RE = re.compile(r"\b(?i:priest|vicar|reverend|clergyman|pastor|bishop)\b|\bFather (?=[A-Z])")
+DEAD_RE = re.compile(r"\b(?:died|dead|death|killed|murder\w*|body|remains|strangled|stabbed|shot)\b", re.I)
+POLICE_ROOMS = {"evidence_store", "records_archive", "map_room", "detectives_office", "control_room"}
+SUBJECT_RE = re.compile(r"(?:He|She)\b(?!\s+(?:was|were|is|had been|has been|remains?)\b)")
 SHADOW_RE = re.compile(r"\b(killer|murderer|attacker|thief|thieves|robbers?|burglar|kidnapper|stranger|intruder|someone|culprit|whoever)\b", re.I)
 
 
@@ -108,19 +130,22 @@ Rules:
 - 1 or 2 actors per beat (3 at most). They DO something: walk, knock, dig, phone, read, point, look_around. Avoid "stand". Keep the same role for the same person all the way through, and never give two people the same role: a husband and a kidnapper are man and man2. Give people their real job: a sergeant or constable is police, not soldier.
 - At least every second sentence has one clue beat, for an object the sentence talks about. tag = 1-3 words copied EXACTLY from the sentence (a date, name, number or place).
 - "word" is copied from that sentence. Beats are in spoken order.
+- A costume is a job. Use worker, farmer, nurse, sailor, shopkeeper, clerk, scientist, reporter, soldier or priest ONLY for somebody the narration gives that job. judge and lawyer appear ONLY in a court, on a sentence about the court. Everybody else is man, woman, elder_man or elder_woman.
+- The main person keeps the same role on every sentence about them, also when it only says "he" or "she": a priest stays priest, he never turns into a detective.
+- Places, streets and uniforms must suit the country and the time of the case.
 - NEVER show violence, weapons, injuries, blood or bodies. Victims appear only alive in everyday moments. Never draw children: show a clue instead. From the moment a sentence says the victim is dead or has been found, the victim is not in the picture: show the finder, the police, or a clue.
 - shadow = an unidentified culprit, or someone a court has convicted. convict = someone convicted, after the script says so.
 - Anyone only suspected, questioned, arrested, charged, tried, released or cleared is an ordinary man or woman, neutral or worried. Never shadow, convict, sly, angry or sneaking."""
 
 
-def _llm(title, sentences, places, feedback=""):
+def _llm(title, sentences, places, feedback="", where=""):
     """The bot's own free LLM chain (Groq primary -> Groq siblings -> Gemini)."""
     from story_generator import _groq_call  # lazy: the renderer stays importable on its own
     from config import GROQ_API_KEY, GROQ_MODEL
     from groq import Groq
     system = SYSTEM % {"places": ", ".join(places), "roles": ", ".join(ROLES), "actions": ", ".join(ACTIONS),
                        "moods": ", ".join(MOODS), "clues": ", ".join(CLUES)}
-    user = f"Case: {title}\n\n" + "\n".join(f"{i + 1}. {s}" for i, s in enumerate(sentences))
+    user = f"Case: {title}\n" + (f"Where it happened: {where}\n" if where else "") + "\n" + "\n".join(f"{i + 1}. {s}" for i, s in enumerate(sentences))
     if feedback:
         user += f"\n\nA reviewer refused the last storyboard. Fix this: {feedback}"
     resp = _groq_call(Groq(api_key=GROQ_API_KEY), model=GROQ_MODEL, temperature=0.5, max_tokens=4000,
@@ -226,6 +251,60 @@ def suit_the_place(beat):
             ac.update(action="talk", hold=None)
 
 
+def belongs(role, place, sentence, said):
+    """True when this costume makes sense here. said = the script up to the end of this sentence."""
+    if role in ("judge", "lawyer"):
+        return place in COURT and bool(COURT_RE.search(sentence))
+    if role == "priest":
+        return bool(PRIEST_RE.search(said))
+    if role in JOBS_RE:
+        return bool(JOBS_RE[role].search(said)) and (role in ("scientist", "clerk", "reporter") or place not in POLICE_ROOMS)
+    return True
+
+
+def _anybody(sentence, who):
+    """An ordinary man or woman: the first one the sentence names ("her father" is a man), else the last one spoken of."""
+    m = re.search(r"\b(?:(she|woman|girl|mother|wife|daughter|sister|girlfriend|mum)|(he|man|boy|father|husband|son|brother|boyfriend|dad))\b", sentence, re.I)
+    return ("woman" if m.group(1) else "man") if m else who if who in ("man", "woman") else "man"
+
+
+def _names(role, sentence):
+    """The sentence itself says this kind of person."""
+    role = {"policewoman": "police"}.get(role, role)
+    return any(r == role and re.search(rf"(?<!\w)(?:{p})(?!\w)", sentence, re.I) for p, r in WHO_RULES)
+
+
+def dress(beat, sentence, said, script, convicted, state, room):
+    """Everybody in the beat wears what the story says they are, and "he" is still the person the last
+    sentence was about. room(place) = may the video go there. Runs before the place is settled."""
+    if not beat["actors"]:
+        return
+
+    def recast(ac, role):
+        ac.update(clean_actor({**ac, "role": role}, sentence, script, convicted))
+
+    first, lead = beat["actors"][0], state.get("lead")
+    if PRIEST_RE.search(" ".join(sentence.split()[:4])) and first["role"] in ("man", "elder_man") and "priest" not in [x["role"] for x in beat["actors"]]:
+        recast(first, "priest")
+    elif lead and SUBJECT_RE.match(sentence) and not GRIM_RE.search(sentence) and not DEAD_RE.search(said):
+        stranger = first["role"] in OFFICIALS and not _names(first["role"], sentence)
+        if stranger or (lead == "priest" and first["role"] in ("man", "elder_man")):
+            recast(first, lead)
+            if stranger and beat["place"] in POLICE_ROOMS | set(COURT):      # nor does he stand in the detective's office
+                beat["place"] = next((p for p in WORKPLACE.get(lead, ()) if p in state["places"]), None) or state["place"] or beat["place"]
+    for ac in beat["actors"]:
+        if belongs(ac["role"], beat["place"], sentence, said):
+            continue
+        if ac["role"] in ("judge", "lawyer") and COURT_RE.search(sentence):
+            court = next((p for p in COURT if p in state["places"]), None) or next((p for p in COURT if room(p)), None)
+            if court:
+                beat["place"] = court
+                continue
+        recast(ac, "detective" if beat["place"] in POLICE_ROOMS | {"interview_room", "forensic_lab", "search_field"}
+               else _anybody(sentence, state["who"]))
+    beat["actors"] = list({ac["id"]: ac for ac in reversed(beat["actors"])}.values())[::-1]       # one of each
+
+
 def fallback_place(wanted, sentence, state):
     """The video has all the places it may use: go back to the one that fits best, outdoors for an outdoor line."""
     inside = wanted in catalogue.INDOOR
@@ -282,7 +361,7 @@ def best_place(sentence, free, used=()):
 
 
 WORKPLACE = {"judge": ("courtroom", "court_steps", "jury_room"), "lawyer": ("courtroom", "court_steps", "jury_room"), "scientist": ("forensic_lab",),
-             "nurse": ("hospital_ward",), "farmer": ("farmyard", "hay_field", "barn_inside", "country_lane"), "sailor": ("harbour", "ship_cabin", "seaside_prom")}
+             "nurse": ("hospital_ward",), "priest": ("church_inside", "churchyard"), "farmer": ("farmyard", "hay_field", "barn_inside", "country_lane"), "sailor": ("harbour", "ship_cabin", "seaside_prom")}
 DIG_SITES = ("search_field", "churchyard", "woodland", "hay_field", "moor", "allotment", "farmyard", "building_site", "quarry")
 
 
@@ -377,15 +456,20 @@ def _pieces(t0, t1, times, a, b):
     return list(zip(cuts, cuts[1:] + [t1]))
 
 
-def make_storyboard(script, title="", feedback="", log=print, posts=None):
+def free_places(posts, region):
+    """Places the no-repeat rule leaves open and that exist in this part of the world."""
+    return [n for n in catalogue.free(posts) if n not in setting.banned(region)]
+
+
+def make_storyboard(script, title="", feedback="", log=print, posts=None, where=""):
     """The LLM's raw storyboard, {sentence index: scene}. {} when the LLM fails, and plan() then
     uses its rules. Needs no voice, so story_gate.py can check it before anything is made."""
     toks, spans = split_sentences(script)
     sentences = [" ".join(toks[a:b]) for a, b in spans]
-    free = catalogue.free(catalogue.load() if posts is None else posts)
+    free = free_places(catalogue.load() if posts is None else posts, setting.region(where, script))
     raw = {}
     try:
-        extra = {"feedback": feedback} if feedback else {}
+        extra = {k: v for k, v in (("feedback", feedback), ("where", where)) if v}
         for k, r in enumerate(_llm(title, sentences, sorted(free), **extra)):
             if isinstance(r, dict):
                 s = r.get("s")
@@ -397,12 +481,13 @@ def make_storyboard(script, title="", feedback="", log=print, posts=None):
     return raw
 
 
-def plan(script, word_timings, duration, title="", use_llm=True, log=print, posts=None, storyboard=None):
+def plan(script, word_timings, duration, title="", use_llm=True, log=print, posts=None, storyboard=None, where=""):
     """{"scenes" (one per sentence), "shots", "places", "cast", ...}. posts = the location
     memory (default: recent_locations.json). storyboard = one made earlier by make_storyboard():
     the same storyboard, title and memory always give the same pictures, whatever the timings."""
     posts = catalogue.load() if posts is None else posts
-    free = catalogue.free(posts)
+    region = setting.region(where, script)
+    free = free_places(posts, region)
     toks, spans = split_sentences(script)
     times = align_times(toks, word_timings, duration)
     sentences = [" ".join(toks[a:b]) for a, b in spans]
@@ -412,11 +497,11 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
 
     raw = storyboard if storyboard is not None else {}
     if use_llm and storyboard is None:
-        raw = make_storyboard(script, title, log=log, posts=posts)
+        raw = make_storyboard(script, title, log=log, posts=posts, where=where)
 
     neutral = [n for n in catalogue.NEUTRAL if n in free]
     rnd.shuffle(neutral)
-    state = {"place": None, "stay": 0, "places": [], "who": _first(WHO_RULES[-2:], script, "man"), "clues": [], "neutral": neutral}
+    state = {"place": None, "stay": 0, "places": [], "who": _first(WHO_RULES[-2:], script, "man"), "clues": [], "neutral": neutral, "lead": None}
     # keep one place free for the court when the story gets there: a judge must not end up standing in a field
     court = any(_first(WHO_RULES, s) in ("judge", "lawyer") for s in sentences) and any(n in free for n in WORKPLACE["judge"])
     limit = lambda place: catalogue.MAX_PLACES - (court and place not in WORKPLACE["judge"] and not set(state["places"]) & set(WORKPLACE["judge"]))
@@ -431,12 +516,16 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
             if extra:
                 beats = sorted([x for x in beats if x is beats[0] or abs(x["cue"] - extra["cue"]) > 2] + [extra], key=lambda x: x["cue"])
         beats = beats or rule_beats(i, sent, toks, span, script, convicted, free, state, rnd)
+        said = " ".join(toks[:span[1]])
+        room = lambda p: p in free and (p in state["places"] or len(state["places"]) < limit(p))
+        lead = next((x["role"] for bt in beats for x in bt["actors"][:1] if x["role"] in CIVILIANS), None)
         for bt in beats:
             if bt["place"] is None:
                 bt["place"] = (best_place(sent, free) if bt is beats[0] and bt["actors"] else None) or state["place"] \
                     or best_place(script, free) or free[0]
             if bt["place"] not in state["places"] and len(state["places"]) >= limit(bt["place"]):
                 bt["place"] = fallback_place(bt["place"], sent, state)
+            dress(bt, sent, said, script, convicted, state, room)
             state["stay"] = state["stay"] + 1 if bt["place"] == state["place"] and bt is beats[0] else 0 if bt["place"] != state["place"] else state["stay"]
             state["place"] = bt["place"]
             suit_the_place(bt)
@@ -444,6 +533,8 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
                 state["places"].append(bt["place"])
             if bt["clue"] and src == "llm" and bt["clue"] not in state["clues"][-1:]:
                 state["clues"].append(bt["clue"])
+        lead = next((x["role"] for bt in beats for x in bt["actors"][:1] if x["role"] in CIVILIANS), lead)
+        state["lead"] = lead or state["lead"]
         a, b = span
         scenes.append({"text": sent, "span": [a, b], "source": src, "beats": beats, "t0": 0.0 if i == 0 else max(0.0, times[a] - 0.1)})
     for s, nxt in zip(scenes, scenes[1:]):
@@ -451,12 +542,15 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
     scenes[-1]["t1"] = duration + 0.6
 
     _split_villains(scenes)
-    places = _looks(state["places"], sentences, scenes, posts, seed, rnd)
+    used = [p for p in state["places"] if any(bt["place"] == p for sc in scenes for bt in sc["beats"])]
+    places = _looks(used, sentences, scenes, posts, seed, rnd)
     shots, cast = _shots(scenes, times, rnd)
+    for look in list(places.values()) + list(cast.values()):
+        look["region"] = region
     log(f"[Scene3D] plan: {len(scenes)} sentences ({n_llm} storyboarded by the LLM), {len(shots)} shots, "
-        f"{len(places)} places: {', '.join(places)}; {len(catalogue.locked(posts))} locked by the no-repeat rule")
+        f"{len(places)} places ({region}): {', '.join(places)}; {len(catalogue.locked(posts))} locked by the no-repeat rule")
     return {"scenes": scenes, "shots": shots, "places": places, "cast": cast, "duration": duration, "convicted": convicted,
-            "tokens": toks, "seed": seed}
+            "tokens": toks, "seed": seed, "region": region}
 
 
 def _split_villains(scenes):
@@ -497,7 +591,7 @@ def _looks(names, sentences, scenes, posts, seed, rnd):
 
 def _shots(scenes, times, rnd):
     """Beats -> timed shots. Also gives every scene the actors/props lists the gate reads."""
-    cam, shots, cast, num, last_actors = _Camera(rnd), [], {}, 0, []
+    cam, shots, cast, num, last_actors, last_place = _Camera(rnd), [], {}, 0, [], None
     for si, sc in enumerate(scenes):
         a, b = sc["span"]
         # a beat needs room for a shot; one that has none folds into its neighbour
@@ -515,6 +609,8 @@ def _shots(scenes, times, rnd):
             tc = times[bt["cue"]]
             if bt["clue"]:
                 num += 1
+                if bt["place"] != last_place:       # nobody follows a close-up into a place they were not in
+                    last_actors = []
                 stop = t1 if t1 - t0 <= 2.6 or not last_actors else min(t1 - SHOT_MIN, t0 + 2.0)
                 shots.append({"t0": t0, "t1": stop, "scene": si, "place": bt["place"], "kind": "insert", "move": "in", "actors": [],
                               "clue": {"name": bt["clue"], "tag": bt["tag"], "num": num}})
@@ -527,7 +623,7 @@ def _shots(scenes, times, rnd):
                 actors = bt["actors"]
                 for x in actors:
                     sc["actors"].append({"role": x["role"], "action": x["action"], "cue": bt["cue"], "t": tc})
-                last_actors = actors
+                last_actors, last_place = actors, bt["place"]
             for x in actors:
                 cast.setdefault(x["id"], {"role": x["role"]})
             for j, (u0, u1) in enumerate(_pieces(t0, t1, times, bt["cue"], end)):

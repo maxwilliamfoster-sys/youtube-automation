@@ -29,22 +29,22 @@ def words(script, wps=2.6):
     return [{"word": w, "start": i / wps, "end": (i + 0.9) / wps} for i, w in enumerate(script.split())]
 
 
-def make(script, posts=(), llm=None, title="t"):
+def make(script, posts=(), llm=None, title="t", where=""):
     dur = len(script.split()) / 2.6 + 0.5
     old = planner._llm
     if llm is not None:
         planner._llm = llm
     try:
-        return planner.plan(script, words(script), dur, title=title, use_llm=llm is not None, log=lambda *a: None, posts=list(posts))
+        return planner.plan(script, words(script), dur, title=title, use_llm=llm is not None, log=lambda *a: None, posts=list(posts), where=where)
     finally:
         planner._llm = old
 
 
 class NoRepeat(unittest.TestCase):
-    def run_posts(self, n, llm=None):
+    def run_posts(self, n, llm=None, where=""):
         posts = []
         for i in range(n):
-            pl = make(SCRIPTS[i % len(SCRIPTS)], posts, llm, title=f"case {i}")
+            pl = make(SCRIPTS[i % len(SCRIPTS)], posts, llm, title=f"case {i}", where=where)
             recent = {p["name"] for post in posts[-catalogue.LOCK_POSTS:] for p in post["places"]}
             self.assertFalse(recent & set(pl["places"]), f"post {i} repeats {recent & set(pl['places'])}")
             for name, p in pl["places"].items():
@@ -55,8 +55,10 @@ class NoRepeat(unittest.TestCase):
         return posts
 
     def test_eighty_posts_in_a_row_with_rules(self):
-        posts = self.run_posts(80)
-        self.assertGreater(len({p["name"] for x in posts for p in x["places"]}), 35)
+        # British cases have the whole set; abroad the British-only streets are left out (setting.py)
+        for where, least in (("Leeds, England", 35), ("Ohio, United States", 30), ("Sri Lanka", 27)):
+            posts = self.run_posts(80, where=where)
+            self.assertGreater(len({p["name"] for x in posts for p in x["places"]}), least, where)
 
     def test_an_llm_that_always_asks_for_the_same_places_is_refused(self):
         def stubborn(title, sentences, places):

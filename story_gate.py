@@ -31,7 +31,7 @@ Platform rules: {policy}
 Block ONLY for something concrete that would get the finished video blocked:
 - story: the script, caption or cards break a platform rule above, contradict each other, or make no sense to someone who hears them once. Always block words that say or hint that a particular person did it when the script does not say a court convicted them ("everyone knew his neighbour did it"), even without a name.
 - caption: the caption, opening card or closing card says or assumes something the narration does not say (a caption asking how police missed the body at the farm, when it was never found there), or is lurid about a real death. An open question is fine.
-- pictures: a planned picture contradicts its sentence, belongs to a different story, shows the victim as alive and present at a moment when they are already dead, makes a person who was not convicted look guilty, or uses the same character (same name in the list, such as "man") for two different people when one of them is the culprit. Most of the pictures must follow what is being said.
+- pictures: a planned picture contradicts its sentence, belongs to a different story, shows a place that could only be in another country than the one the case happened in, puts somebody in the costume of a job that nobody in the narration has (a builder, a nurse or a robed judge standing in the evidence store), changes the main person into somebody else halfway, shows the victim as alive and present at a moment when they are already dead, makes a person who was not convicted look guilty, or uses the same character (same name in the list, such as "man") for two different people when one of them is the culprit. Most of the pictures must follow what is being said.
 
 Do NOT block for: a place that is only close to the real one (the set list is limited), simple or repeated actions, an object shown on its own, style, a violent death that is only stated as a fact, an unsolved case, or accuracy (the facts were checked already).
 
@@ -103,7 +103,7 @@ def review(story, pictures, context, log=print):
     import upload_gate
     system = PROMPT.format(today=f"{datetime.now(timezone.utc):%d %B %Y}", context=context,
                            policy=upload_gate.POLICY_BRIEF["tiktok"])
-    user = (f"Caption: {full_caption(story)}\nOpening card: {story.get('hook') or '-'}\n"
+    user = (f"Where it happened: {story.get('location') or 'not given'}\nCaption: {full_caption(story)}\nOpening card: {story.get('hook') or '-'}\n"
             f"Closing card: {story.get('cta') or '-'}\n\nNarration"
             + (f" and planned pictures:\n{pictures}" if pictures else f":\n{story.get('script', '')}"))
     for _ in range(2):
@@ -129,6 +129,7 @@ def check(story, style, context, ledger=None, log=print):
     Returns {"ok", "problem", "reasons", "reviewed"}."""
     log(f"[StoryGate] Checking '{story.get('case_name') or story.get('title')}' before making anything...")
     story.pop("storyboard", None)
+    where = story.get("location") or ""
     board, pictures, feedback, boards, reworded = None, "", "", 0, False
     while True:
         bad = word_problems(story, ledger)
@@ -138,9 +139,9 @@ def check(story, style, context, ledger=None, log=print):
         if style == "scene3d" and board is None:
             from scene3d import planner
             boards += 1
-            board = planner.make_storyboard(story["script"], title=story["title"], feedback=feedback, log=log)
+            board = planner.make_storyboard(story["script"], title=story["title"], feedback=feedback, log=log, where=where)
             seconds = len(story["script"].split()) / WORDS_PER_SECOND
-            pictures = describe(planner.plan(story["script"], [], seconds, title=story["title"], storyboard=board, log=log))
+            pictures = describe(planner.plan(story["script"], [], seconds, title=story["title"], storyboard=board, log=log, where=where))
         res = review(story, pictures, context, log)
         why = "; ".join(res["reasons"])[:600]
         if res["problem"] == "pictures" and boards < STORYBOARD_TRIES:

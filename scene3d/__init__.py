@@ -8,13 +8,14 @@ comes back until at least six other posts have gone by.
     catalogue.remember(plan, title)          # only after it has really been posted
 
 catalogue.py  the locations, their story words and the no-repeat memory
+setting.py    which country it happened in, and what does not belong there
 planner.py    script -> storyboard -> timed shot list
 render.py     shot list -> video (three.js in headless Chrome)
 web/          core.js drawing kit, people.js, props.js, places.js, stage.js (the director)
 """
 import os
 
-from . import catalogue, planner, qc, render  # noqa: F401
+from . import catalogue, planner, qc, render, setting  # noqa: F401
 
 CAPTION_POSITION = 0.70     # captions sit under the action, like the 3D shorts viewers know
 CAPTION_SIZE = 74
@@ -39,9 +40,9 @@ def spec(plan, zones):
 
 
 def make_background(script, word_timings, duration, out_path, title="", use_llm=True, log=print,
-                    hook_text="", cta_text="", case_tag="", posts=None, storyboard=None):
+                    hook_text="", cta_text="", case_tag="", posts=None, storyboard=None, where=""):
     """Plan + render. Returns (bg_path, plan). storyboard: the one story_gate.py approved."""
-    pl = planner.plan(script, word_timings, duration, title=title, use_llm=use_llm, log=log, posts=posts, storyboard=storyboard)
+    pl = planner.plan(script, word_timings, duration, title=title, use_llm=use_llm, log=log, posts=posts, storyboard=storyboard, where=where or "")
     pl["zones"] = text_zones(duration, hook_text, cta_text, case_tag)
     fps = int(os.environ.get("SCENE3D_FPS", render.FPS))
     pl["held"], pl["wrong"], pl["fps"] = [], [], fps

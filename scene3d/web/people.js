@@ -3,7 +3,7 @@
 import { T, INK, rng, clamp, smooth, lerp, mix, mesh, box, cyl, ball, group, toon, canvasTex, mapped } from './core.js';
 
 const CREAM = '#fff6e6';
-const HAIRS = ['#3b2a20', '#6b4226', '#1f1a24', '#a8642e', '#d8b25c', '#8a3f24'];
+const HAIRS = ['#3b2a20', '#6b4226', '#1f1a24', '#a8642e', '#d8b25c', '#8a3f24'], DARK_HAIRS = ['#3b2a20', '#2a1e1a', '#1f1a24'];
 const SHIRTS = ['#d9573f', '#2f7fb8', '#3f9a6a', '#e0a02e', '#8a5ac9', '#2f9da3', '#c85a8f', '#e8763a', '#5a6fb0', '#b0483a'];
 const TROUSERS = ['#2f3a5c', '#4a3a34', '#3a4a44', '#5a5264', '#27304a'];
 
@@ -22,9 +22,16 @@ export const ROLES = {
   nurse: { f: 1, shirt: '#4aa0c0', legs: '#4aa0c0' },
   soldier: { shirt: '#6a7348', legs: '#565c3c', hat: 'beret' },
   sailor: { shirt: '#27406e', legs: '#e8e8e8', hat: 'beanie' },
+  priest: { shirt: '#23222e', coat: 1, legs: '#1c1a26', collar: 1 },
   clerk: { shirt: '#e8e0d0', tie: '#2f5f8a', legs: '#3a3a4a', glasses: 1 },
   shadow: { shirt: '#17142a', legs: '#17142a', head: '#17142a', shadow: 1, hat: 'trilby', hatColor: '#0f0d1e' },
   convict: { shirt: '#e8742a', legs: '#e8742a' },
+};
+
+// Court dress is British: elsewhere a judge has a plain black robe and a lawyer a dark suit.
+const ABROAD = {
+  judge: { shirt: '#23222e', robe: 1, old: 1 },
+  lawyer: { shirt: '#2f3650', coat: 1, legs: '#27304a', tie: '#8a2f2f' },
 };
 
 // ---------- faces ----------
@@ -108,7 +115,8 @@ function hair(st, R, hatOn) {
   if (st.hairStyle === 'bob') for (const s of [-1, 1]) g.add(ball(0.12, c, { x: s * 0.26, y: -0.06, z: -0.02, sy: 1.6, line: 0.8 }));
   if (st.hairStyle === 'bun') g.add(ball(0.13, c, { y: 0.32, z: -0.14 }));
   if (st.hairStyle === 'pony') g.add(ball(0.11, c, { y: 0.02, z: -0.4, sy: 2.1 }));
-  if (st.hairStyle === 'tuft' && !hatOn) for (let i = 0; i < 4; i++) { const s = cyl(0.005, 0.06, 0.17, c, { x: -0.1 + i * 0.065, y: 0.27, z: 0.08, seg: 8, line: 0.7 }); s.rotation.z = 0.5 - i * 0.3; s.rotation.x = 0.35; g.add(s); }
+  // swept-back tufts, round and lying on the head: upright spikes looked like a crown
+  if (st.hairStyle === 'tuft' && !hatOn) for (let i = 0; i < 3; i++) { const s = ball(0.13, c, { x: -0.1 + i * 0.1, y: 0.255 - Math.abs(i - 1) * 0.015, z: 0.1 - i * 0.03, sx: 0.9, sy: 0.5, sz: 1.25, line: 0.7 }); s.rotation.z = 0.3 - i * 0.3; s.rotation.x = 0.35; g.add(s); }
   if (st.hairStyle === 'side' && !hatOn) { const s = ball(0.16, c, { x: 0.07, y: 0.25, z: 0.13, sy: 0.55, sx: 1.5 }); s.rotation.z = -0.25; g.add(s); }
   return g;
 }
@@ -142,12 +150,12 @@ let nextStyle = 0;
 const HANGS = new Set(['bag', 'suitcase', 'backpack']), LOW = new Set(['hold', 'talk', 'think', 'nod', 'knock', 'slam', 'sneak']);
 
 export class Person {
-  constructor(role, seed) {
-    const d = ROLES[role] || {}, R = rng('person' + seed);
+  constructor(role, seed, region) {
+    const d = (region === 'uk' ? null : ABROAD[role]) || ROLES[role] || {}, R = rng('person' + seed);
     this.role = role; this.R = R; this.phase = R.f(0, 10);
     const st = this.st = {
       id: nextStyle++, f: !!d.f, old: !!d.old, shadow: !!d.shadow, glasses: d.glasses || R.chance(d.old ? 0.6 : 0.16),
-      hair: d.old ? R.pick(['#d9d6d0', '#b8b4b0', '#eeeae2']) : R.pick(HAIRS),
+      hair: d.old ? R.pick(['#d9d6d0', '#b8b4b0', '#eeeae2']) : R.pick(region === 'warm' ? DARK_HAIRS : HAIRS),
       hairStyle: d.f ? (d.old ? R.pick(['bun', 'bob']) : R.pick(['long', 'bob', 'bun', 'pony'])) : d.old ? R.pick(['bald', 'side']) : R.pick(['tuft', 'side', 'side', 'tuft']),
     };
     if (!st.f && !st.shadow && role !== 'judge') { const k = R(); st.beard = k < 0.16; st.tash = !st.beard && k < (d.old ? 0.6 : 0.34); }
@@ -166,6 +174,7 @@ export class Person {
     if (d.badge) this.body.add(ball(0.035, '#f0c040', { x: 0.085, y: 0.4, z: 0.165, line: 0.5 }), box(0.05, 0.09, 0.03, INK, { x: -0.09, y: 0.33, z: 0.17, line: 0.4 }), cyl(0.2, 0.2, 0.05, '#12101e', { y: 0.12, seg: 22, line: 0.4 }));
     if (d.tie) { const t = box(0.05, 0.24, 0.02, d.tie, { y: 0.24, z: fz - 0.03, line: 0.5 }); t.rotation.x = -0.12; this.body.add(t); }
     if (d.coat) { for (const s of [-1, 1]) { const l = box(0.075, 0.2, 0.02, mix(shirt, '#ffffff', 0.18), { x: s * 0.06, y: 0.34, z: fz - 0.045, line: 0.4 }); l.rotation.z = s * -0.32; l.rotation.x = -0.15; this.body.add(l); } for (let i = 0; i < 2; i++) this.body.add(ball(0.018, INK, { x: 0.03, y: 0.18 - i * 0.12, z: fz + 0.005 + i * 0.008, line: 0 })); }
+    if (d.collar) this.body.add(cyl(0.118, 0.135, 0.055, '#fffdf6', { y: 0.535, seg: 22, line: 0.5 }), box(0.07, 0.05, 0.02, '#fffdf6', { y: 0.47, z: 0.135, line: 0.5 }));
     if (d.apron) this.body.add(box(0.25, 0.36, 0.03, d.apron, { y: 0.02, z: 0.18, line: 0.6 }));
     if (d.vest) for (const y of [0.2, 0.33]) this.body.add(cyl(0.205, 0.205, 0.035, '#f4f4d0', { y, seg: 22, line: 0, glow: 0.25 }));
     if (!d.shirt && R.chance(0.35)) for (let i = 0; i < 2; i++) this.body.add(cyl(0.196 - i * 0.006, 0.197 - i * 0.006, 0.05, mix(shirt, '#ffffff', 0.55), { y: 0.2 + i * 0.13, seg: 22, line: 0 }));
@@ -177,7 +186,7 @@ export class Person {
     if (st.shadow) { this.faceMat.emissive = new T.Color('#ffffff'); }
     this.face = new T.Mesh(new T.SphereGeometry(HR * 1.025, 24, 18, Math.PI / 2 - a, 2 * a, Math.PI / 2 - a, 2 * a), this.faceMat);
     this.face.scale.set(1.04, 0.98, 0.99); this.face.renderOrder = 2; this.head.add(this.face);
-    const hatOn = d.hat || (!st.f && !d.shirt && R.chance(0.1) ? 'beanie' : null);
+    const hatOn = d.hat || (!st.f && !d.shirt && R.chance(0.1) && region !== 'warm' ? 'beanie' : null);
     if (!st.shadow && hatOn !== 'wig') this.head.add(hair(st, R, !!hatOn));
     if (hatOn) { const h = hat(hatOn, d.hatColor || (hatOn === 'beanie' ? R.pick(SHIRTS) : null)); h.position.y = hatOn === 'wig' ? 0 : 0.085; h.rotation.x = hatOn === 'wig' ? 0 : -0.06; this.head.add(h); }
     // limbs

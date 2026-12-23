@@ -110,7 +110,8 @@ INDOOR = {"courtroom", "jury_room", "prison_cell", "prison_wing", "forensic_lab"
 # Used when a sentence names no place at all, so plain narration still travels.
 NEUTRAL = ["village_green", "high_street", "park_pond", "library", "cafe", "seaside_prom", "terrace_street", "map_room",
            "market_square", "detectives_office", "river_bridge", "print_room", "city_street", "records_archive", "canal",
-           "rail_platform", "churchyard", "bus_stop", "country_lane", "hay_field", "police_front", "open_office"]
+           "rail_platform", "churchyard", "bus_stop", "country_lane", "hay_field", "police_front", "open_office",
+           "hotel_lobby", "restaurant", "museum", "car_park", "theatre"]
 TIMES = ("day", "golden", "overcast", "dusk", "night", "dawn")
 WEATHER_WORDS = [("snow", r"snow\w*|blizzard|frozen|freezing"), ("rain", r"rain\w*|storm\w*|wet|flood\w*|downpour"),
                  ("fog", r"fog\w*|mist\w*")]

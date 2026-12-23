@@ -259,7 +259,7 @@ def _generate_one() -> tuple:
                 import scene3d
                 video_composer.TEXT_LAYOUT = scene3d.composer_layout()
                 cartoon_bg, plan = scene3d.make_background(story["script"], heard, tts["duration"], bg_file,
-                                                           storyboard=story.get("storyboard"), **args)
+                                                           storyboard=story.get("storyboard"), where=story.get("location"), **args)
                 story["places"] = plan["places"]      # saved by _remember_places once really posted
             else:
                 import cartoon
@@ -680,7 +680,7 @@ def _visual_context(style="") -> str:
     if C.VISUAL_STYLE == "cartoon" and style == "scene3d":
         return ("BuriedCasefiles: calm, factual true-crime shorts about real cases. An AI narrator reads "
                 "the script while original toon-shaded 3D cartoon scenes act out each sentence as it is spoken: "
-                "round-headed cartoon characters (detectives, police, a judge, ordinary people) in invented places "
+                "round-headed cartoon characters (detectives, police, a judge, a priest, ordinary people) in invented places "
                 "such as a harbour, a pub, a library or a courtroom, filmed from many angles, with close-ups of "
                 "single objects beside a numbered yellow evidence marker and sometimes a short paper tag. "
                 "Real people are never drawn realistically; an unidentified or convicted culprit is a faceless "
