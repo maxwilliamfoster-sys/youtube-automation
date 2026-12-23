@@ -103,15 +103,15 @@ PLACES = {
     # abroad: setting.LOCAL says which part of the world each belongs to
     "suburb_street": r"street|neighbou?r\w*|houses?|lived|home|family|suburb\w*|driveway|quiet|road|community",
     "main_street": r"town|main street|shops?|stores?|walk\w*|downtown|locals?|residents?|busy|sheriff|county",
-    "roadside_motel": r"motels?|hotels?|rooms?|checked in|guests?|highway|stayed|overnight|drifter",
+    "roadside_motel": r"motels?|hotels?|checked in|guests?|overnight|drifter",
     "diner": r"diner|cafe|coffee|breakfast|waitress|restaurant|meal|lunch|bar",
     "veranda_street": r"street|town|neighbou?r\w*|houses?|lived|home|family|suburb\w*|quiet|road|locals?|community|residents?",
     "gum_tree_track": r"bush|outback|track|trail|remote|woods?|forest|hik\w*|camp\w*|backpackers?|national park|wilderness|dirt road",
     "old_town_square": r"town|square|market|cafe|crowd|tourists?|village|centre|center|locals?|residents?|community",
     "tram_street": r"city|streets?|flat|apartments?|tram|neighbou?r\w*|lived|home|busy|road|downtown|capital",
     "lantern_street": r"city|streets?|town|shops?|night|neighbou?r\w*|lived|home|busy|restaurant|bar|alley\w*|market|locals?",
-    "temple_garden": r"temple|shrine|garden|park|monks?|pray\w*|village|quiet|walk\w*|tourists?|vigil",
-    "paddy_field": r"fields?|farm\w*|village|villagers?|rural|countryside|crops?|rice|land|search\w*",
+    "temple_garden": r"temple|shrine|gardens?|park|monks?|pray\w*|vigil",
+    "paddy_field": r"fields?|farm\w*|village|villagers?|rural|countryside|crops?|rice|paddy",
     "bazaar_street": r"city|town|streets?|market|shops?|bazaar|crowd\w*|busy|traders?|traffic|bus(?:es)?|locals?",
     "bungalow_lane": r"village|villagers?|neighbou?r\w*|houses?|lived|home|family|lane|road|street|community|residents?|town",
     "plaza": r"town|square|plaza|church|crowd|city|market|protest\w*|locals?|residents?|community|centre|center|cathedral",
@@ -132,6 +132,16 @@ NEUTRAL = ["village_green", "high_street", "park_pond", "library", "cafe", "seas
            "market_square", "detectives_office", "river_bridge", "print_room", "city_street", "records_archive", "canal",
            "rail_platform", "churchyard", "bus_stop", "country_lane", "hay_field", "police_front", "open_office",
            "hotel_lobby", "restaurant", "museum", "car_park", "theatre"]
+# Places so particular that showing one says it is part of the story: only when the script gives a reason to be there.
+# name -> more words that do, on top of its own in PLACES ("" = none).
+DIGGING = r"dig|digging|buried|bury|excavat\w*"
+PARTICULAR = {"building_site": DIGGING, "farmyard": DIGGING, "allotment": DIGGING, "quarry": DIGGING + r"|cliffs?|cave\w*", "barn_inside": r"outbuilding",
+              "scrapyard": r"tip|rubbish|burnt[- ]out", "factory": r"factories|works|industrial", "warehouse": r"depot|industrial|cargo|goods|loot",
+              "garage_workshop": r"van|lorry|truck|cars|motorbike", "laundrette": "", "harbour": r"sea|ships?|yacht|trawler|sailors?|crew|captain|ashore|coastguard",
+              "ship_cabin": r"boats?|sea|trawler|sailors?|cruise|liner|vessel", "airfield": r"planes|flights|jet|airport|helicopter|air force|raf",
+              "airport_hall": r"airline|plane|jet|hijack\w*|extradit\w*", "bank_vault": r"banks?|jewel\w*|diamonds?|bullion", "campsite": r"woods?|forest|mountains?|outdoors",
+              "snow_field": r"ski\w*|avalanche|arctic|antarctic|mountains?",
+              "roadside_motel": "", "diner": "", "temple_garden": r"worship\w*|buddhis\w*", "paddy_field": "", "acacia_plain": r"savanna\w*|game reserve"}
 TIMES = ("day", "golden", "overcast", "dusk", "night", "dawn")
 WEATHER_WORDS = [("snow", r"snow\w*|blizzard|frozen|freezing"), ("rain", r"rain\w*|storm\w*|wet|flood\w*|downpour"),
                  ("fog", r"fog\w*|mist\w*")]
@@ -141,6 +151,13 @@ TIME_WORDS = [("night", r"midnight|night|darkness|\d+ ?pm|asleep|after dark"), (
 
 def says(pattern, text):
     return len({m.group(0).lower() for m in re.finditer(rf"\b(?:{pattern})\b", text, re.I)})
+
+
+def in_story(name, script):
+    """False when this is a particular place the script gives no reason to show."""
+    if name not in PARTICULAR:
+        return True
+    return says("|".join(p for p in (PLACES[name], PARTICULAR[name]) if p), script) > 0
 
 
 # ---------- memory ----------

@@ -121,6 +121,31 @@ class TheCostume(unittest.TestCase):
         self.assertEqual(roles(pl, 1)[:1], ["detective"])
 
 
+class ThePlaceIsInTheStory(unittest.TestCase):
+    """23 Dec 2026 sample: people near a station car park heard a woman shout, and were drawn on a building site."""
+    CASE = ("She stepped off a train and crossed the car park towards her Honda. Then came a chilling detail from witnesses nearby. "
+            "Around the time she vanished, people in the area heard a woman shouting.")
+
+    def test_a_place_the_story_never_mentions_is_not_used(self):
+        pl = plan(self.CASE, "Melbourne, Australia", {0: beat("car_park", "woman"), 1: beat("building_site", "man"), 2: beat("scrapyard", "woman2")})
+        self.assertEqual(set(pl["places"]), {"car_park"})
+        self.assertEqual(qc.check_match(pl), [])
+
+    def test_a_place_the_story_does_mention_is_kept(self):
+        for text, place in (("Two workers dug up the patio behind the house.", "building_site"), ("Police were digging behind the old shed for days.", "allotment"),
+                            ("His fishing boat was found drifting at dawn.", "harbour"), ("The gang hid the lorry in a warehouse outside town.", "warehouse")):
+            self.assertIn(place, plan(text, "Leeds", {0: beat(place, "man")})["places"], text)
+
+    def test_the_gate_blocks_it(self):
+        pl = plan(self.CASE, "Melbourne, Australia", {i: beat("car_park", "woman") for i in range(3)})
+        self.assertEqual(qc.check_match(pl), [])
+        pl["places"]["building_site"] = dict(pl["places"]["car_park"], name="building_site")
+        self.assertTrue(qc.check_match(pl))
+
+    def test_the_storyboard_ai_is_told(self):
+        self.assertIn("never mentions", planner.SYSTEM)
+
+
 class TheGate(unittest.TestCase):
     def bad(self, change):
         pl = plan(SCRIPT, WHERE)

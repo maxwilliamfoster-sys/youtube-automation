@@ -93,6 +93,8 @@ def check_match(plan):
     if region not in setting.REGIONS:
         return ["the country of the case is not known to the scenes, so the places could not be checked"]
     failures = [f"the {n.replace('_', ' ')} does not belong in the country of this case" for n in sorted(set(plan["places"]) & setting.banned(region, plan.get("zone") or ""))]
+    script = " ".join(plan["tokens"])
+    failures += [f"the {n.replace('_', ' ')} has nothing to do with this story" for n in sorted(plan["places"]) if not catalogue.in_story(n, script)]
     failures += [f"the {n.replace('_', ' ')} is drawn for the wrong country" for n, p in plan["places"].items() if p.get("region") != region]
     failures += [f"the {n.replace('_', ' ')} is dressed for the wrong country" for n, c in plan["cast"].items() if c.get("region") != region]
     for k, sc in enumerate(plan["scenes"]):
