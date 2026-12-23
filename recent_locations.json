@@ -1,0 +1,45 @@
+{
+ "posts": [
+  {
+   "title": "Vanishing Army Buses: The Vattuvagal Mystery",
+   "date": "2026-12-23",
+   "places": [
+    {
+     "name": "bus_stop",
+     "time": "golden",
+     "seed": "Vanishing Army Buses: The Vattuvagal Mystery#0/bus_stop"
+    },
+    {
+     "name": "church_inside",
+     "time": "night",
+     "seed": "Vanishing Army Buses: The Vattuvagal Mystery#0/church_inside"
+    },
+    {
+     "name": "post_office",
+     "time": "dusk",
+     "seed": "Vanishing Army Buses: The Vattuvagal Mystery#0/post_office"
+    },
+    {
+     "name": "detectives_office",
+     "time": "dawn",
+     "seed": "Vanishing Army Buses: The Vattuvagal Mystery#0/detectives_office"
+    },
+    {
+     "name": "river_bridge",
+     "time": "overcast",
+     "seed": "Vanishing Army Buses: The Vattuvagal Mystery#0/river_bridge"
+    },
+    {
+     "name": "newsroom",
+     "time": "day",
+     "seed": "Vanishing Army Buses: The Vattuvagal Mystery#0/newsroom"
+    },
+    {
+     "name": "evidence_store",
+     "time": "dawn",
+     "seed": "Vanishing Army Buses: The Vattuvagal Mystery#0/evidence_store"
+    }
+   ]
+  }
+ ]
+}

@@ -1,42 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-22T14:54:31+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "6695d0125395aad145bfff0896144faf65d44aa176988e18db5db8851f686373",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 50.8,
-    "lufs": -14.9,
-    "speech_match": 0.88,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-22T14:59:47+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12184,6 +12148,48 @@
      "limit": 7000,
      "requested": 7372,
      "predicted_tokens": 5220,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-23T11:00:31+00:00",
+   "platform": "tiktok",
+   "file": "Vanishing_Army_Buses_The_Vattuvagal_Myst_20261223_105923.mp4",
+   "sha256": "b74d0db011ee677ae463a3e1b9a4f590b85f65c563b2ba5a68f86afa14c339ec",
+   "head": "True crime: the Father Francis case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.783,
+   "report": {
+    "seconds": 41.03,
+    "lufs": -15.3,
+    "speech_match": 0.93,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3755,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7305,
+     "predicted_tokens": 5222,
      "stage": "fewer frames"
     }
    }
