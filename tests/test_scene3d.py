@@ -108,7 +108,7 @@ class Catalogue(unittest.TestCase):
             return fh.read()
 
     def test_every_place_is_drawn_and_listed(self):
-        js = self.read("places.js").split("const B = {")[1].split("export const PLACES")[0]
+        js = self.read("places.js").split("const B = {")[1].split("export const PLACES")[0] + self.read("abroad.js").split("export const ABROAD = {")[1]
         self.assertEqual(set(re.findall(r"^  (\w+)\(L\) \{", js, re.M)), set(catalogue.PLACES))
         self.assertTrue(catalogue.INDOOR <= set(catalogue.PLACES))
         self.assertTrue(set(catalogue.NEUTRAL) <= set(catalogue.PLACES))

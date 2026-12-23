@@ -78,7 +78,7 @@ class TheCountry(unittest.TestCase):
         posts = []
         for i in range(20):
             pl = plan(SCRIPT, WHERE, posts=posts)
-            self.assertFalse(set(pl["places"]) & (catalogue.locked(posts) | setting.banned("warm")))
+            self.assertFalse(set(pl["places"]) & (catalogue.locked(posts) | setting.banned("warm", "southasia")))
             posts.append({"title": str(i), "places": list(pl["places"].values())})
 
 

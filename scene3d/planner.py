@@ -465,9 +465,25 @@ def _pieces(t0, t1, times, a, b):
     return list(zip(cuts, cuts[1:] + [t1]))
 
 
-def free_places(posts, region):
-    """Places the no-repeat rule leaves open and that exist in this part of the world."""
-    return [n for n in catalogue.free(posts) if n not in setting.banned(region)]
+def free_places(posts, region, zone=""):
+    """Places the no-repeat rule leaves open and that exist in this part of the world, its own streets first."""
+    free = [n for n in catalogue.free(posts) if n not in setting.banned(region, zone)]
+    local = [n for n in free if n in setting.LOCAL]
+    plain = setting.PLAIN_TOWNS if set(local) & setting.TOWNS else ()
+    return local + [n for n in free if n not in local and n not in plain]
+
+
+def show_the_country(beat, sentence, free, state):
+    """A case abroad shows its own streets early: until it has, a beat standing somewhere its sentence
+    never named moves to a local street. Courts, cells, labs and graves stay what they are."""
+    local = [n for n in free if n in setting.TOWNS]
+    here = beat["place"]
+    if not local or set(state["places"]) & setting.TOWNS or here in local or beat["clue"] or not beat["actors"]:
+        return
+    if {a["role"] for a in beat["actors"]} & set(WORKPLACE) or any(a["action"] == "dig" for a in beat["actors"]):
+        return
+    if here is None or not catalogue.says(catalogue.PLACES[here], sentence):
+        beat["place"] = best_place(sentence, local) or local[0]
 
 
 def make_storyboard(script, title="", feedback="", log=print, posts=None, where=""):
@@ -475,7 +491,8 @@ def make_storyboard(script, title="", feedback="", log=print, posts=None, where=
     uses its rules. Needs no voice, so story_gate.py can check it before anything is made."""
     toks, spans = split_sentences(script)
     sentences = [" ".join(toks[a:b]) for a, b in spans]
-    free = free_places(catalogue.load() if posts is None else posts, setting.region(where, script))
+    region, zone = setting.region(where, script), setting.zone(where, script)
+    free = free_places(catalogue.load() if posts is None else posts, region, zone)
     raw = {}
     try:
         extra = {k: v for k, v in (("feedback", feedback), ("where", where)) if v}
@@ -495,8 +512,8 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
     memory (default: recent_locations.json). storyboard = one made earlier by make_storyboard():
     the same storyboard, title and memory always give the same pictures, whatever the timings."""
     posts = catalogue.load() if posts is None else posts
-    region = setting.region(where, script)
-    free = free_places(posts, region)
+    region, zone = setting.region(where, script), setting.zone(where, script)
+    free = free_places(posts, region, zone)
     toks, spans = split_sentences(script)
     times = align_times(toks, word_timings, duration)
     sentences = [" ".join(toks[a:b]) for a, b in spans]
@@ -510,6 +527,7 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
 
     neutral = [n for n in catalogue.NEUTRAL if n in free]
     rnd.shuffle(neutral)
+    neutral = [n for n in free if n in setting.TOWNS] + neutral      # plain narration abroad walks its own streets first
     state = {"place": None, "stay": 0, "places": [], "who": _first(WHO_RULES[-2:], script, "man"), "clues": [], "neutral": neutral, "lead": None}
     # keep one place free for the court when the story gets there: a judge must not end up standing in a field
     court = any(_first(WHO_RULES, s) in ("judge", "lawyer") for s in sentences) and any(n in free for n in WORKPLACE["judge"])
@@ -529,6 +547,7 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
         room = lambda p: p in free and (p in state["places"] or len(state["places"]) < limit(p))
         lead = next((x["role"] for bt in beats for x in bt["actors"][:1] if x["role"] in CIVILIANS), None)
         for bt in beats:
+            show_the_country(bt, sent, free, state)
             if bt["place"] is None:
                 bt["place"] = (best_place(sent, free) if bt is beats[0] and bt["actors"] else None) or state["place"] \
                     or best_place(script, free) or free[0]
@@ -556,10 +575,11 @@ def plan(script, word_timings, duration, title="", use_llm=True, log=print, post
     shots, cast = _shots(scenes, times, rnd)
     for look in list(places.values()) + list(cast.values()):
         look["region"] = region
+        look["zone"] = zone
     log(f"[Scene3D] plan: {len(scenes)} sentences ({n_llm} storyboarded by the LLM), {len(shots)} shots, "
-        f"{len(places)} places ({region}): {', '.join(places)}; {len(catalogue.locked(posts))} locked by the no-repeat rule")
+        f"{len(places)} places ({zone or region}): {', '.join(places)}; {len(catalogue.locked(posts))} locked by the no-repeat rule")
     return {"scenes": scenes, "shots": shots, "places": places, "cast": cast, "duration": duration, "convicted": convicted,
-            "tokens": toks, "seed": seed, "region": region}
+            "tokens": toks, "seed": seed, "region": region, "zone": zone}
 
 
 def _split_villains(scenes):

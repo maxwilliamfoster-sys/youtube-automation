@@ -85,7 +85,7 @@ export class Stage {
   place(id) {
     if (!this.places[id]) {
       const p = this.spec.places[id]; setWonk(p.seed);
-      const L = buildPlace(p.name, p.seed, p.time, p.weather, rng, p.region);
+      const L = buildPlace(p.name, p.seed, p.time, p.weather, rng, p.region, p.zone);
       L.root.visible = false; this.world.add(L.root); L.flames = []; L.sirens = [];
       L.root.traverse((o) => { if (o.userData.flame) L.flames.push(o); if (o.userData.siren) L.sirens.push(o); });
       this.places[id] = L;

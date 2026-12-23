@@ -124,8 +124,10 @@ export function boxGeo(w, h, d, wonk = 0.012) {
   g.computeVertexNormals();
   return g;
 }
-export const box = (w, h, d, color, o = {}) => mesh(boxGeo(w, h, d, o.wonk), color, { ...o, y: (o.y || 0) + (o.mid ? 0 : h / 2) });
-export const cyl = (r1, r2, h, color, o = {}) => mesh(new T.CylinderGeometry(r1, r2, h, o.seg || 16), color, { ...o, y: (o.y || 0) + (o.mid ? 0 : h / 2) });
+/** Remembers how far the middle is above the bottom, so Set3.add stands it on the ground instead of sinking it halfway. */
+const stand = (m, h, o) => { m.userData.lift = o.mid ? 0 : h / 2; return m; };
+export const box = (w, h, d, color, o = {}) => stand(mesh(boxGeo(w, h, d, o.wonk), color, { ...o, y: (o.y || 0) + (o.mid ? 0 : h / 2) }), h, o);
+export const cyl = (r1, r2, h, color, o = {}) => stand(mesh(new T.CylinderGeometry(r1, r2, h, o.seg || 16), color, { ...o, y: (o.y || 0) + (o.mid ? 0 : h / 2) }), h, o);
 export const ball = (r, color, o = {}) => { const m = mesh(new T.SphereGeometry(r, o.seg || 18, o.seg2 || 12), color, o); if (o.sy) m.scale.y = o.sy; if (o.sx) m.scale.x = o.sx; if (o.sz) m.scale.z = o.sz; return m; };
 export function group(...kids) { const g = new T.Group(); kids.flat().forEach((k) => k && g.add(k)); return g; }
 export function put(o, x = 0, y = 0, z = 0, ry = 0, s = 1) { o.position.set(x, y, z); o.rotation.y = ry; o.scale.multiplyScalar(s); return o; }
@@ -214,7 +216,7 @@ export function panel(w, h, name, color, o = {}) {
 export function tbox(w, h, d, name, color, o = {}) {
   const g = boxGeo(w, h, d, o.wonk), uv = g.attributes.uv, m = o.metres || 2, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
   for (let i = 0; i < uv.count; i++) { const f = dims[Math.floor(i / 4)]; uv.setXY(i, uv.getX(i) * f[0] / m, uv.getY(i) * f[1] / m); }
-  return mesh(g, '#ffffff', { ...o, y: (o.y || 0) + (o.mid ? 0 : h / 2), mat: mapped(tex(name, color, o.seed, o.c2)) });
+  return stand(mesh(g, '#ffffff', { ...o, y: (o.y || 0) + (o.mid ? 0 : h / 2), mat: mapped(tex(name, color, o.seed, o.c2)) }), h, o);
 }
 
 /** A drawn sign or sheet of paper: draw(g, w, h) on a canvas, as a w x h metre panel. */

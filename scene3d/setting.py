@@ -10,6 +10,39 @@ UK_ONLY = {"terrace_street", "phone_box_corner", "village_green", "allotment", "
 NOT_WARM = {"pub", "moor", "snow_field", "country_lane", "hay_field", "pine_trail", "barn_inside"}
 REGIONS = ("uk", "warm", "west", "any")
 
+# Places built for one part of the world (web/abroad.js) -> the zones they belong to. Never offered anywhere else.
+LOCAL = {
+    "suburb_street": {"america"}, "main_street": {"america"}, "roadside_motel": {"america"}, "diner": {"america"},
+    "veranda_street": {"aus"}, "gum_tree_track": {"aus"},
+    "old_town_square": {"europe"}, "tram_street": {"europe"},
+    "lantern_street": {"eastasia"}, "temple_garden": {"eastasia"},
+    "paddy_field": {"eastasia", "southasia", "seasia"}, "bazaar_street": {"southasia", "seasia"},
+    "bungalow_lane": {"southasia", "seasia", "latin", "carib", "africa"},
+    "plaza": {"latin"}, "painted_street": {"latin"},
+    "souk_lane": {"mideast"}, "old_city": {"mideast"},
+    "roadside_market": {"africa"}, "acacia_plain": {"africa"},
+}
+TOWNS = {"suburb_street", "main_street", "veranda_street", "old_town_square", "tram_street", "lantern_street", "bazaar_street",
+         "bungalow_lane", "plaza", "painted_street", "souk_lane", "old_city", "roadside_market"}
+PLAIN_TOWNS = {"high_street", "market_square"}      # give way to a local street whenever one is free
+# Zone of a country's name. America is what is left of _WEST, so a new state only has to be added there.
+_ZONES = (
+    ("aus", r"new south wales|australian?|queensland|tasmania|sydney|melbourne|perth, western|new zealand|NSW|VIC|QLD|TAS"),
+    ("eastasia", r"japan|japanese|south korean?|china|chinese|hong kong|taiwan"),
+    ("europe", r"france|french|germany?|spain|spanish|portugal|portuguese|italy|italian|sicily|netherlands|dutch|belgi\w+|switzerland|swiss|austrian?|"
+               r"sweden|swedish|norway|norwegian|denmark|danish|finland|finnish|iceland|poland|polish|czech\w*|slovakia|hungar\w+|romanian?|bulgarian?|"
+               r"greece|greek|croatian?|serbian?|ukrain\w+|russian?|soviet"),
+    ("southasia", r"sri lankan?|indian?|pakistani?|bangladeshi?|nepal|maldives"),
+    ("seasia", r"thailand|thai|vietnam\w*|cambodian?|laos|malaysian?|singapore|indonesian?|bali|philippines|filipino|burma|myanmar"),
+    ("carib", r"jamaican?|haiti|bahamas|barbados|trinidad|bermuda|aruba"),
+    ("latin", r"mexic\w+|guatemalan?|honduras|el salvador|nicaragua|costa rica|panama|colombian?|venezuelan?|ecuador|peru\w*|brazil\w*|bolivia|paraguay|"
+              r"uruguay|argentin\w+|chile|cuban?|puerto rico|dominican republic"),
+    ("africa", r"nigerian?|ghana|kenyan?|ugandan?|tanzania|zambia|zimbabwe|south african?|mozambique|namibia|botswana|ethiopian?|somalia|sudan|rwandan?|congo|"
+               r"cameroon|senegal"),
+    ("mideast", r"egypt\w*|morocc\w+|algerian?|tunisia|libyan?|israel|palestin\w+|lebanon|syrian?|iraqi?|iran\w*|jordanian|saudi arabia|yemen|dubai|"
+                r"emirates|qatar|kuwait|turkey|turkish"),
+)
+
 # Looked for in this order: "Birmingham, Alabama" and "London, Ontario" are not in Britain, "New Mexico" is not Mexico.
 _WEST = (r"new england|new mexico|new south wales|united states|u\.?s\.?a|u\.s\.|america|alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|"
          r"florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|"
@@ -41,28 +74,46 @@ _STATE_CODE = re.compile(r",\s*(?!UK\b|NI\b|GB\b)([A-Z]{2}|NSW|VIC|QLD|TAS)\b(?!
 
 def _find(text):
     text = re.sub(r"\(.*?\)", " ", text) + " " + " ".join(re.findall(r"\((.*?)\)", text))      # the main name first, brackets after
-    hits = [(m.start(1), m.end(1), "west") for m in _STATE_CODE.finditer(text)]
+    hits = [(m.start(1), m.end(1), "west", m.group(1)) for m in _STATE_CODE.finditer(text)]
     for name, pats in (("west", _WEST), ("warm", _WARM), ("uk", _UK)):
         for m in re.finditer(rf"(?<![\w-])(?:{pats})(?!\w)", text, re.I):
             if m.group(0)[0].isupper():      # a country is written with a capital: "polish" and "turkey" are not places
-                hits.append((m.start(), m.end(), name))
+                hits.append((m.start(), m.end(), name, m.group(0)))
     return hits
+
+
+def _word_zone(name, word):
+    if name in ("uk", "any"):
+        return ""
+    return next((z for z, p in _ZONES if re.fullmatch(p, word, re.I)), "america" if name == "west" else "")
 
 
 def region(where, script=""):
     """Where the case happened. The case's own location decides; the script only when there is none."""
+    return _settle(where, script)[0]
+
+
+def zone(where, script=""):
+    """The part of the world whose own streets are drawn (a key in LOCAL), "" for Britain or when nobody says."""
+    return _settle(where, script)[1]
+
+
+def _settle(where, script):
     for text, is_place in ((str(where or ""), True), (str(script or ""), False)):
         hits = _find(text)
         if not hits:
             continue
         if is_place:                         # "Boston, Lincolnshire": the last, widest name wins, unless it is inside a longer one
             hits = [h for h in hits if not any(o[0] <= h[0] and h[1] <= o[1] and o != h and o[1] - o[0] > h[1] - h[0] for o in hits)]
-            return max(hits)[2]
+            return max(hits)[2], _word_zone(*max(hits)[2:])
         names = [h[2] for h in hits]         # in a story the place named most often wins, the first one on a tie
-        return max(names, key=lambda n: (names.count(n), -names.index(n)))
-    return "any"
+        reg = max(names, key=lambda n: (names.count(n), -names.index(n)))
+        zones = [_word_zone(*h[2:]) for h in hits if h[2] == reg]
+        return reg, max(zones, key=lambda z: (zones.count(z), -zones.index(z)))
+    return "any", ""
 
 
-def banned(reg):
+def banned(reg, zone=""):
     """Places that would look wrong in this part of the world."""
-    return set() if reg == "uk" else UK_ONLY | (NOT_WARM if reg == "warm" else set())
+    foreign = {n for n, zones in LOCAL.items() if zone not in zones}
+    return foreign if reg == "uk" else foreign | UK_ONLY | (NOT_WARM if reg == "warm" else set())
