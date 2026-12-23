@@ -1,78 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-22T14:59:47+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "6695d0125395aad145bfff0896144faf65d44aa176988e18db5db8851f686373",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 50.8,
-    "lufs": -14.9,
-    "speech_match": 0.88,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
-   "checked_at": "2026-10-22T15:05:04+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "6695d0125395aad145bfff0896144faf65d44aa176988e18db5db8851f686373",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 50.8,
-    "lufs": -14.9,
-    "speech_match": 0.88,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-22T15:10:20+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12190,6 +12118,92 @@
      "limit": 7000,
      "requested": 7305,
      "predicted_tokens": 5222,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-23T17:15:41+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "57f963a8b5da02b6c3c87b52d6be3346f6d60197daa4d29a674f3db27e955902",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.593,
+   "report": {
+    "seconds": 32.83,
+    "lufs": -15.1,
+    "speech_match": 0.93,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 5,
+    "tokens": 3924,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7271,
+     "predicted_tokens": 5197,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-23T17:53:04+00:00",
+   "platform": "tiktok",
+   "file": "Left_her_dog_behind_then_vanished_foreve_20261223_175156.mp4",
+   "sha256": "4b6472054abecfb649dfceef4bee39f4f879cdaf9681760aa6dfdaa0757c08ed",
+   "head": "Inside the Tina Baker case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.677,
+   "report": {
+    "seconds": 73.23,
+    "lufs": -15.1,
+    "speech_match": 0.96,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3840,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7427,
+     "predicted_tokens": 5292,
      "stage": "fewer frames"
     }
    }

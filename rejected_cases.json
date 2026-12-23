@@ -1,166 +1,4 @@
 {
- "Murders of Bibaa Henry and Nicole Smallman": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Murder of Mike Williams": {
-  "stage": "compliance",
-  "code": "banned",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Disappearance of Sarah MacDiarmid": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Murder of Shao Tong": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Murder of Renukaswamy": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Death of Linda Norgrove": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Murder of Riley Ann Sawyers": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Killing of Shani Louk": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Disappearance of Jessie Foster": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Murder of Olly Stephens": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Jordan Brown case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Murder of Renee and Andrew MacRae": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Murder of Ruth Marie Terry": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-12",
-  "strikes": 1
- },
- "Disappearance of Steven Clark": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Missing persons cases along U.S. Route 29 in Virginia": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Margaret Perry": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Julie Garciacelay": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murders of Karlie Pearce-Stevenson and Khandalyce Pearce": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Perry Cohen and Austin Stephanos": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Amy Yeary": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of John and Shelly Markley": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Death of Corrie McKeague": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Immaculate Basil": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Logan Schiendelman": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 2
- },
- "Murder of Robert Eric Wone": {
-  "stage": "prefilter",
-  "code": "active_proceedings",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Death of Luis Andres Colmenares": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murders of William Redmond and Helen Phelps": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
  "Murder of Rachel McLean": {
   "stage": "compliance",
   "code": "fyf_ineligible",
@@ -4775,12 +4613,6 @@
   "date": "2026-12-23",
   "strikes": 1
  },
- "Murders of Kate Bushell and Lyn Bryant": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-12-23",
-  "strikes": 1
- },
  "Murder of Lisa Rene": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4794,6 +4626,174 @@
   "strikes": 1
  },
  "Murder of Nikki Allan": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Disappearance of Etan Patz": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Best Bakery case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murders of Margaret and Seana Tapp": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murders of Kate Bushell and Lyn Bryant": {
+  "stage": "empty_script",
+  "code": "script_unusable",
+  "date": "2026-12-23",
+  "strikes": 2
+ },
+ "Death of Chan Yin-lam": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Killing of Inga Maria Hauser": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Lakhvinder Cheema": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Kidnapping of Debra Puglisi": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Romona Moore": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Esther Soper": {
+  "stage": "empty_script",
+  "code": "script_unusable",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Brenda Gerow": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Disappearance of Heather Elvis": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Zainab Ansari": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Aya Maasarwe": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Linda Goldstone": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Jodi Parrack": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Meredith Kercher": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Geeta and Sanjay Chopra kidnapping case": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Rhys Jones": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Disappearance of Sarah MacDiarmid": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Killing of Lizzie O'Neill": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Karmein Chan": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Sally Ann McGrath": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Disappearance of Steven Clark": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Bus 300 affair": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Garry Newlove": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Renee and Andrew MacRae": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-23",
+  "strikes": 1
+ },
+ "World's End Murders": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-12-23",

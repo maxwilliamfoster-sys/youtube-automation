@@ -40,6 +40,47 @@
      "seed": "Vanishing Army Buses: The Vattuvagal Mystery#0/evidence_store"
     }
    ]
+  },
+  {
+   "title": "Left her dog behind, then vanished forever.",
+   "date": "2026-12-23",
+   "places": [
+    {
+     "name": "farmyard",
+     "time": "golden",
+     "seed": "Left her dog behind, then vanished forever.#1/farmyard"
+    },
+    {
+     "name": "country_lane",
+     "time": "night",
+     "seed": "Left her dog behind, then vanished forever.#1/country_lane"
+    },
+    {
+     "name": "police_front",
+     "time": "day",
+     "seed": "Left her dog behind, then vanished forever.#1/police_front"
+    },
+    {
+     "name": "courtroom",
+     "time": "night",
+     "seed": "Left her dog behind, then vanished forever.#1/courtroom"
+    },
+    {
+     "name": "search_field",
+     "time": "overcast",
+     "seed": "Left her dog behind, then vanished forever.#1/search_field"
+    },
+    {
+     "name": "open_office",
+     "time": "dawn",
+     "seed": "Left her dog behind, then vanished forever.#1/open_office"
+    },
+    {
+     "name": "bank",
+     "time": "overcast",
+     "seed": "Left her dog behind, then vanished forever.#1/bank"
+    }
+   ]
   }
  ]
 }
