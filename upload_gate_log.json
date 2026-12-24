@@ -1,42 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-22T16:39:27+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "e744a633892c3162c86d9ca49ecde5dc860a961df3d8df46f8e1c7afa84b5fcd",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "video check could not run (…)"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": null,
-    "lufs": null,
-    "speech_match": 0.89,
-    "longest_freeze": null,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": null,
-    "ok": null,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-22T19:41:02+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12222,6 +12186,48 @@
      "limit": 7000,
      "requested": 7431,
      "predicted_tokens": 5295,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-24T20:15:56+00:00",
+   "platform": "tiktok",
+   "file": "His_SUV_Crashed_But_He_Vanished_Complete_20261224_201449.mp4",
+   "sha256": "e49f75e080e575b0291d53e54ed483a7d166f3303bca0f118cb6c27f5a160910",
+   "head": "True crime: the Bryce Laspisa case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.716,
+   "report": {
+    "seconds": 75.17,
+    "lufs": -15.0,
+    "speech_match": 0.93,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3872,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7441,
+     "predicted_tokens": 5296,
      "stage": "fewer frames"
     }
    }

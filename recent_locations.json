@@ -184,6 +184,47 @@
      "seed": "They Demanded Millions For The Wrong Woman#4/hay_field"
     }
    ]
+  },
+  {
+   "title": "His SUV Crashed But He Vanished Completely",
+   "date": "2026-12-24",
+   "places": [
+    {
+     "name": "petrol_station",
+     "time": "night",
+     "seed": "His SUV Crashed But He Vanished Completely#5/petrol_station"
+    },
+    {
+     "name": "suburb_street",
+     "time": "day",
+     "seed": "His SUV Crashed But He Vanished Completely#5/suburb_street"
+    },
+    {
+     "name": "pine_trail",
+     "time": "golden",
+     "seed": "His SUV Crashed But He Vanished Completely#5/pine_trail"
+    },
+    {
+     "name": "desert_road",
+     "time": "night",
+     "seed": "His SUV Crashed But He Vanished Completely#5/desert_road"
+    },
+    {
+     "name": "motorway",
+     "time": "dawn",
+     "seed": "His SUV Crashed But He Vanished Completely#5/motorway"
+    },
+    {
+     "name": "mountain_pass",
+     "time": "day",
+     "seed": "His SUV Crashed But He Vanished Completely#5/mountain_pass"
+    },
+    {
+     "name": "forensic_lab",
+     "time": "dawn",
+     "seed": "His SUV Crashed But He Vanished Completely#5/forensic_lab"
+    }
+   ]
   }
  ]
 }

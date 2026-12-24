@@ -1,34 +1,4 @@
 {
- "Murder of Jessie Davis": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Death of Andrew Sadek": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Peter Aston": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Porn Murders": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Disappearance of Lynne Schulze": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-14",
-  "strikes": 1
- },
  "Murder of Cissy Stuart": {
   "stage": "legal",
   "code": "unconvicted_suspect",
@@ -4505,12 +4475,6 @@
   "date": "2026-12-24",
   "strikes": 1
  },
- "Kidnapping of Heinrich Kreipe": {
-  "stage": "story_gate",
-  "code": "story_gate_other",
-  "date": "2026-12-24",
-  "strikes": 1
- },
  "Murder of Carol Lannen": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4796,6 +4760,42 @@
  "Pottery Cottage murders": {
   "stage": "prefilter",
   "code": "sexual_violence",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Death of Celine Cremer": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "DeBlase children murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Disappearance of John Favara": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Dikko affair": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Kidnapping of Heinrich Kreipe": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-12-24",
+  "strikes": 2
+ },
+ "Disappearance of Krystal Fraser": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
   "date": "2026-12-24",
   "strikes": 1
  }
