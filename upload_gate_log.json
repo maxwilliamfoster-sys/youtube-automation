@@ -1,42 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-22T15:20:53+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "6695d0125395aad145bfff0896144faf65d44aa176988e18db5db8851f686373",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 50.8,
-    "lufs": -14.9,
-    "speech_match": 0.88,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-22T16:39:27+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12216,6 +12180,48 @@
      "limit": 7000,
      "requested": 7454,
      "predicted_tokens": 5315,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-24T19:26:36+00:00",
+   "platform": "tiktok",
+   "file": "They_Demanded_Millions_For_The_Wrong_Wom_20261224_192447.mp4",
+   "sha256": "184fcb12d7d4672b688991efce88bdf908f608c5e2fa0e6208a57756e6a0cac4",
+   "head": "Muriel McKay: the full story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.679,
+   "report": {
+    "seconds": 72.43,
+    "lufs": -14.7,
+    "speech_match": 0.95,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3856,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7431,
+     "predicted_tokens": 5295,
      "stage": "fewer frames"
     }
    }

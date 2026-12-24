@@ -1,154 +1,4 @@
 {
- "Disappearance of Gus Lamont": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Tanya Moore and Tina Rodriguez": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Death of Niall Molloy": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Jun Lin": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Death of Ophélie Bretnacher": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Pottery Cottage murders": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Kidnapping of Mary Agnes Moroney": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Killing of Paul Byrne": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Jaswinder Kaur Sidhu": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Hall–Mills murder case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Heimnot Kassau": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Paddy Wilson and Irene Andrews": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Ann Ogilby": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Killing of Gabby Petito": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Handel family murders": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Cheryl Grimmer": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Vallow-Daybell murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Marsha Brantley": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Killing of Missy Bevers": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Jodi Jones": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Emanuel Jaques": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Elaine O'Hara": {
-  "stage": "legal",
-  "code": "invites_speculation",
-  "date": "2026-12-13",
-  "strikes": 2
- },
- "Atlanta murders of 1979–1981": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Kelly Ann Tinyes": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Jessie Earl": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
  "Murder of Jessie Davis": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4796,6 +4646,156 @@
  "Death of Jeannette DePalma": {
   "stage": "prescreen",
   "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Carol Wardell": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of April Jones": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Sandyford murder case": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Death of Jaryd Atadero": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Riley Ann Sawyers": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Olly Stephens": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Disappearance of Marita Verón": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Killing of Maria Colwell": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Hammersmith nude murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Michelle O'Keefe": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Hanna Lalango": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Assassination of Benazir Bhutto": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Death of Michael Rosenblum": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Clare Morrison": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Wineville Chicken Coop murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Shakilus Townsend": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Maxwell Confait": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Moorhouse Affair": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Killing of Jay Abatan": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Hall–Mills murder case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Disappearance of Suzanne Lyall": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Killing of Paul Byrne": {
+  "stage": "prescreen",
+  "code": "active_proceedings",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Kidnapping of Alan Johnston": {
+  "stage": "prescreen",
+  "code": "active_proceedings",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Jodi Jones": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Pottery Cottage murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
   "date": "2026-12-24",
   "strikes": 1
  }

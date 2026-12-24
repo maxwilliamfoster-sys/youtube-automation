@@ -153,6 +153,37 @@
      "seed": "Shotgun Mouth Inside Police Station: Mystery Unfolds#3/court_steps"
     }
    ]
+  },
+  {
+   "title": "They Demanded Millions For The Wrong Woman",
+   "date": "2026-12-24",
+   "places": [
+    {
+     "name": "terrace_street",
+     "time": "day",
+     "seed": "They Demanded Millions For The Wrong Woman#4/terrace_street"
+    },
+    {
+     "name": "records_archive",
+     "time": "night",
+     "seed": "They Demanded Millions For The Wrong Woman#4/records_archive"
+    },
+    {
+     "name": "phone_box_corner",
+     "time": "dusk",
+     "seed": "They Demanded Millions For The Wrong Woman#4/phone_box_corner"
+    },
+    {
+     "name": "jury_room",
+     "time": "dawn",
+     "seed": "They Demanded Millions For The Wrong Woman#4/jury_room"
+    },
+    {
+     "name": "hay_field",
+     "time": "day",
+     "seed": "They Demanded Millions For The Wrong Woman#4/hay_field"
+    }
+   ]
   }
  ]
 }
