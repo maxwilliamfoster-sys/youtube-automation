@@ -122,6 +122,37 @@
      "seed": "Hidden under the floorboards for 17 days.#2/back_alley"
     }
    ]
+  },
+  {
+   "title": "Shotgun Mouth Inside Police Station: Mystery Unfolds",
+   "date": "2026-12-24",
+   "places": [
+    {
+     "name": "control_room",
+     "time": "dusk",
+     "seed": "Shotgun Mouth Inside Police Station: Mystery Unfolds#3/control_room"
+    },
+    {
+     "name": "prison_gate",
+     "time": "dawn",
+     "seed": "Shotgun Mouth Inside Police Station: Mystery Unfolds#3/prison_gate"
+    },
+    {
+     "name": "high_street",
+     "time": "night",
+     "seed": "Shotgun Mouth Inside Police Station: Mystery Unfolds#3/high_street"
+    },
+    {
+     "name": "car_park",
+     "time": "overcast",
+     "seed": "Shotgun Mouth Inside Police Station: Mystery Unfolds#3/car_park"
+    },
+    {
+     "name": "court_steps",
+     "time": "golden",
+     "seed": "Shotgun Mouth Inside Police Station: Mystery Unfolds#3/court_steps"
+    }
+   ]
   }
  ]
 }

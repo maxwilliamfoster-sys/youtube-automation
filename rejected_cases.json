@@ -1,214 +1,4 @@
 {
- "Suitland murders": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Arthur Labinjo-Hughes": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Babes in the Wood murders (Pine Grove Furnace)": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Babes in the Wood murders (Brighton)": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Leigh Occhi": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Suzanne Lyall": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Deirdre Jacob": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Victoria Climbié": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Irene Garza": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Shirley Duguay": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of the Quinn brothers": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murders of Albert Alfonso and Paul Longworth": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Arlis Perry": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Hanna Lalango": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "DeBlase children murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Susan Powell": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Kristal Reisinger": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Kathleen Jo Henry": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Killing of Maria Colwell": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murders of Lisa Cash, Christy Cawley, and Chelsea Cawley": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Martha Jean Lambert": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Outreau case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Linda Cook": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Killing of JonBenét Ramsey": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Bobby Dunbar": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Claire Tiltman": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Wonderland murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Abigail Blagg": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Killing of Rosemary Nelson": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Hammersmith nude murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murders of Harold and Joey Pugh": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Jessica Keen": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Disappearance of Zach Ramsay": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Murder of Janine Balding": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-13",
-  "strikes": 1
- },
- "Death of Daniel Nolan": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-13",
-  "strikes": 1
- },
  "Disappearance of Gus Lamont": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4643,12 +4433,6 @@
   "date": "2026-12-23",
   "strikes": 1
  },
- "Murder of Esther Soper": {
-  "stage": "empty_script",
-  "code": "script_unusable",
-  "date": "2026-12-23",
-  "strikes": 1
- },
  "Murder of Brenda Gerow": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4700,12 +4484,6 @@
  "Murder of Rhys Jones": {
   "stage": "prefilter",
   "code": "minor_victim",
-  "date": "2026-12-23",
-  "strikes": 1
- },
- "Disappearance of Sarah MacDiarmid": {
-  "stage": "story_gate",
-  "code": "story_gate_other",
   "date": "2026-12-23",
   "strikes": 1
  },
@@ -4797,6 +4575,228 @@
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-12-23",
+  "strikes": 1
+ },
+ "Murder of Muriel McKay": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Disappearance of Sarah MacDiarmid": {
+  "stage": "prescreen",
+  "code": "active_proceedings",
+  "date": "2026-12-24",
+  "strikes": 2
+ },
+ "Murder of Lyn Bryant": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Paige Birgfeld": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Penmaenmawr Killings": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Killing of Jermaine Baker": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Graeme Thorne": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Sian O'Callaghan": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Esther Soper": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-12-24",
+  "strikes": 2
+ },
+ "Murder of Stephen Tibble": {
+  "stage": "quality",
+  "code": "low_accuracy",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Solange Grabenheimer": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Disappearances of Shaina Kirkpatrick and Shausha Henson": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Disappearance of the Ameen family": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Kidnapping of Heinrich Kreipe": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Carol Lannen": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Sophie Toscan du Plantier": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murders of Albert Alfonso and Paul Longworth": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Killing of James Patrick Ward": {
+  "stage": "prescreen",
+  "code": "gore",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Colonial Parkway murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Carteron murders": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Marine Boisseranc": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Killing of Kevin McDaid": {
+  "stage": "quality",
+  "code": "low_accuracy",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Arthur Labinjo-Hughes": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Disappearance of Amy Lynn Bradley": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Disappearance of Patricia Spencer and Pamela Hobley": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Martha Morrison": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Disappearance of Bryce Laspisa": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Linda Cook": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Shiregreen child murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "2012 Alps killings": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Disappearance of Robert Levinson": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Disappearance of Leigh Occhi": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Claire Tiltman": {
+  "stage": "prescreen",
+  "code": "prescreen_other",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Sophie Collombet": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Guaratuba child murders": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Murder of Irene Garza": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-24",
+  "strikes": 1
+ },
+ "Death of Jeannette DePalma": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-24",
   "strikes": 1
  }
 }
