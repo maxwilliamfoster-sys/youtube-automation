@@ -266,6 +266,37 @@
      "seed": "The 15-Minute Murder in Florence#6/tram_street"
     }
    ]
+  },
+  {
+   "title": "Londons terrifying documentary ambush",
+   "date": "2026-12-25",
+   "places": [
+    {
+     "name": "river_bridge",
+     "time": "dusk",
+     "seed": "Londons terrifying documentary ambush#7/river_bridge"
+    },
+    {
+     "name": "hotel_lobby",
+     "time": "dawn",
+     "seed": "Londons terrifying documentary ambush#7/hotel_lobby"
+    },
+    {
+     "name": "pub",
+     "time": "dusk",
+     "seed": "Londons terrifying documentary ambush#7/pub"
+    },
+    {
+     "name": "detectives_office",
+     "time": "overcast",
+     "seed": "Londons terrifying documentary ambush#7/detectives_office"
+    },
+    {
+     "name": "market_square",
+     "time": "golden",
+     "seed": "Londons terrifying documentary ambush#7/market_square"
+    }
+   ]
   }
  ]
 }

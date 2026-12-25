@@ -1,52 +1,4 @@
 {
- "Murder of Sherri Jarvis": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Chohan family murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Murder of Ana Kriégel": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Murder trial of O. J. Simpson": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Murder of Jeff Whittington": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Murder of Dawn Olanick": {
-  "stage": "prefilter",
-  "code": "active_proceedings",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Murder of Marcia Trimble": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-15",
-  "strikes": 1
- },
- "Murder of Evelyn Colon": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-15",
-  "strikes": 1
- },
  "Disappearance of Mary Flanagan": {
   "stage": "legal",
   "code": "unconvicted_suspect",
@@ -4795,6 +4747,54 @@
  },
  "Scottish Criminal Cases Review Commission": {
   "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Murder of Ellie Butler": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Murder of Jean McConville": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Bain family murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Murder of Allison Baden-Clay": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Murder of Jaswinder Kaur Sidhu": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Liland affair": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Chohan family murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Disappearance of Isabella Skelton": {
+  "stage": "legal",
   "code": "unconvicted_suspect",
   "date": "2026-12-25",
   "strikes": 1

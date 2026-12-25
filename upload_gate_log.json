@@ -1,79 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-23T13:48:17+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "b8c3dc09bda24a055f9ed5ab77c47b32895ea0a629a5e03017b4bc0e9414c6aa",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 22.23,
-    "lufs": -15.0,
-    "speech_match": 0.83,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 8,
-    "quality": 8,
-    "tokens": 4315,
-    "reason": null,
-    "summary": "[ai_block] withheld from the public log"
-   }
-  },
-  {
-   "checked_at": "2026-10-23T13:58:01+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "16ca00e8bf59943fd532cb5aa7ca26aa554efd2ff2572f25fdb8a94de2956b0c",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 44.7,
-    "lufs": -15.0,
-    "speech_match": 0.91,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-23T14:25:42+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12241,6 +12168,92 @@
      "limit": 7000,
      "requested": 7449,
      "predicted_tokens": 5308,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-25T22:43:10+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "5acf1695a2bc6f67f0c9286e8b95d0b5f81f1907aca553d6b431cfc069bd9bba",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.746,
+   "report": {
+    "seconds": 72.33,
+    "lufs": -15.0,
+    "speech_match": 0.96,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 3,
+    "quality": 6,
+    "tokens": 3926,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7420,
+     "predicted_tokens": 5279,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-25T23:14:08+00:00",
+   "platform": "tiktok",
+   "file": "Londons_terrifying_documentary_ambush_20261225_231323.mp4",
+   "sha256": "fef1d927cf40c19e4639c78c54fe2a4513f0bbe479a5b0da6f8ab01a09f2223a",
+   "head": "David Morley case. | UK crime story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.769,
+   "report": {
+    "seconds": 34.7,
+    "lufs": -14.9,
+    "speech_match": 0.94,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3753,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7283,
+     "predicted_tokens": 5208,
      "stage": "fewer frames"
     }
    }
