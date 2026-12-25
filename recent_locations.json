@@ -225,6 +225,47 @@
      "seed": "His SUV Crashed But He Vanished Completely#5/forensic_lab"
     }
    ]
+  },
+  {
+   "title": "The 15-Minute Murder in Florence",
+   "date": "2026-12-25",
+   "places": [
+    {
+     "name": "old_town_square",
+     "time": "dawn",
+     "seed": "The 15-Minute Murder in Florence#6/old_town_square"
+    },
+    {
+     "name": "library",
+     "time": "day",
+     "seed": "The 15-Minute Murder in Florence#6/library"
+    },
+    {
+     "name": "interview_room",
+     "time": "dusk",
+     "seed": "The 15-Minute Murder in Florence#6/interview_room"
+    },
+    {
+     "name": "bank_vault",
+     "time": "overcast",
+     "seed": "The 15-Minute Murder in Florence#6/bank_vault"
+    },
+    {
+     "name": "map_room",
+     "time": "day",
+     "seed": "The 15-Minute Murder in Florence#6/map_room"
+    },
+    {
+     "name": "prison_cell",
+     "time": "night",
+     "seed": "The 15-Minute Murder in Florence#6/prison_cell"
+    },
+    {
+     "name": "tram_street",
+     "time": "golden",
+     "seed": "The 15-Minute Murder in Florence#6/tram_street"
+    }
+   ]
   }
  ]
 }
