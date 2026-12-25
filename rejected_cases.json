@@ -1,52 +1,4 @@
 {
- "Murder of Marea Yann": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Murder of Carolyn Wasilewski": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Killing of Gianfranco Cuccuini": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Murder of Malachi Subecz": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Kalinka Bamberski case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Killing of Michael Nigg": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Murder of Byron Carr": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-14",
-  "strikes": 1
- },
- "Murder of Michelle Busha": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-14",
-  "strikes": 1
- },
  "Murder of Alison Shaughnessy": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4796,6 +4748,54 @@
  "Murder of Kylie Maybury": {
   "stage": "prefilter",
   "code": "sexual_violence",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Death of Eliza and Henrietta Huszti": {
+  "stage": "prescreen",
+  "code": "active_proceedings",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Murder of Susanne Lindholm": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Babes in the Wood murders (Brighton)": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Murder of Sharon Beshenivsky": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Bluestone family murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Killing of Ami Shachori": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Murder of Mee Kuen Chong": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-25",
+  "strikes": 1
+ },
+ "Murder of Reena Virk": {
+  "stage": "prefilter",
+  "code": "minor_victim",
   "date": "2026-12-25",
   "strikes": 1
  }
