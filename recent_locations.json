@@ -328,6 +328,42 @@
      "seed": "Silence after a tragedy in Coleraine#8/country_lane"
     }
    ]
+  },
+  {
+   "title": "He waited at the bus shelter.",
+   "date": "2026-12-26",
+   "places": [
+    {
+     "name": "bus_stop",
+     "time": "dawn",
+     "seed": "He waited at the bus shelter.#9/bus_stop"
+    },
+    {
+     "name": "corner_shop",
+     "time": "night",
+     "seed": "He waited at the bus shelter.#9/corner_shop"
+    },
+    {
+     "name": "city_street",
+     "time": "overcast",
+     "seed": "He waited at the bus shelter.#9/city_street"
+    },
+    {
+     "name": "courtroom",
+     "time": "day",
+     "seed": "He waited at the bus shelter.#9/courtroom"
+    },
+    {
+     "name": "evidence_store",
+     "time": "night",
+     "seed": "He waited at the bus shelter.#9/evidence_store"
+    },
+    {
+     "name": "museum",
+     "time": "golden",
+     "seed": "He waited at the bus shelter.#9/museum"
+    }
+   ]
   }
  ]
 }

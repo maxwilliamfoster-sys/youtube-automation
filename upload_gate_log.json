@@ -1,50 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-24T13:55:19+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "a539a81ca1efef8c143ca27b5cbe50af34df35285a93f91004cdd4746ad7b7a6",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.377,
-   "report": {
-    "seconds": 51.53,
-    "lufs": -15.3,
-    "speech_match": 1.0,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 6,
-    "tokens": 3678,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_block] withheld from the public log",
-    "shrunk": {
-     "images": 2,
-     "limit": 7000,
-     "requested": 7039,
-     "predicted_tokens": 4946,
-     "stage": "fewer frames"
-    }
-   }
-  },
-  {
    "checked_at": "2026-10-24T14:44:55+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12258,6 +12214,48 @@
      "limit": 7000,
      "requested": 7294,
      "predicted_tokens": 5217,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-26T23:10:49+00:00",
+   "platform": "tiktok",
+   "file": "He_waited_at_the_bus_shelter_20261226_230935.mp4",
+   "sha256": "faa7a690699ec11180e2a1ded9dca4a4626e04ab943d9c4cb2df78558d52d4c2",
+   "head": "Asad Shah: the full story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.68,
+   "report": {
+    "seconds": 65.3,
+    "lufs": -15.2,
+    "speech_match": 0.94,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3834,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7385,
+     "predicted_tokens": 5259,
      "stage": "fewer frames"
     }
    }
