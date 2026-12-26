@@ -1,70 +1,4 @@
 {
- "Disappearance of Teresa Ann Davidson-Murphy": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Sharpe family murders": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Helen Gorrie": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Disappearance of Paige Renkoski": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Prosper family murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Disappearances of Terrance Williams and Felipe Santos": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Robert Lee Stinson case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Soujanya rape and murder case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Angie Dodge": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Girly Chew Hossencofft": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Shanda Sharer": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-16",
-  "strikes": 1
- },
  "Killing of Pelumi Onifade": {
   "stage": "prescreen",
   "code": "active_proceedings",
@@ -4796,6 +4730,72 @@
  "Murders of Ben Smart and Olivia Hope": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Victoria Hall": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Angela Wrightson": {
+  "stage": "compliance",
+  "code": "fyf_ineligible",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Ann Ogilby": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Marlene Oakes": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of the Quinn brothers": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Timothy McCoy": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Clement De La Haye": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Jordan Brown case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Prosper family murders": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of George Harry Storrs": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Sara Anne Wood": {
+  "stage": "prefilter",
+  "code": "minor_victim",
   "date": "2026-12-26",
   "strikes": 1
  }
