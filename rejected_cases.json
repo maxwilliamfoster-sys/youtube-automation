@@ -1,70 +1,4 @@
 {
- "Murder of Kirsty Jones": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Lynching of Mack Charles Parker": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of Barbara Barnes": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of Erica Green": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of Alexandra Wiwcharuk": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of Yasuko Watanabe": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of Elizabeth Olten": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of James Bulger": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Tara Grinstead murder case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of Martha Moxley": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Death of Carl Isaacs Jr.": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-12-17",
-  "strikes": 1
- },
  "Killing of Nooran Rezayi": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4541,12 +4475,6 @@
   "date": "2026-12-26",
   "strikes": 1
  },
- "Murder of Raja Ahmed": {
-  "stage": "story_gate",
-  "code": "story_gate_other",
-  "date": "2026-12-26",
-  "strikes": 1
- },
  "Murder of Janine Balding": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4796,6 +4724,78 @@
  "Murder of Prue Bird": {
   "stage": "prefilter",
   "code": "minor_victim",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Becky Watts": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Disappearance of Kayla Berg": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Liam Ashley": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Death of William DaShawn Hamilton": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder trial of O. J. Simpson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Killing of Ebby Steppach": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Disappearance of Patricia Meehan": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Raja Ahmed": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 2
+ },
+ "Murder of Aya Hachem": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of James Bulger": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Kenneth Noye": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Disappearance of Andy Puglisi": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
   "date": "2026-12-26",
   "strikes": 1
  }
