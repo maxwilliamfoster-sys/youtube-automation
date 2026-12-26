@@ -14,6 +14,10 @@
    "org_used": 100,
    "requests": 90,
    "tokens": 104161
+  },
+  "qwen/qwen3.8-27b": {
+   "requests": 1,
+   "tokens": 3754
   }
  }
 }

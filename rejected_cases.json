@@ -1,40 +1,4 @@
 {
- "Murder of Johnathon Robert Madden": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Victoria Hall": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Death of Steven Crawford": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Disappearance of Timmothy Pitzen": {
-  "stage": "factcheck_unsafe",
-  "code": "factcheck_unsafe",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Christie Marceau": {
-  "stage": "prefilter",
-  "code": "active_proceedings",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Sara Anne Wood": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-16",
-  "strikes": 1
- },
  "Disappearance of Teresa Ann Davidson-Murphy": {
   "stage": "legal",
   "code": "unconvicted_suspect",
@@ -4796,6 +4760,42 @@
  "Murder of Leesa Gray": {
   "stage": "prefilter",
   "code": "sexual_violence",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Lindsay Buziak": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Wendy Sewell": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Ravindra Mhatre": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Gary Allen case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Death of Kent Leppink": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murders of Ben Smart and Olivia Hope": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
   "date": "2026-12-26",
   "strikes": 1
  }

@@ -297,6 +297,37 @@
      "seed": "Londons terrifying documentary ambush#7/market_square"
     }
    ]
+  },
+  {
+   "title": "Silence after a tragedy in Coleraine",
+   "date": "2026-12-26",
+   "places": [
+    {
+     "name": "village_green",
+     "time": "dawn",
+     "seed": "Silence after a tragedy in Coleraine#8/village_green"
+    },
+    {
+     "name": "hospital_ward",
+     "time": "golden",
+     "seed": "Silence after a tragedy in Coleraine#8/hospital_ward"
+    },
+    {
+     "name": "hotel_corridor",
+     "time": "night",
+     "seed": "Silence after a tragedy in Coleraine#8/hotel_corridor"
+    },
+    {
+     "name": "open_office",
+     "time": "dusk",
+     "seed": "Silence after a tragedy in Coleraine#8/open_office"
+    },
+    {
+     "name": "country_lane",
+     "time": "golden",
+     "seed": "Silence after a tragedy in Coleraine#8/country_lane"
+    }
+   ]
   }
  ]
 }

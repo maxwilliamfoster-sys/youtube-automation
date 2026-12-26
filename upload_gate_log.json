@@ -1,42 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-23T14:25:42+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "a6048194b6d5927a10db0e600e57e0cc71bc089f11cf35adcf862f0e08d3db98",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review unavailable: [unavailable]"
-   ],
-   "warnings": [
-    "generic reach hashtags (…)"
-   ],
-   "gate_version": "2026-10-16",
-   "head_similarity": null,
-   "report": {
-    "seconds": 55.23,
-    "lufs": -15.1,
-    "speech_match": 0.9,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": false,
-    "ok": false,
-    "coherence": null,
-    "quality": null,
-    "tokens": null,
-    "reason": null
-   }
-  },
-  {
    "checked_at": "2026-10-23T19:05:50+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12254,6 +12218,48 @@
      "limit": 7000,
      "requested": 7283,
      "predicted_tokens": 5208,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-26T17:51:39+00:00",
+   "platform": "tiktok",
+   "file": "Silence_after_a_tragedy_in_Coleraine_20261226_175050.mp4",
+   "sha256": "09dcfc16951c42e0fb9fff749031f9d4249b207503f41257704731fe4f20495f",
+   "head": "The Kevin McDaid case, explained.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.754,
+   "report": {
+    "seconds": 29.03,
+    "lufs": -14.8,
+    "speech_match": 0.91,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3754,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7254,
+     "predicted_tokens": 5190,
      "stage": "fewer frames"
     }
    }

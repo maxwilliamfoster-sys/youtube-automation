@@ -46,11 +46,21 @@
   },
   "z:6b2ef8d7b332603e8b49b10e": {
    "sound": "7417720346835093521",
-   "name": "JJUNE - 보고싶다"
+   "name": "JJUNE - 보고싶다",
+   "result": "sent"
+  },
+  "z:6b2ffecd0d6948816a1100b0": {
+   "sound": "6928039117293668353",
+   "name": "Adrián Berenguer - Farewell",
+   "result": "sent"
   }
  },
  "bad": {
   "7563378828689770497": "Cadu Edu - CONCERT: singing or speech in it (13 words)",
-  "7442765326741211152": "Bruna Alsebyani - Positivity: singing or speech in it (12 words)"
+  "7442765326741211152": "Bruna Alsebyani - Positivity: singing or speech in it (12 words)",
+  "7296811377686841345": "Paul Alan Morris - Little Sparrow: singing or speech in it (9 words)",
+  "7148169447050594306": "Amanda Rosa - The Movement of Flowers in the Wind: singing or speech in it (9 words)",
+  "7437199130570967057": "Aghata Ashanti - In the Touch of Silence: singing or speech in it (9 words)",
+  "7655435219848382498": "FLOWER - Unsent Words 未寄出的話: singing or speech in it (14 words)"
  }
 }
