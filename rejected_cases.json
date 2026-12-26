@@ -1,130 +1,4 @@
 {
- "Killing of Pelumi Onifade": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Death of Lim Shiow Rong": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Green Bicycle Case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of the Notorious B.I.G.": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Brianna Denison": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Kidnapping of Jalal Sharafi": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Rania Alayed": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Gail Shollar": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Disappearance and murder of Gannon Stauch": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Zoe Parker": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Holly Piirainen": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Jill Meagher": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Kidnapping of Elliot Eastman": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Bijan Ebrahimi": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Central Park jogger case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Reet Jurvetson": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Amber-Rose Rush": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Disappearance of Amy Billig": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Becky Watts": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Murder of Kristen French": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-16",
-  "strikes": 1
- },
- "Disappearance of Amber McFarland": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-17",
-  "strikes": 1
- },
  "Murder of Kirsty Jones": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4463,12 +4337,6 @@
   "date": "2026-12-26",
   "strikes": 1
  },
- "Murder of Seth Rich": {
-  "stage": "story_gate",
-  "code": "story_gate_other",
-  "date": "2026-12-26",
-  "strikes": 1
- },
  "Murder of Reagan Tokes": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4794,6 +4662,138 @@
   "strikes": 1
  },
  "Murder of Sara Anne Wood": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Helen Gorrie": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Margaret Cook": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Seth Rich": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2026-12-26",
+  "strikes": 2
+ },
+ "Death of Steven Crawford": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Robert Lee Stinson case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Disappearance of Sky Metalwala": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Green Bicycle Case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Claire Leveque": {
+  "stage": "prescreen",
+  "code": "active_proceedings",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Maxwell Garvie": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murders of Christine and Lucy Lee": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Snowtown murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Angie Dodge": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Disappearance of Teresa Ann Davidson-Murphy": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Rania Alayed": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Zoe Parker": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Disappearance of Michele Anne Harris": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Soujanya rape and murder case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Margaret Fetterolf": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Bijan Ebrahimi": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Brittanee Drexel": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Christopher Barrios Jr.": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-26",
+  "strikes": 1
+ },
+ "Murder of Prue Bird": {
   "stage": "prefilter",
   "code": "minor_victim",
   "date": "2026-12-26",
