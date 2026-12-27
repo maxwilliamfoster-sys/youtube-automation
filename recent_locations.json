@@ -390,6 +390,47 @@
      "seed": "The Dunedin Farewell Gift#10/newsroom"
     }
    ]
+  },
+  {
+   "title": "Walked into the cul-de-sac, never left.",
+   "date": "2026-12-27",
+   "places": [
+    {
+     "name": "terrace_street",
+     "time": "dusk",
+     "seed": "Walked into the cul-de-sac, never left.#11/terrace_street"
+    },
+    {
+     "name": "control_room",
+     "time": "night",
+     "seed": "Walked into the cul-de-sac, never left.#11/control_room"
+    },
+    {
+     "name": "search_field",
+     "time": "golden",
+     "seed": "Walked into the cul-de-sac, never left.#11/search_field"
+    },
+    {
+     "name": "records_archive",
+     "time": "dawn",
+     "seed": "Walked into the cul-de-sac, never left.#11/records_archive"
+    },
+    {
+     "name": "garage_workshop",
+     "time": "overcast",
+     "seed": "Walked into the cul-de-sac, never left.#11/garage_workshop"
+    },
+    {
+     "name": "police_desk",
+     "time": "day",
+     "seed": "Walked into the cul-de-sac, never left.#11/police_desk"
+    },
+    {
+     "name": "jury_room",
+     "time": "overcast",
+     "seed": "Walked into the cul-de-sac, never left.#11/jury_room"
+    }
+   ]
   }
  ]
 }

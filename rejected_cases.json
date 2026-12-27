@@ -4535,12 +4535,6 @@
   "date": "2026-12-27",
   "strikes": 1
  },
- "Murder of Sabina Nessa": {
-  "stage": "story_gate",
-  "code": "story_gate_other",
-  "date": "2026-12-27",
-  "strikes": 1
- },
  "Murder of Mi Gao Huang Chen": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4798,5 +4792,11 @@
   "code": "unconvicted_suspect",
   "date": "2026-12-27",
   "strikes": 1
+ },
+ "Murder of Sabina Nessa": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2026-12-27",
+  "strikes": 2
  }
 }
