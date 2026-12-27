@@ -364,6 +364,32 @@
      "seed": "He waited at the bus shelter.#9/museum"
     }
    ]
+  },
+  {
+   "title": "The Dunedin Farewell Gift",
+   "date": "2026-12-27",
+   "places": [
+    {
+     "name": "court_steps",
+     "time": "dusk",
+     "seed": "The Dunedin Farewell Gift#10/court_steps"
+    },
+    {
+     "name": "veranda_street",
+     "time": "dawn",
+     "seed": "The Dunedin Farewell Gift#10/veranda_street"
+    },
+    {
+     "name": "police_front",
+     "time": "overcast",
+     "seed": "The Dunedin Farewell Gift#10/police_front"
+    },
+    {
+     "name": "newsroom",
+     "time": "night",
+     "seed": "The Dunedin Farewell Gift#10/newsroom"
+    }
+   ]
   }
  ]
 }
