@@ -1,50 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-24T15:10:17+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "9596a7dd3e67d37d4358c9e98a0fc3562f03c16637caee2be4b2db4da925e514",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.369,
-   "report": {
-    "seconds": 48.73,
-    "lufs": -15.1,
-    "speech_match": 0.97,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 6,
-    "quality": 7,
-    "tokens": 3739,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_block] withheld from the public log",
-    "shrunk": {
-     "images": 2,
-     "limit": 7000,
-     "requested": 7065,
-     "predicted_tokens": 4976,
-     "stage": "fewer frames"
-    }
-   }
-  },
-  {
    "checked_at": "2026-10-24T19:46:32+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12254,6 +12210,50 @@
      "limit": 7000,
      "requested": 7252,
      "predicted_tokens": 5183,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-27T18:51:26+00:00",
+   "platform": "tiktok",
+   "file": null,
+   "sha256": "3109d7fcbe28faca31a6fc734cc0bbde7472e05a02636670ba131f0cf58b13ff",
+   "head": null,
+   "ok": false,
+   "failures": [
+    "AI review: [ai_block] withheld from the public log"
+   ],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.764,
+   "report": {
+    "seconds": 75.07,
+    "lufs": -15.1,
+    "speech_match": 0.98,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": false,
+    "coherence": 4,
+    "quality": 6,
+    "tokens": 3992,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_block] withheld from the public log",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7438,
+     "predicted_tokens": 5296,
      "stage": "fewer frames"
     }
    }

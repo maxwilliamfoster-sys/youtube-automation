@@ -1,22 +1,4 @@
 {
- "Murder of Bernard Oliver": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of Segametsi Mogomotsi": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of Rita Ellis": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-12-17",
-  "strikes": 1
- },
  "Gypsy Hill killings": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4796,6 +4778,24 @@
  "Death of Carl Isaacs Jr.": {
   "stage": "quality",
   "code": "low_accuracy",
+  "date": "2026-12-27",
+  "strikes": 1
+ },
+ "Death of Tina Fontaine": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-27",
+  "strikes": 1
+ },
+ "Murder of Denise Amber Lee": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-27",
+  "strikes": 1
+ },
+ "Disappearance of Rachel Antonio": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
   "date": "2026-12-27",
   "strikes": 1
  }
