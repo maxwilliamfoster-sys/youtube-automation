@@ -42,18 +42,18 @@
    "max_n": 30,
    "metric": "views@72h",
    "control_metrics": {
-    "n": 20,
-    "median": 15.502,
-    "views72": 675.4382
+    "n": 21,
+    "median": 15.3653,
+    "views72": 675.8897
    },
    "variant_metrics": {
-    "n": 18,
-    "median": 10.6621,
-    "views72": 653.9026
+    "n": 19,
+    "median": 10.3506,
+    "views72": 657.0
    },
    "verdict": "keep running",
-   "last_judged": "2026-12-26",
-   "result": "buriedcasefiles-length-1 · views@72h: KEEP RUNNING — treatment 0.97x control (654 vs 675; 90% CI 0.93–1.04, p=0.849), n=18 vs 20 (min 15, max 30) · guardrail worse: hold"
+   "last_judged": "2026-12-27",
+   "result": "buriedcasefiles-length-1 · views@72h: KEEP RUNNING — treatment 0.97x control (657 vs 676; 90% CI 0.93–1.03, p=0.787), n=19 vs 21 (min 15, max 30) · guardrail worse: hold"
   }
  ]
 }
