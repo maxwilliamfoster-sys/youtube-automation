@@ -1,46 +1,4 @@
 {
- "Gypsy Hill killings": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Kidnapping of Shannon Matthews": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of Susan Poupart": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of Leigh Leigh": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Death of Flora Prior": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Killing of Sean Brown": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-17",
-  "strikes": 1
- },
- "Murder of Zahra Baker": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-17",
-  "strikes": 1
- },
  "Murder of Henry Nowak": {
   "stage": "prefilter",
   "code": "active_proceedings",
@@ -4794,6 +4752,48 @@
   "strikes": 1
  },
  "Disappearance of Rachel Antonio": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-27",
+  "strikes": 1
+ },
+ "Murder of Bernard Oliver": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-27",
+  "strikes": 1
+ },
+ "Murder of Michael Gilbert": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-27",
+  "strikes": 1
+ },
+ "Murder of Adam Walsh": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-27",
+  "strikes": 1
+ },
+ "Kidnapping of Shannon Matthews": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-27",
+  "strikes": 1
+ },
+ "Murder of Segametsi Mogomotsi": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-27",
+  "strikes": 1
+ },
+ "Crocker child murders": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-27",
+  "strikes": 1
+ },
+ "Killing of Phillip Esposito and Louis Allen": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-12-27",
