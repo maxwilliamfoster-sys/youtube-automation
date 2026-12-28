@@ -1,50 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-24T21:03:27+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "bfa001dc2944b0621aadfa55acae1256590223a233616399012cd3a67f90ac9f",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.338,
-   "report": {
-    "seconds": 45.87,
-    "lufs": -15.2,
-    "speech_match": 0.94,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 3,
-    "quality": 4,
-    "tokens": 3579,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_block] withheld from the public log",
-    "shrunk": {
-     "images": 2,
-     "limit": 7000,
-     "requested": 7028,
-     "predicted_tokens": 4940,
-     "stage": "fewer frames"
-    }
-   }
-  },
-  {
    "checked_at": "2026-10-24T21:32:43+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12251,6 +12207,48 @@
      "images": 2,
      "limit": 7000,
      "requested": 7444,
+     "predicted_tokens": 5304,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-28T21:46:16+00:00",
+   "platform": "tiktok",
+   "file": "Unsolved_SixthFloor_Mystery_20261228_214430.mp4",
+   "sha256": "fd23babe7312a58d16ec281382a0a2a99b60856ee705c990fb5b7129900c1aca",
+   "head": "Jill-Lyn Euto case. | True crime story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.676,
+   "report": {
+    "seconds": 64.33,
+    "lufs": -14.9,
+    "speech_match": 0.94,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3853,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7427,
      "predicted_tokens": 5304,
      "stage": "fewer frames"
     }

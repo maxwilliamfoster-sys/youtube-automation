@@ -431,6 +431,37 @@
      "seed": "Walked into the cul-de-sac, never left.#11/jury_room"
     }
    ]
+  },
+  {
+   "title": "Unsolved Sixth‑Floor Mystery",
+   "date": "2026-12-28",
+   "places": [
+    {
+     "name": "suburb_street",
+     "time": "dawn",
+     "seed": "Unsolved Sixth‑Floor Mystery#12/suburb_street"
+    },
+    {
+     "name": "main_street",
+     "time": "golden",
+     "seed": "Unsolved Sixth‑Floor Mystery#12/main_street"
+    },
+    {
+     "name": "forensic_lab",
+     "time": "dusk",
+     "seed": "Unsolved Sixth‑Floor Mystery#12/forensic_lab"
+    },
+    {
+     "name": "post_office",
+     "time": "golden",
+     "seed": "Unsolved Sixth‑Floor Mystery#12/post_office"
+    },
+    {
+     "name": "park_pond",
+     "time": "day",
+     "seed": "Unsolved Sixth‑Floor Mystery#12/park_pond"
+    }
+   ]
   }
  ]
 }
