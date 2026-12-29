@@ -1,76 +1,4 @@
 {
- "Murder of Zoe Nelson": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Shirley Soosay": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Hannah Foster": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Abduction of Russian diplomats in Iraq": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Disappearance of Steven Koecher": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Carla Walker": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murders of Annette Cooper and Todd Schultz": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murders of Lorraine McNab and Peter Sopow": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Jacob Wetterling": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Jetseta Gage": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Lakshmikanthan murder case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Willington Quay child abduction case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-19",
-  "strikes": 1
- },
  "Murder of Janet Chandler": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4796,6 +4724,78 @@
  "Kidnapping and murder of Eloá Cristina Pimentel": {
   "stage": "prefilter",
   "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Disappearance of Amy Wroe Bechtel": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Logan Mwangi": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Zoe Nelson": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Hannah Foster": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Jimmy Ryce": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Holly Jones": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Killing of Don Henry and Kevin Ives": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Death of Linda Chua": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Killing of Rosemary Nelson": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Sigrid Giskegjerde Schjetne": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Disappearance of Charles Bothuell V": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Disappearance of Tiffany Whitton": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
   "date": "2026-12-29",
   "strikes": 1
  }

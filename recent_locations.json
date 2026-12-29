@@ -534,6 +534,32 @@
      "seed": "Vanished on her 22nd birthday in Auckland#14/campsite"
     }
    ]
+  },
+  {
+   "title": "He drove 1,100 miles just to vanish.",
+   "date": "2026-12-29",
+   "places": [
+    {
+     "name": "desert_road",
+     "time": "day",
+     "seed": "He drove 1,100 miles just to vanish.#15/desert_road"
+    },
+    {
+     "name": "car_park",
+     "time": "golden",
+     "seed": "He drove 1,100 miles just to vanish.#15/car_park"
+    },
+    {
+     "name": "open_office",
+     "time": "day",
+     "seed": "He drove 1,100 miles just to vanish.#15/open_office"
+    },
+    {
+     "name": "map_room",
+     "time": "dawn",
+     "seed": "He drove 1,100 miles just to vanish.#15/map_room"
+    }
+   ]
   }
  ]
 }

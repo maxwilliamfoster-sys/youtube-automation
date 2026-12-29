@@ -1,50 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-25T14:46:18+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "bcd8e5c12e465f11ce1c845e6a1240187190aca6aac92f5c3056784564177d88",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.312,
-   "report": {
-    "seconds": 45.8,
-    "lufs": -15.1,
-    "speech_match": 0.92,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 3,
-    "tokens": 3761,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_block] withheld from the public log",
-    "shrunk": {
-     "images": 2,
-     "limit": 7000,
-     "requested": 7065,
-     "predicted_tokens": 4981,
-     "stage": "fewer frames"
-    }
-   }
-  },
-  {
    "checked_at": "2026-10-25T15:04:44+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12241,6 +12197,41 @@
      "predicted_tokens": 5292,
      "stage": "fewer frames"
     }
+   }
+  },
+  {
+   "checked_at": "2026-12-29T21:10:22+00:00",
+   "platform": "tiktok",
+   "file": "He_drove_1100_miles_just_to_vanish_20261229_210939.mp4",
+   "sha256": "4e5e9902f6aec1fa8e007122691959a29c35520ebc3104f1a1c1c339fc37229f",
+   "head": "True crime: the Steven Koecher case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.647,
+   "report": {
+    "seconds": 33.97,
+    "lufs": -14.8,
+    "speech_match": 0.92,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 10,
+    "quality": 10,
+    "tokens": 4486,
+    "retryable": false,
+    "reason": null,
+    "model": "gemini-flash-lite-latest",
+    "summary": "[ai_pass]"
    }
   }
  ]
