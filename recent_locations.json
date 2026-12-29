@@ -503,6 +503,37 @@
      "seed": "Vanished During a Mother's Day Picnic#13/interview_room"
     }
    ]
+  },
+  {
+   "title": "Vanished on her 22nd birthday in Auckland",
+   "date": "2026-12-29",
+   "places": [
+    {
+     "name": "hotel_lobby",
+     "time": "day",
+     "seed": "Vanished on her 22nd birthday in Auckland#14/hotel_lobby"
+    },
+    {
+     "name": "detectives_office",
+     "time": "night",
+     "seed": "Vanished on her 22nd birthday in Auckland#14/detectives_office"
+    },
+    {
+     "name": "high_street",
+     "time": "day",
+     "seed": "Vanished on her 22nd birthday in Auckland#14/high_street"
+    },
+    {
+     "name": "theatre",
+     "time": "dawn",
+     "seed": "Vanished on her 22nd birthday in Auckland#14/theatre"
+    },
+    {
+     "name": "campsite",
+     "time": "night",
+     "seed": "Vanished on her 22nd birthday in Auckland#14/campsite"
+    }
+   ]
   }
  ]
 }

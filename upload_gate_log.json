@@ -1,50 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-24T22:07:07+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "383680b1cf51f5bdbd09ade2d07dd5c6f3df456a25f89f7b2b4cae0790fde432",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.322,
-   "report": {
-    "seconds": 42.63,
-    "lufs": -14.7,
-    "speech_match": 0.95,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 5,
-    "tokens": 3730,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_block] withheld from the public log",
-    "shrunk": {
-     "images": 2,
-     "limit": 7000,
-     "requested": 7041,
-     "predicted_tokens": 4956,
-     "stage": "fewer frames"
-    }
-   }
-  },
-  {
    "checked_at": "2026-10-25T14:09:30+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12250,6 +12206,41 @@
      "predicted_tokens": 5303,
      "stage": "fewer frames"
     }
+   }
+  },
+  {
+   "checked_at": "2026-12-29T18:09:15+00:00",
+   "platform": "tiktok",
+   "file": "Vanished_on_her_22nd_birthday_in_Aucklan_20261229_180743.mp4",
+   "sha256": "5d21c8bb8f6160c3ed240e09e9a4b410a5294151c15e94974110e1d6478e1b60",
+   "head": "Grace Millane: the full story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.727,
+   "report": {
+    "seconds": 72.43,
+    "lufs": -14.9,
+    "speech_match": 0.97,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 10,
+    "quality": 10,
+    "tokens": 4609,
+    "retryable": false,
+    "reason": null,
+    "model": "gemini-flash-lite-latest",
+    "summary": "[ai_pass]"
    }
   }
  ]
