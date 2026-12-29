@@ -462,6 +462,47 @@
      "seed": "Unsolved Sixth‑Floor Mystery#12/park_pond"
     }
    ]
+  },
+  {
+   "title": "Vanished During a Mother's Day Picnic",
+   "date": "2026-12-29",
+   "places": [
+    {
+     "name": "pine_trail",
+     "time": "day",
+     "seed": "Vanished During a Mother's Day Picnic#13/pine_trail"
+    },
+    {
+     "name": "woodland",
+     "time": "dusk",
+     "seed": "Vanished During a Mother's Day Picnic#13/woodland"
+    },
+    {
+     "name": "motorway",
+     "time": "night",
+     "seed": "Vanished During a Mother's Day Picnic#13/motorway"
+    },
+    {
+     "name": "library",
+     "time": "overcast",
+     "seed": "Vanished During a Mother's Day Picnic#13/library"
+    },
+    {
+     "name": "print_room",
+     "time": "day",
+     "seed": "Vanished During a Mother's Day Picnic#13/print_room"
+    },
+    {
+     "name": "cafe",
+     "time": "overcast",
+     "seed": "Vanished During a Mother's Day Picnic#13/cafe"
+    },
+    {
+     "name": "interview_room",
+     "time": "golden",
+     "seed": "Vanished During a Mother's Day Picnic#13/interview_room"
+    }
+   ]
   }
  ]
 }

@@ -1,172 +1,4 @@
 {
- "Murders of Jacqueline Ansell-Lamb and Barbara Mayo": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Ashikaga murder case": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Arlene Arkinson": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Killing of Judy Smith": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Tia Sharp": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Geylang Bahru family murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murders of Nathan O'Brien, Kathryn Liknes, and Alvin Liknes": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Ellie Gould": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Killing of Rachel Nickell": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Disappearance of Thomas Gibson": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Mueller family murders": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "1991 Austin yogurt shop murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Killing of Naomi Irion": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Disappearance of Fiona Pender": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Hannah Williams": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Ilan Halimi": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Marion Crofts": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Patsy Morris": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Noor Mukadam": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Death of Manon Dubé": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Leanne Holland": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Disappearance of Charles Bothuell V": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Sasha Marsden": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Disappearance of Ayla Reynolds": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murders of Tay Chow Lyang and Tony Tan Poh Chuan": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Lilie James": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Grace Millane": {
-  "stage": "prescreen",
-  "code": "sexual_violence",
-  "date": "2026-12-19",
-  "strikes": 1
- },
- "Murder of Claire Woolterton": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-19",
-  "strikes": 1
- },
  "Kidnapping of George Gill Jamieson": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4797,6 +4629,174 @@
   "stage": "prefilter",
   "code": "minor_victim",
   "date": "2026-12-28",
+  "strikes": 1
+ },
+ "Kidnapping of Jalal Sharafi": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Aqsa Parvez": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Michelle Le": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murders of Jacqueline Ansell-Lamb and Barbara Mayo": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Disappearance of Jessie Foster": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Kidnapping of Selsela Alikhil": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Disappearance of Donald Izzett": {
+  "stage": "prescreen",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Disappearance of Tammy Belanger": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Daniel Valerio": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Redhead murders": {
+  "stage": "compliance",
+  "code": "age_restricted",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Tia Sharp": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Killing of Rachel Nickell": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Ellie Gould": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Lily Peters": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Cissy Stuart": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Sally Anne Bowman": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Death of Lim Shiow Rong": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Killing of Marian Beattie": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Shauna Howe": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Patsy Morris": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Marion Crofts": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Tammy Terrell": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Hannah Williams": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Disappearance of Paige Renkoski": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murders of Kerry Graham and Francine Trimble": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Killing of Gavin Brett": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Tara Lynn Grant": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Disappearance of Jamie Fraley": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-29",
   "strikes": 1
  }
 }

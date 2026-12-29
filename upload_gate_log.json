@@ -1,50 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-24T21:32:43+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "0500fcbc841a9a1e62b8376c7ac37d6260a14744cf29757a2fdc3c0cbff5882b",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.387,
-   "report": {
-    "seconds": 53.3,
-    "lufs": -15.2,
-    "speech_match": 0.99,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 3,
-    "tokens": 3699,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_block] withheld from the public log",
-    "shrunk": {
-     "images": 2,
-     "limit": 7000,
-     "requested": 7062,
-     "predicted_tokens": 4969,
-     "stage": "fewer frames"
-    }
-   }
-  },
-  {
    "checked_at": "2026-10-24T22:07:07+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12250,6 +12206,48 @@
      "limit": 7000,
      "requested": 7427,
      "predicted_tokens": 5304,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-29T02:08:34+00:00",
+   "platform": "tiktok",
+   "file": "Vanished_During_a_Mothers_Day_Picnic_20261229_020705.mp4",
+   "sha256": "3d919b278fef51c24f81ad6f6966f68fb1ff0bef5621c7ac51f2bb28fe0a49d1",
+   "head": "The Marjorie West case, explained.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.698,
+   "report": {
+    "seconds": 81.1,
+    "lufs": -14.9,
+    "speech_match": 0.98,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3878,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7451,
+     "predicted_tokens": 5303,
      "stage": "fewer frames"
     }
    }
