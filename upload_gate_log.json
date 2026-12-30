@@ -1,50 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-25T15:04:44+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "269aac37452ddd72f1368cf648a89e8595d58931220324d8462dfd6059d750cc",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.317,
-   "report": {
-    "seconds": 59.27,
-    "lufs": -15.2,
-    "speech_match": 0.85,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 3,
-    "tokens": 3636,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_block] withheld from the public log",
-    "shrunk": {
-     "images": 2,
-     "limit": 7000,
-     "requested": 7071,
-     "predicted_tokens": 4979,
-     "stage": "fewer frames"
-    }
-   }
-  },
-  {
    "checked_at": "2026-10-25T15:22:08+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12232,6 +12188,48 @@
     "reason": null,
     "model": "gemini-flash-lite-latest",
     "summary": "[ai_pass]"
+   }
+  },
+  {
+   "checked_at": "2026-12-30T19:15:45+00:00",
+   "platform": "tiktok",
+   "file": "Winnipeg_Missing_Four_Indigenous_Women_V_20261230_191407.mp4",
+   "sha256": "81f06cbf1f069801e40ebcb80efa4994cb2d36952312b1f92ccff39f27d94c37",
+   "head": "Inside the 2022 Winnipeg serial killings case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.548,
+   "report": {
+    "seconds": 80.8,
+    "lufs": -15.0,
+    "speech_match": 0.91,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3893,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7507,
+     "predicted_tokens": 5355,
+     "stage": "fewer frames"
+    }
    }
   }
  ]

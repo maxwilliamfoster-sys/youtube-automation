@@ -560,6 +560,37 @@
      "seed": "He drove 1,100 miles just to vanish.#15/map_room"
     }
    ]
+  },
+  {
+   "title": "Winnipeg Missing: Four Indigenous Women Vanished",
+   "date": "2026-12-30",
+   "places": [
+    {
+     "name": "prison_gate",
+     "time": "golden",
+     "seed": "Winnipeg Missing: Four Indigenous Women Vanished#16/prison_gate"
+    },
+    {
+     "name": "city_street",
+     "time": "dawn",
+     "seed": "Winnipeg Missing: Four Indigenous Women Vanished#16/city_street"
+    },
+    {
+     "name": "hospital_ward",
+     "time": "dusk",
+     "seed": "Winnipeg Missing: Four Indigenous Women Vanished#16/hospital_ward"
+    },
+    {
+     "name": "courtroom",
+     "time": "dawn",
+     "seed": "Winnipeg Missing: Four Indigenous Women Vanished#16/courtroom"
+    },
+    {
+     "name": "hay_field",
+     "time": "night",
+     "seed": "Winnipeg Missing: Four Indigenous Women Vanished#16/hay_field"
+    }
+   ]
   }
  ]
 }
