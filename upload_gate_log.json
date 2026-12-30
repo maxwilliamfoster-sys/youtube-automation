@@ -1,43 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-25T15:54:46+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "488c4fda8fb72d910f61c36bf37765ff0bed228b466cfc392d5a5df6f43c5772",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.377,
-   "report": {
-    "seconds": 24.53,
-    "lufs": -15.1,
-    "speech_match": 0.93,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 5,
-    "tokens": 4390,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_block] withheld from the public log"
-   }
-  },
-  {
    "checked_at": "2026-10-26T17:02:53+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12226,6 +12189,48 @@
      "limit": 7000,
      "requested": 7294,
      "predicted_tokens": 5225,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-30T23:23:55+00:00",
+   "platform": "tiktok",
+   "file": "The_car_started_46_times_after_death_20261230_232214.mp4",
+   "sha256": "ac84657a77cbaa7d08a61fe27ede1776fe21b501be9af9bdfeeb984cac0beabe",
+   "head": "The Daniel Robinson case, explained.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.727,
+   "report": {
+    "seconds": 77.67,
+    "lufs": -15.1,
+    "speech_match": 0.99,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3881,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7471,
+     "predicted_tokens": 5324,
      "stage": "fewer frames"
     }
    }

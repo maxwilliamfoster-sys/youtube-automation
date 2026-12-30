@@ -617,6 +617,37 @@
      "seed": "Searchers walked over the bodies for months.#17/newsroom"
     }
    ]
+  },
+  {
+   "title": "The car started 46 times after death",
+   "date": "2026-12-30",
+   "places": [
+    {
+     "name": "search_field",
+     "time": "day",
+     "seed": "The car started 46 times after death#18/search_field"
+    },
+    {
+     "name": "mountain_pass",
+     "time": "overcast",
+     "seed": "The car started 46 times after death#18/mountain_pass"
+    },
+    {
+     "name": "garage_workshop",
+     "time": "night",
+     "seed": "The car started 46 times after death#18/garage_workshop"
+    },
+    {
+     "name": "hotel_corridor",
+     "time": "day",
+     "seed": "The car started 46 times after death#18/hotel_corridor"
+    },
+    {
+     "name": "petrol_station",
+     "time": "dawn",
+     "seed": "The car started 46 times after death#18/petrol_station"
+    }
+   ]
   }
  ]
 }
