@@ -1,50 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-25T15:22:08+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "f69606376bc8b1a46447f01a6d9120f282e4ad334d9ddcc75e816b48e00f4044",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.4,
-   "report": {
-    "seconds": 51.57,
-    "lufs": -15.4,
-    "speech_match": 0.96,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 6,
-    "quality": 7,
-    "tokens": 3666,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_block] withheld from the public log",
-    "shrunk": {
-     "images": 2,
-     "limit": 7000,
-     "requested": 7080,
-     "predicted_tokens": 4992,
-     "stage": "fewer frames"
-    }
-   }
-  },
-  {
    "checked_at": "2026-10-25T15:54:46+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12228,6 +12184,48 @@
      "limit": 7000,
      "requested": 7507,
      "predicted_tokens": 5355,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-30T21:13:45+00:00",
+   "platform": "tiktok",
+   "file": "Searchers_walked_over_the_bodies_for_mon_20261230_211259.mp4",
+   "sha256": "f24460b8e73c5894a9747bc7be2d40dec16f32891f036776ff5f42b1dbb79aee",
+   "head": "Deaths of Arnold Archambeau and Ruby Bruguier case. | True crime story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.525,
+   "report": {
+    "seconds": 29.5,
+    "lufs": -15.3,
+    "speech_match": 0.93,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3741,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7294,
+     "predicted_tokens": 5225,
      "stage": "fewer frames"
     }
    }

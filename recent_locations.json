@@ -591,6 +591,32 @@
      "seed": "Winnipeg Missing: Four Indigenous Women Vanished#16/hay_field"
     }
    ]
+  },
+  {
+   "title": "Searchers walked over the bodies for months.",
+   "date": "2026-12-30",
+   "places": [
+    {
+     "name": "moor",
+     "time": "night",
+     "seed": "Searchers walked over the bodies for months.#17/moor"
+    },
+    {
+     "name": "police_front",
+     "time": "golden",
+     "seed": "Searchers walked over the bodies for months.#17/police_front"
+    },
+    {
+     "name": "evidence_store",
+     "time": "overcast",
+     "seed": "Searchers walked over the bodies for months.#17/evidence_store"
+    },
+    {
+     "name": "newsroom",
+     "time": "day",
+     "seed": "Searchers walked over the bodies for months.#17/newsroom"
+    }
+   ]
   }
  ]
 }

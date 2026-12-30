@@ -1,22 +1,4 @@
 {
- "Murder of Elianne Andam": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Disappearance of Anthonette Cayedito": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Murder of Junko Kobayashi": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-12-21",
-  "strikes": 2
- },
  "Murder of Kayleigh Haywood": {
   "stage": "prefilter",
   "code": "minor_victim",
@@ -4796,6 +4778,24 @@
  "Murder of John Butkovich": {
   "stage": "prefilter",
   "code": "sexual_violence",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Murder of Bernadette Walker": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Killing of Amy Mihaljevic": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Deaths of Arnold Archambeau and Ruby Bruguier": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
   "date": "2026-12-30",
   "strikes": 1
  }
