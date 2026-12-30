@@ -1,82 +1,4 @@
 {
- "Murder of Janet Chandler": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Alphabet murders": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Murder of Elizabeth Parravicini": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Disappearance of Maureen Braddy and Allan Whyte": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Murder of Jeanine Nicarico": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Babes in the Wood murders (Epping Forest)": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Disappearance of Cherrie Mahan": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Murder of Rosie Palmer": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Murder of Kriss Donald": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Murder of Mary Margaret Moran": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Murder of Cassius Turvey": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Murder of Kamarie Holland": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-20",
-  "strikes": 1
- },
- "Murder of Mandy Lemaire": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-20",
-  "strikes": 1
- },
  "Disappearance of Suzy Lamplugh": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
@@ -4797,6 +4719,84 @@
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2026-12-29",
+  "strikes": 1
+ },
+ "Murder of Anthony Joseph Dolff": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Rajan case": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Murders of Lorraine McNab and Peter Sopow": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Murder of Elizabeth Parravicini": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Disappearance of LeeAnna Warner": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Death of Shedrick Thompson": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Disappearance of Daniel Robinson": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Kidnapping of Jayme Closs": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Mineral, Washington murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Murder of Kriss Donald": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Murder of Rosie Palmer": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Babes in the Wood murders (Epping Forest)": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-30",
+  "strikes": 1
+ },
+ "Willington Quay child abduction case": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2026-12-30",
   "strikes": 1
  }
 }
