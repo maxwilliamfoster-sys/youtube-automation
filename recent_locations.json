@@ -720,6 +720,32 @@
      "seed": "The Dead Passenger With Two Concert Tickets#20/post_office"
     }
    ]
+  },
+  {
+   "title": "Murdered for just twenty-one pounds.",
+   "date": "2026-12-31",
+   "places": [
+    {
+     "name": "bank",
+     "time": "golden",
+     "seed": "Murdered for just twenty-one pounds.#21/bank"
+    },
+    {
+     "name": "country_lane",
+     "time": "dawn",
+     "seed": "Murdered for just twenty-one pounds.#21/country_lane"
+    },
+    {
+     "name": "phone_box_corner",
+     "time": "golden",
+     "seed": "Murdered for just twenty-one pounds.#21/phone_box_corner"
+    },
+    {
+     "name": "detectives_office",
+     "time": "dawn",
+     "seed": "Murdered for just twenty-one pounds.#21/detectives_office"
+    }
+   ]
   }
  ]
 }

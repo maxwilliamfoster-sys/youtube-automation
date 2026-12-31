@@ -1,50 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-26T21:20:22+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "8eb9105efee625fecd6705de5d730bc3193f3e6d291429b87d21f581294e2bff",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.75,
-   "report": {
-    "seconds": 50.73,
-    "lufs": -15.1,
-    "speech_match": 0.92,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 4,
-    "quality": 3,
-    "tokens": 3676,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_block] withheld from the public log",
-    "shrunk": {
-     "images": 2,
-     "limit": 7000,
-     "requested": 7053,
-     "predicted_tokens": 4960,
-     "stage": "fewer frames"
-    }
-   }
-  },
-  {
    "checked_at": "2026-10-27T16:17:09+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12231,6 +12187,41 @@
      "predicted_tokens": 5204,
      "stage": "fewer frames"
     }
+   }
+  },
+  {
+   "checked_at": "2026-12-31T21:11:50+00:00",
+   "platform": "tiktok",
+   "file": "Murdered_for_just_twenty-one_pounds_20261231_211026.mp4",
+   "sha256": "91efbad188053e797e211dc0d95a80e9305109d83ac4e8369d7746bd613acaed",
+   "head": "Inside the George Murdoch case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.721,
+   "report": {
+    "seconds": 69.33,
+    "lufs": -15.0,
+    "speech_match": 0.95,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 10,
+    "quality": 10,
+    "tokens": 4625,
+    "retryable": false,
+    "reason": null,
+    "model": "gemini-flash-lite-latest",
+    "summary": "[ai_pass]"
    }
   }
  ]
