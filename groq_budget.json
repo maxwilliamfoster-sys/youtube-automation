@@ -9,8 +9,11 @@
    "tokens": 108219
   },
   "openai/gpt-oss-20b": {
-   "requests": 18,
-   "tokens": 28152
+   "exhausted": true,
+   "org_limit": 100,
+   "org_used": 100,
+   "requests": 93,
+   "tokens": 123537
   },
   "qwen/qwen3.8-27b": {
    "requests": 1,
