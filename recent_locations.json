@@ -648,6 +648,47 @@
      "seed": "The car started 46 times after death#18/petrol_station"
     }
    ]
+  },
+  {
+   "title": "Dead body found, journalist’s flight unraveling Oxford murder",
+   "date": "2026-12-31",
+   "places": [
+    {
+     "name": "back_alley",
+     "time": "night",
+     "seed": "Dead body found, journalist’s flight unraveling Oxford murder#19/back_alley"
+    },
+    {
+     "name": "airport_hall",
+     "time": "day",
+     "seed": "Dead body found, journalist’s flight unraveling Oxford murder#19/airport_hall"
+    },
+    {
+     "name": "suburb_street",
+     "time": "golden",
+     "seed": "Dead body found, journalist’s flight unraveling Oxford murder#19/suburb_street"
+    },
+    {
+     "name": "main_street",
+     "time": "dawn",
+     "seed": "Dead body found, journalist’s flight unraveling Oxford murder#19/main_street"
+    },
+    {
+     "name": "church_inside",
+     "time": "golden",
+     "seed": "Dead body found, journalist’s flight unraveling Oxford murder#19/church_inside"
+    },
+    {
+     "name": "churchyard",
+     "time": "overcast",
+     "seed": "Dead body found, journalist’s flight unraveling Oxford murder#19/churchyard"
+    },
+    {
+     "name": "police_desk",
+     "time": "dusk",
+     "seed": "Dead body found, journalist’s flight unraveling Oxford murder#19/police_desk"
+    }
+   ]
   }
  ]
 }

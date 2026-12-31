@@ -1,50 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-26T17:02:53+00:00",
-   "platform": "tiktok",
-   "file": null,
-   "sha256": "226fbb5f0484777fe1300473c92a3742b656e09b36d0d177bf98a626f6fde70f",
-   "head": null,
-   "ok": false,
-   "failures": [
-    "AI review: [ai_block] withheld from the public log"
-   ],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.405,
-   "report": {
-    "seconds": 45.37,
-    "lufs": -14.8,
-    "speech_match": 0.92,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": false,
-    "coherence": 5,
-    "quality": 6,
-    "tokens": 3680,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_block] withheld from the public log",
-    "shrunk": {
-     "images": 2,
-     "limit": 7000,
-     "requested": 7053,
-     "predicted_tokens": 4967,
-     "stage": "fewer frames"
-    }
-   }
-  },
-  {
    "checked_at": "2026-10-26T17:24:02+00:00",
    "platform": "tiktok",
    "file": "Escaped_After_492_Days_20261026_172022.mp4",
@@ -12230,6 +12186,48 @@
      "images": 2,
      "limit": 7000,
      "requested": 7471,
+     "predicted_tokens": 5324,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-31T18:30:35+00:00",
+   "platform": "tiktok",
+   "file": "Dead_body_found_journalists_flight_unrav_20261231_182829.mp4",
+   "sha256": "6e51d6d81bd76504821eb858daea308cd3bb9325e23260cb6f3df0ab880c8afb",
+   "head": "Paul Guihard: the full story.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.745,
+   "report": {
+    "seconds": 75.8,
+    "lufs": -15.0,
+    "speech_match": 0.93,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3877,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7462,
      "predicted_tokens": 5324,
      "stage": "fewer frames"
     }
