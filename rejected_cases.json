@@ -1,16 +1,4 @@
 {
- "Murder of Brenda Gerow": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-23",
-  "strikes": 1
- },
- "Disappearance of Heather Elvis": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-23",
-  "strikes": 1
- },
  "Murder of Zainab Ansari": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4796,6 +4784,18 @@
  "Disappearance of John and Shelly Markley": {
   "stage": "story_gate",
   "code": "story_gate_other",
+  "date": "2026-12-31",
+  "strikes": 1
+ },
+ "Killing of Amy Joyner-Francis": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2026-12-31",
+  "strikes": 1
+ },
+ "Murder of Alexis Murphy": {
+  "stage": "prefilter",
+  "code": "minor_victim",
   "date": "2026-12-31",
   "strikes": 1
  }

@@ -1,48 +1,6 @@
 {
  "entries": [
   {
-   "checked_at": "2026-10-26T17:24:02+00:00",
-   "platform": "tiktok",
-   "file": "Escaped_After_492_Days_20261026_172022.mp4",
-   "sha256": "69482993ffe16af3b46c35c00dcd6764f97a85594f4f7c0da5f8bffa019de981",
-   "head": "Inside the Kidnapping of Maria Àngels Feliu case.",
-   "ok": true,
-   "failures": [],
-   "warnings": [],
-   "gate_version": "2026-10-23",
-   "head_similarity": 0.357,
-   "report": {
-    "seconds": 40.17,
-    "lufs": -14.9,
-    "speech_match": 0.9,
-    "longest_freeze": 0.0,
-    "true_peak": null,
-    "qc_flash_est": null,
-    "qc_sample_rate": null,
-    "qc_audio_short": null,
-    "qc_clipped_runs": null,
-    "qc_seconds": null
-   },
-   "ai": {
-    "available": true,
-    "ok": true,
-    "coherence": 9,
-    "quality": 9,
-    "tokens": 3506,
-    "retryable": false,
-    "reason": null,
-    "model": "qwen/qwen3.8-27b",
-    "summary": "[ai_pass]",
-    "shrunk": {
-     "images": 2,
-     "limit": 7000,
-     "requested": 7048,
-     "predicted_tokens": 4971,
-     "stage": "fewer frames"
-    }
-   }
-  },
-  {
    "checked_at": "2026-10-26T21:20:22+00:00",
    "platform": "tiktok",
    "file": null,
@@ -12229,6 +12187,48 @@
      "limit": 7000,
      "requested": 7462,
      "predicted_tokens": 5324,
+     "stage": "fewer frames"
+    }
+   }
+  },
+  {
+   "checked_at": "2026-12-31T20:15:59+00:00",
+   "platform": "tiktok",
+   "file": "The_Dead_Passenger_With_Two_Concert_Tick_20261231_201516.mp4",
+   "sha256": "cca5ce1bcd91b271716d4ad040908b24c33e519b5c11fea937cb693020edd208",
+   "head": "True crime: the Jason Callahan case.",
+   "ok": true,
+   "failures": [],
+   "warnings": [],
+   "gate_version": "2026-12-11",
+   "head_similarity": 0.735,
+   "report": {
+    "seconds": 34.23,
+    "lufs": -15.0,
+    "speech_match": 0.99,
+    "longest_freeze": 0.0,
+    "true_peak": null,
+    "qc_flash_est": null,
+    "qc_sample_rate": null,
+    "qc_audio_short": null,
+    "qc_clipped_runs": null,
+    "qc_seconds": null
+   },
+   "ai": {
+    "available": true,
+    "ok": true,
+    "coherence": 9,
+    "quality": 9,
+    "tokens": 3743,
+    "retryable": false,
+    "reason": null,
+    "model": "qwen/qwen3.8-27b",
+    "summary": "[ai_pass]",
+    "shrunk": {
+     "images": 2,
+     "limit": 7000,
+     "requested": 7278,
+     "predicted_tokens": 5204,
      "stage": "fewer frames"
     }
    }

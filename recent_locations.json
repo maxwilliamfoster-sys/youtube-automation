@@ -689,6 +689,37 @@
      "seed": "Dead body found, journalist’s flight unraveling Oxford murder#19/police_desk"
     }
    ]
+  },
+  {
+   "title": "The Dead Passenger With Two Concert Tickets",
+   "date": "2026-12-31",
+   "places": [
+    {
+     "name": "train_carriage",
+     "time": "night",
+     "seed": "The Dead Passenger With Two Concert Tickets#20/train_carriage"
+    },
+    {
+     "name": "motorway",
+     "time": "golden",
+     "seed": "The Dead Passenger With Two Concert Tickets#20/motorway"
+    },
+    {
+     "name": "forensic_lab",
+     "time": "dawn",
+     "seed": "The Dead Passenger With Two Concert Tickets#20/forensic_lab"
+    },
+    {
+     "name": "records_archive",
+     "time": "golden",
+     "seed": "The Dead Passenger With Two Concert Tickets#20/records_archive"
+    },
+    {
+     "name": "post_office",
+     "time": "day",
+     "seed": "The Dead Passenger With Two Concert Tickets#20/post_office"
+    }
+   ]
   }
  ]
 }
