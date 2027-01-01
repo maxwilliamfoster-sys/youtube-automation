@@ -1,106 +1,4 @@
 {
- "Murder of Dini Haryati": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Disappearance of Erin Marie Gilbert": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Disappearance of Susan Powell": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Lynching of Thomas Bradshaw": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Murder of Jessie Davis": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Murder of Kathy Bonney": {
-  "stage": "compliance",
-  "code": "age_restricted",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Murder of Margaret Perry": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Murder of Stephen Oake": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Murder of June Anne Devaney": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Murder of the Ormesher Sisters": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Disappearance of Zach Ramsay": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Outreau case": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Murder of Ruth Marie Terry": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Murder of Rukhsana Naz": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Kidnapping and murder of Lesley Whittle": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Wonderland murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Disappearance of Lynne Schulze": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-25",
-  "strikes": 1
- },
  "Death of Winnifred Teo": {
   "stage": "compliance",
   "code": "fyf_ineligible",
@@ -4794,6 +4692,108 @@
   "strikes": 1
  },
  "Murder of Christopher Alaneme": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Minerliz Soriano": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murders of Andrew Robb and David McIlwaine": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Villisca axe murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Udin": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Meredith Emerson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Laci Peterson": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Geeta and Sanjay Chopra kidnapping case": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "D.C. mansion murders": {
+  "stage": "prefilter",
+  "code": "gore",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murders of Helen and Margaret Lynch": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Colonial Parkway murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of June Anne Devaney": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Stephen Oake": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Tori Stafford": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Hall–Mills murder case": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Carla Walker": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Michelle O'Keefe": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Rukhsana Naz": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2027-01-01",
