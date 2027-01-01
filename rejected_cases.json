@@ -1,154 +1,4 @@
 {
- "Murder of Michelle O'Keefe": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Murder of Hanna Lalango": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Assassination of Benazir Bhutto": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Death of Michael Rosenblum": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Murder of Clare Morrison": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Wineville Chicken Coop murders": {
-  "stage": "prescreen",
-  "code": "minor_victim",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Murder of Shakilus Townsend": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Murder of Maxwell Confait": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Moorhouse Affair": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Killing of Jay Abatan": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Hall–Mills murder case": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Disappearance of Suzanne Lyall": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Killing of Paul Byrne": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Kidnapping of Alan Johnston": {
-  "stage": "prescreen",
-  "code": "active_proceedings",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Murder of Jodi Jones": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Pottery Cottage murders": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Death of Celine Cremer": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "DeBlase children murders": {
-  "stage": "prefilter",
-  "code": "minor_victim",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Disappearance of John Favara": {
-  "stage": "legal",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Dikko affair": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Kidnapping of Heinrich Kreipe": {
-  "stage": "prescreen",
-  "code": "other",
-  "date": "2026-12-24",
-  "strikes": 2
- },
- "Disappearance of Krystal Fraser": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-24",
-  "strikes": 1
- },
- "Murder of Christopher Alaneme": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Killing of Keane Mulready-Woods": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Abduction of Waliullah and Al Muqaddas": {
-  "stage": "prefilter",
-  "code": "gore",
-  "date": "2026-12-25",
-  "strikes": 1
- },
  "Murder of Dini Haryati": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -4541,12 +4391,6 @@
   "date": "2027-01-01",
   "strikes": 1
  },
- "Murder of Sally Ann McGrath": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2027-01-01",
-  "strikes": 1
- },
  "Disappearance of Sarah MacDiarmid": {
   "stage": "compliance",
   "code": "fyf_ineligible",
@@ -4763,12 +4607,6 @@
   "date": "2027-01-01",
   "strikes": 1
  },
- "Murder of Sian O'Callaghan": {
-  "stage": "quality",
-  "code": "low_accuracy",
-  "date": "2027-01-01",
-  "strikes": 1
- },
  "Disappearance of Carmen Bueno and Jorge Müller": {
   "stage": "prefilter",
   "code": "gore",
@@ -4795,6 +4633,168 @@
  },
  "Disappearance of Amy Lynn Bradley": {
   "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Sally Ann McGrath": {
+  "stage": "prescreen",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 2
+ },
+ "Sandyford murder case": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Shiregreen child murders": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Sian O'Callaghan": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2027-01-01",
+  "strikes": 2
+ },
+ "Murder of April Jones": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Hammersmith nude murders": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Claire Tiltman": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Killing of Maria Colwell": {
+  "stage": "prescreen",
+  "code": "minor_victim",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Martine Vik Magnussen": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Gail Shollar": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Disappearance of Ayla Reynolds": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murders of Katherine and Sheila Lyon": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Meredith Kercher": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Betsy Aardsma": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Moorhouse Affair": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Disappearance of the Ameen family": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Carol Wardell": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Jodi Jones": {
+  "stage": "prefilter",
+  "code": "minor_victim",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Pottery Cottage murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Killing of Jay Abatan": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Kidnapping of Alan Johnston": {
+  "stage": "prescreen",
+  "code": "other",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Lisa Rene": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Disappearance of Arianna Fitts": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Alphabet murders": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Mike Williams": {
+  "stage": "legal",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Maxwell Confait": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Christopher Alaneme": {
+  "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2027-01-01",
   "strikes": 1
