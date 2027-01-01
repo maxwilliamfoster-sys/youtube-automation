@@ -746,6 +746,37 @@
      "seed": "Murdered for just twenty-one pounds.#21/detectives_office"
     }
    ]
+  },
+  {
+   "title": "Diaper bag found 2,000 miles away",
+   "date": "2027-01-01",
+   "places": [
+    {
+     "name": "map_room",
+     "time": "overcast",
+     "seed": "Diaper bag found 2,000 miles away#22/map_room"
+    },
+    {
+     "name": "hotel_lobby",
+     "time": "night",
+     "seed": "Diaper bag found 2,000 miles away#22/hotel_lobby"
+    },
+    {
+     "name": "desert_road",
+     "time": "dawn",
+     "seed": "Diaper bag found 2,000 miles away#22/desert_road"
+    },
+    {
+     "name": "open_office",
+     "time": "night",
+     "seed": "Diaper bag found 2,000 miles away#22/open_office"
+    },
+    {
+     "name": "pine_trail",
+     "time": "dawn",
+     "seed": "Diaper bag found 2,000 miles away#22/pine_trail"
+    }
+   ]
   }
  ]
 }

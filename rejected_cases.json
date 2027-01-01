@@ -1,28 +1,4 @@
 {
- "Death of Winnifred Teo": {
-  "stage": "compliance",
-  "code": "fyf_ineligible",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "1918 Grande Prairie murders": {
-  "stage": "prefilter",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "Suitland murders": {
-  "stage": "prefilter",
-  "code": "sexual_violence",
-  "date": "2026-12-25",
-  "strikes": 1
- },
- "2019 Northern British Columbia murders": {
-  "stage": "prescreen",
-  "code": "unconvicted_suspect",
-  "date": "2026-12-25",
-  "strikes": 1
- },
  "Kidnapping of Sally Horner": {
   "stage": "prefilter",
   "code": "sexual_violence",
@@ -1994,12 +1970,6 @@
  "Murder of Lily Peters": {
   "stage": "prefilter",
   "code": "sexual_violence",
-  "date": "2026-12-29",
-  "strikes": 1
- },
- "Murder of Cissy Stuart": {
-  "stage": "story_gate",
-  "code": "story_gate_other",
   "date": "2026-12-29",
   "strikes": 1
  },
@@ -4794,6 +4764,36 @@
   "strikes": 1
  },
  "Murder of Rukhsana Naz": {
+  "stage": "prefilter",
+  "code": "unconvicted_suspect",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Iris Temperley": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Disappearance of Maureen Kelly": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Murder of Cissy Stuart": {
+  "stage": "story_gate",
+  "code": "story_gate_other",
+  "date": "2027-01-01",
+  "strikes": 2
+ },
+ "Murder of Aundria Bowman": {
+  "stage": "prefilter",
+  "code": "sexual_violence",
+  "date": "2027-01-01",
+  "strikes": 1
+ },
+ "Kidnapping of Peggy McMath": {
   "stage": "prefilter",
   "code": "unconvicted_suspect",
   "date": "2027-01-01",
