@@ -113,22 +113,63 @@ def split_sentences(script, min_words=5, max_scenes=18):
 
 
 # ---------- 2. timing ----------
+_ORDINALS = {"first": "one", "second": "two", "third": "three", "fifth": "five", "eighth": "eight", "ninth": "nine",
+             "twelfth": "twelve", "twentieth": "twenty", "thirtieth": "thirty", "hundredth": "hundred"}
+_ORDINALS.update({w + "th": w for w in ("four", "six", "seven", "ten", "eleven", "thirteen", "fourteen", "fifteen", "sixteen",
+                                        "seventeen", "eighteen", "nineteen")})
+_ORDINALS.update({w + "ies": w + "y" for w in ("twent", "thirt", "fort", "fift", "sixt", "sevent", "eight", "ninet")})
+
+
+def _spoken(word):
+    """A word as the plain words a narrator says: "2008," -> two thousand and eight, "14th" -> fourteen,
+    "19-year-old" -> nineteen year old. Scripts write digits; the narrator's timed words are spelled out."""
+    w = re.sub(r"(?<=\d),(?=\d{3})", "", word.lower())
+    out = []
+    for part in re.findall(r"\d+|[a-z]+", re.sub(r"['\u2019.]", "", w)):
+        if part.isdigit():
+            try:
+                from tts_generator import _n2w, _year_to_words
+                n = int(part)
+                said = _year_to_words(n) if len(part) == 4 and 1100 <= n <= 2099 else _n2w(n)
+                out += re.findall(r"[a-z]+", said)
+            except Exception:           # no number words here: the digits still match digits
+                out.append(part)
+        elif part in ("st", "nd", "rd", "th", "s") and out and re.search(r"\d" + part, w):
+            continue                    # the tail of 14th or 1990s
+        else:
+            out.append(_ORDINALS.get(part, part))
+    return out
+
+
 def match_times(toks, word_timings):
-    """Heard start time for each script token, or None where the transcript has no match
-    (greedy, in order, looking at most 6 heard words ahead)."""
+    """Heard start time for each script token, or None where the transcript has no match.
+    Both sides are compared as spoken words and lined up as a whole (1 Jan 2027). The old matcher compared "2008" with
+    "two", so every year was timed by guesswork (0.6-0.9 s out), and one slip of more than 6 words lost the rest."""
+    import difflib
+    want = [(w, i, k) for i, tok in enumerate(toks) for k, w in enumerate(_spoken(tok))]
+    heard = [(w, float(t.get("start", 0))) for t in (word_timings or []) for w in _spoken(t.get("word", ""))]
     times = [None] * len(toks)
-    heard = [(norm(w.get("word", "")), float(w.get("start", 0))) for w in (word_timings or []) if norm(w.get("word", ""))]
-    j = 0
-    for i, tok in enumerate(toks):
-        a = norm(tok)
-        if not a:
-            continue
-        for k in range(j, min(j + 6, len(heard))):
-            b = heard[k][0]
-            if a == b or (len(a) > 2 and len(b) > 2 and (a.startswith(b[:4]) or b.startswith(a[:4]))):
-                times[i] = heard[k][1]
-                j = k + 1
-                break
+
+    def put(x, y):
+        _, i, k = want[x]
+        if k <= 1 and times[i] is None:         # a token starts on its first spoken word, not its last
+            times[i] = heard[y][1]
+
+    sm = difflib.SequenceMatcher(None, [w for w, _, _ in want], [w for w, _ in heard], autojunk=False)
+    for tag, a0, a1, b0, b1 in sm.get_opcodes():
+        if tag == "equal":
+            for x in range(a1 - a0):
+                put(a0 + x, b0 + x)
+        elif tag == "replace":                  # near misses ("Lind" heard as "Linde"), only inside this gap
+            j = b0
+            for x in range(a0, a1):
+                a = want[x][0]
+                for y in range(j, min(j + 6, b1)):
+                    b = heard[y][0]
+                    if len(a) > 2 and len(b) > 2 and (a.startswith(b[:4]) or b.startswith(a[:4])):
+                        put(x, y)
+                        j = y + 1
+                        break
     return times
 
 

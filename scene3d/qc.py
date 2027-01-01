@@ -140,7 +140,7 @@ def check(plan, video_path=None, heard_words=None, log=print, posts=None):
 
     run("text-over-picture", lambda: check_layout(plan))
     # clue close-ups start on their word; cartoon.qc's cue rule reads the same fields
-    run("picture-to-narration timing", lambda: base.check_sync(plan, heard_words if heard_words is not None else base.transcribe(video_path)))
+    run("picture-to-narration timing", lambda: base.hear_and_check(plan, video_path, heard_words))
     run("held-object", lambda: check_held(plan))
     run("small-detail", lambda: check_details(plan))
     run("story", lambda: check_story(plan))

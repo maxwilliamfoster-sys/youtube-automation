@@ -162,15 +162,32 @@ def check_content(plan):
     return failures
 
 
-def transcribe(video_path, model="small"):
+def transcribe(video_path, model="small", again=False):
     """Words heard in the finished video, with start times (faster-whisper).
     "small", the model tts_generator times the plan with (2026-11-27). With "tiny" the gate's clock drifted up
-    to ~1 s from the plan's, so in-step videos failed ('pop-up comes 0.7 s before', 'only 22% heard')."""
+    to ~1 s from the plan's, so in-step videos failed ('pop-up comes 0.7 s before', 'only 22% heard').
+    Each stretch is decoded on its own, as tts_generator does: carrying the text over made Whisper lose whole
+    sentences (1 Jan 2027: 9%, 28% and 38% "heard" on clearly narrated videos). again = the second listen,
+    which skips the silences as well."""
     from faster_whisper import WhisperModel
     m = WhisperModel(model, device="cpu", compute_type="int8")
-    segments, _ = m.transcribe(video_path, language="en", word_timestamps=True, vad_filter=False)
+    segments, _ = m.transcribe(video_path, language="en", word_timestamps=True, vad_filter=again,
+                               condition_on_previous_text=False)
     return [{"word": w.word.strip(), "start": float(w.start), "end": float(w.end)}
             for seg in segments for w in (seg.words or [])]
+
+
+def hear_and_check(plan, video_path=None, heard_words=None):
+    """check_sync on the finished file. When too little was heard to judge, it listens once more before blocking:
+    a garbled transcript says nothing about the video. Same limits both times, and it still fails closed."""
+    if heard_words is not None:
+        return check_sync(plan, heard_words)
+    failures, stats = check_sync(plan, transcribe(video_path))
+    if stats["coverage"] < COVERAGE_MIN:
+        f2, s2 = check_sync(plan, transcribe(video_path, again=True))
+        if s2["coverage"] > stats["coverage"]:
+            failures, stats = f2, {**s2, "heard_twice": True}
+    return failures, stats
 
 
 def check(plan, video_path=None, heard_words=None, log=print):
@@ -183,9 +200,7 @@ def check(plan, video_path=None, heard_words=None, log=print):
     except Exception as e:
         failures.append(f"text-over-picture check could not run ({str(e)[:120]})")
     try:
-        if heard_words is None:
-            heard_words = transcribe(video_path)
-        f, s = check_sync(plan, heard_words)
+        f, s = hear_and_check(plan, video_path, heard_words)
         failures += f
         stats.update(s)
     except Exception as e:
