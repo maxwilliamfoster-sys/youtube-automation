@@ -61,7 +61,7 @@ jobs:
 
       - name: Install Python packages
         run: |
-          pip install --quiet groq edge-tts faster-whisper kokoro-onnx soundfile numpy \
+          pip install --quiet groq edge-tts faster-whisper==1.2.1 av==18.1.1 kokoro-onnx soundfile numpy \
             requests google-api-python-client google-auth-oauthlib \
             python-dotenv yt-dlp
 
