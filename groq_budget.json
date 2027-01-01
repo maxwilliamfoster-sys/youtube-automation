@@ -1,23 +1,20 @@
 {
- "day": "2026-12-31",
+ "day": "2027-01-01",
  "models": {
   "openai/gpt-oss-120b": {
    "exhausted": true,
    "org_limit": 100,
    "org_used": 100,
-   "requests": 90,
-   "tokens": 108219
+   "requests": 93,
+   "tokens": 116447
   },
   "openai/gpt-oss-20b": {
-   "exhausted": true,
-   "org_limit": 100,
-   "org_used": 100,
-   "requests": 93,
-   "tokens": 123537
+   "requests": 59,
+   "tokens": 83225
   },
   "qwen/qwen3.8-27b": {
-   "requests": 3,
-   "tokens": 12245
+   "requests": 1,
+   "tokens": 3999
   }
  }
 }
